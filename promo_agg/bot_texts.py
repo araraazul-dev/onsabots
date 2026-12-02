@@ -79,3 +79,7 @@ TAROT_POS_BR = ["passado","presente","futuro"]
 TAROT_POS_EN_DRAFT = ["past","present","future"]
 TAROT_YESNO_BR = {True: "a resposta pende pra SIM ✨", False: "a resposta pende pra NÃO 🌑"}
 TAROT_YESNO_EN_DRAFT = {True: "the answer leans YES ✨", False: "the answer leans NO 🌑"}
+
+# regiao do bot EN (48925282): rascunho meu, aguardando ok dela
+REGION_ASK_EN_DRAFT = "where are you? pick one so you only get deals from your group:\n/us united states 🇺🇸\n/uk united kingdom 🇬🇧"
+REGION_SET_EN_DRAFT = {"US": "done, you'll get notifications from the us group 🇺🇸", "UK": "done, you'll get notifications from the uk group 🇬🇧"}

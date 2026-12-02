@@ -128,6 +128,13 @@ class Bot:
         cmd = {"/discounts": "/descontos", "/onsapurr": "/onsaronrona", "/socials": "/onsinhaonline",
                "/custom": "/customizado", "/remove": "/tirar", "/1card": "/1carta", "/3cards": "/3cartas", "/7cards": "/7cartas", "/yesorno": "/simounao"}.get(cmd, cmd)
         arg = text[len(text.split()[0]):].strip()
+        if cmd in ("/us", "/uk") and self.lang == "en":
+            t = __import__("promo_agg.bot_texts", fromlist=["x"])
+            subs = self._load(self.subs_file, {})
+            self.entry(subs, chat)["region"] = cmd[1:].upper()
+            self._save(self.subs_file, subs)
+            self.call("sendMessage", chat_id=chat, text=t.REGION_SET_EN_DRAFT[cmd[1:].upper()])
+            return
         if cmd == "/start":
             welcome = txt("WELCOME")
             if os.path.exists(WELCOME_PHOTO):
@@ -140,6 +147,7 @@ class Bot:
                     self.call("sendMessage", chat_id=chat, text=welcome, parse_mode="HTML")
             else:
                 self.call("sendMessage", chat_id=chat, text=welcome, parse_mode="HTML")
+            self.ask_region_if_needed(chat)
         elif cmd == "/descontos":
             if arg.startswith("http"):
                 self.reply_desconto(chat, arg)
@@ -236,8 +244,18 @@ class Bot:
                 self.entry(subs, chat)["mode"] = sub
                 self._save(self.subs_file, subs)
                 self.call("sendMessage", chat_id=chat, text=replies[sub], parse_mode="HTML")
+                self.ask_region_if_needed(chat)
             else:
                 self.call("sendMessage", chat_id=chat, text=txt("ONSARONRONA_OPTIONS"), parse_mode="HTML")
+
+    def ask_region_if_needed(self, chat):
+        if self.lang != "en":
+            return
+        subs = self._load(self.subs_file, {})
+        if self.entry(subs, chat).get("region"):
+            return
+        t = __import__("promo_agg.bot_texts", fromlist=["x"])
+        self.call("sendMessage", chat_id=chat, text=t.REGION_ASK_EN_DRAFT)
 
     def reply_content(self, chat, *keys):
         t = __import__("promo_agg.bot_texts", fromlist=["x"])
