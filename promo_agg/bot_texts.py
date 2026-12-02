@@ -27,21 +27,21 @@ esse bot também tem funcionalidades especiais:
 # gringo groups @onsinhadeals + @onsinhabargains instead of @promosdaonsa).
 WELCOME_EN_DRAFT = """｡°✩˖ welcome to the onsa bot ˖✩°｡
 
-@tigresalistrada is my channel, where I post <s>almost</s> all the content I make on the internet
-@onsinhapintada is the group where I chat about all sorts of things and also post my purchases, reviews, product curation, etc!
-@onsinhadeals is where I post us deals 🇺🇸
-@onsinhabargains is where I post uk deals 🇬🇧
+@tigresalistrada is my channel, where i post <s>almost</s> all the content i make on the internet
+@onsinhapintada is the group where i chat about all sorts of things and also post my purchases, reviews, product curation, etc!
+@onsinhadeals is where i post us deals 🇺🇸
+@onsinhabargains is where i post uk deals 🇬🇧
 
 this bot also has special features:
 
-/discounts I turn marketplace links (aliexpress, shopee, mercado livre, amazon, shein) into <b>discount</b> links, when applicable.
+/discounts i turn marketplace links (aliexpress, shopee, mercado livre, amazon, shein) into <b>discount</b> links, when applicable.
 /onsapurr you activate personalized <b>notifications</b>, in case you keep the channels and groups silenced
-/socials I send you a list of my <b>social media</b> and websites
-/tarot I draw <b>tarot cards</b> for you
-/ururu I send you a photo of ururu and a <b>guided meditation</b>
-/temis I send you a photo of temis and a <b>youtube video</b> suggestion
-/malu I send you a photo of malu and an interesting <b>reddit</b> topic
-/ratazano I send you a 21 day <b>spiritual cleanse</b>"""
+/socials i send you a list of my <b>social media</b> and websites
+/tarot i draw <b>tarot cards</b> for you
+/ururu i send you a photo of ururu and a <b>guided meditation</b>
+/temis i send you a photo of temis and a <b>youtube video</b> suggestion
+/malu i send you a photo of malu and an interesting <b>reddit</b> topic
+/ratazano i send you a 21 day <b>spiritual cleanse</b>"""
 
 # ---- /onsaronrona (exact texts, 47737101/47738685; delivered by the bot in the person's DM, 47739008) ----
 ONSARONRONA_OPTIONS_BR = '<b>/single</b> vc recebe uma <b>notificação por dia</b>\n<b>/regular</b> vc recebe <b>3~5 notificações por dia</b>\n<b>/all</b> vc recebe <b>todas as notificações</b>, inclusive as de posts silenciados nos grupos\n<b>/recap</b> vc recebe nossos <b>resumos semanais</b>\n<b>/custom</b> vc escolhe um <b>produto</b> e recebe notificação quando ele aparecer'
@@ -58,7 +58,7 @@ PLACEHOLDER_REPLY_EN_DRAFT = "coming soon! 🐆"
 # /descontos fallback when no converter is wired (Shopee API etc. pending) - my wording, flagged.
 DESCONTOS_PROMPT_BR = "me manda o link do produto (aliexpress, shopee, mercado livre, amazon ou shein) que eu tento gerar o desconto 🐆"
 DESCONTOS_UNAVAILABLE_BR = "em breve! 🐆"
-DESCONTOS_PROMPT_EN_DRAFT = "send me the product link (aliexpress, shopee, mercado livre, amazon or shein) and I'll try to generate the discount 🐆"
+DESCONTOS_PROMPT_EN_DRAFT = "send me the product link (aliexpress, shopee, mercado livre, amazon or shein) and i'll try to generate the discount 🐆"
 DESCONTOS_UNAVAILABLE_EN_DRAFT = "coming soon! 🐆"
 
 # ---- /customizado keyword subscriptions (48026073: menu option asks for a product; the person is
