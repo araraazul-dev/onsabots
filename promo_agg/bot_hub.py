@@ -150,8 +150,8 @@ class Bot:
             go = e.pop("after_region", None)
             self._save(self.subs_file, subs)
             self.call("sendMessage", chat_id=chat, text=t.REGION_SET_EN_DRAFT[cmd[1:].upper()])
-            # menu de modos sempre apos /us ou /uk (antes so quando after_region estava marcado, e ele e consumido na 1a vez)
-            self.call("sendMessage", chat_id=chat, text=txt("ONSARONRONA_OPTIONS"), parse_mode="HTML")
+            if go:  # menu so quando veio do /onsapurr
+                self.call("sendMessage", chat_id=chat, text=txt("ONSARONRONA_OPTIONS"), parse_mode="HTML")
             return
         if cmd == "/start":
             welcome = txt("WELCOME")
@@ -266,11 +266,13 @@ class Bot:
                 self.call("sendMessage", chat_id=chat, text=replies[sub], parse_mode="HTML")
                 self.ask_region_if_needed(chat)
             else:
-                if self.lang == "en" and not self.entry(self._load(self.subs_file, {}), chat).get("region"):
+                if self.lang == "en":
+                    # EN: /onsapurr sempre pergunta a regiao primeiro (pedido 49546402); o menu vem depois do /us ou /uk
                     subs = self._load(self.subs_file, {})
                     self.entry(subs, chat)["after_region"] = True
                     self._save(self.subs_file, subs)
-                    self.ask_region_if_needed(chat)
+                    t = __import__("promo_agg.bot_texts", fromlist=["x"])
+                    self.call("sendMessage", chat_id=chat, text=t.REGION_ASK_EN_DRAFT)
                 else:
                     self.call("sendMessage", chat_id=chat, text=txt("ONSARONRONA_OPTIONS"), parse_mode="HTML")
 
