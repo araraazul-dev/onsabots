@@ -150,7 +150,7 @@ class Bot:
             go = e.pop("after_region", None)
             self._save(self.subs_file, subs)
             self.call("sendMessage", chat_id=chat, text=t.REGION_SET_EN_DRAFT[cmd[1:].upper()])
-            if go:  # menu so quando veio do /onsapurr
+            if True:  # menu sempre apos /us ou /uk, de onde vier (pedido 49582919)
                 self.call("sendMessage", chat_id=chat, text=txt("ONSARONRONA_OPTIONS"), parse_mode="HTML")
             return
         if cmd == "/start":
