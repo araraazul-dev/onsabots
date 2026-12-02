@@ -27,17 +27,18 @@ WELCOME_EN_DRAFT = """｡°✩˖ welcome to the onsa bot ˖✩°｡
 
 @tigresalistrada is my channel, where I post <s>almost</s> all the content I make on the internet
 @onsinhapintada is the group where I chat about all sorts of things and also post my purchases, reviews, product curation, etc!
-@onsinhadeals 🇺🇸 is where I post US deals
-@onsinhabargains 🇬🇧 is where I post UK deals...
+@onsinhadeals is where I post us 🇺🇸 deals
+@onsinhabargains is where I post uk 🇬🇧 deals
 
 this bot also has special features:
+
 /discounts I turn marketplace links (aliexpress, shopee, mercado livre, amazon) into <b>discount</b> links, when applicable.
 /onsapurr you activate personalized <b>notifications</b>, in case you keep the channels and groups silenced
-/socials I send you a list of my <b>social networks</b> and sites
+/socials I send you a list of my <b>social media</b> and websites
 /ururu I send you a photo of ururu and a <b>guided meditation</b>
 /temis I send you a photo of temis and a <b>youtube video</b> suggestion
 /malu I send you a photo of malu and an interesting <b>reddit</b> topic
-/ratazano I send you a 21-day <b>spiritual cleanse</b>"""
+/ratazano I send you a 21 day <b>spiritual cleanse</b>"""
 
 # ---- /onsaronrona (exact texts, 47737101/47738685; delivered by the bot in the person's DM, 47739008) ----
 ONSARONRONA_OPTIONS_BR = "<b>/single</b> vc recebe apenas uma <b>notificação por dia</b>\n<b>/regular</b> vc recebe <b>3~5 notificações por dia</b>\n<b>/all</b> vc recebe <b>todas as notificações</b>, inclusive as de posts silenciados nos grupos\n<b>/recap</b> vc recebe apenas nossos <b>resumos semanais</b>\n<b>/customizado</b> vc escolhe um <b>produto</b> e recebe notificação quando ele aparecer"
