@@ -170,12 +170,12 @@ class Bot:
                 self._save(self.subs_file, subs)
                 conf = ("anotado! tu vai receber notificação de: " + (", ".join(picked) if picked else "nenhum tópico")) if self.lang == "br" else ("done! you'll get notifications for: " + (", ".join(picked) if picked else "no topics"))
                 self.call("sendMessage", chat_id=chat, text=conf)
-        elif cmd == "/customizado":
+        elif cmd in ("/customizado", "/custom"):
             subs = self._load(self.subs_file, {})
             self.entry(subs, chat)["awaiting_keyword"] = True
             self._save(self.subs_file, subs)
             self.call("sendMessage", chat_id=chat, text=txt("CUSTOMIZADO_ASK"))
-        elif cmd == "/tirar":
+        elif cmd in ("/tirar", "/remove"):
             subs = self._load(self.subs_file, {})
             e = self.entry(subs, chat)
             kws = e.get("keywords", [])
