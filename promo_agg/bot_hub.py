@@ -172,8 +172,16 @@ class Bot:
                 head = f"{pos[i]}: {card}" if pos else card
                 lines.append(f"<b>{head}</b>\n{resumo}")
             if cmd == "/simounao":
-                rotulo = {"sim": "a resposta pende pra SIM ✨", "não": "a resposta pende pra NÃO 🌑", "talvez": "tá nebuloso, TALVEZ 🌗"} if self.lang == "br" else {"sim": "the answer leans YES ✨", "não": "the answer leans NO 🌑", "talvez": "it's cloudy, MAYBE 🌗"}
-                lines.append(rotulo.get(cards[0][3], cards[0][3] or ""))
+                cid, nome, resumo, sn, img = cards[0]
+                dados = json.load(open(os.path.join(os.path.dirname(__file__), "tarot_resumos.json")))[cid]
+                base = ({"sim": "SIM ✨", "não": "NÃO 🌑", "talvez": "TALVEZ 🌗"} if self.lang == "br" else {"sim": "YES ✨", "não": "NO 🌑", "talvez": "MAYBE 🌗"}).get(dados.get("sim_nao"), "")
+                if dados.get("sim_nao_forca") == "forte" and base:
+                    base = base.replace(" ✨", "! ✨").replace(" 🌑", "! 🌑").replace(" 🌗", "! 🌗")
+                texto = dados.get("sim_nao_texto") or ""
+                linha = f"a resposta: <b>{base}</b>" if self.lang == "br" else f"the answer: <b>{base}</b>"
+                if texto:
+                    linha += f"\n{texto}"
+                lines.append(linha)
             self.call("sendMessage", chat_id=chat, text="🃏\n" + "\n\n".join(lines), parse_mode="HTML")
         elif cmd == "/topicos":
             subs = self._load(self.subs_file, {})
