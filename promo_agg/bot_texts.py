@@ -27,8 +27,8 @@ WELCOME_EN_DRAFT = """｡°✩˖ welcome to the onsa bot ˖✩°｡
 
 @tigresalistrada is my channel, where I post <s>almost</s> all the content I make on the internet
 @onsinhapintada is the group where I chat about all sorts of things and also post my purchases, reviews, product curation, etc!
-@onsinhadeals is where I post us 🇺🇸 deals
-@onsinhabargains is where I post uk 🇬🇧 deals
+@onsinhadeals is where I post us deals 🇺🇸
+@onsinhabargains is where I post uk deals 🇬🇧
 
 this bot also has special features:
 
