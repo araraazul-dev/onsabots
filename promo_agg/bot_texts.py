@@ -44,7 +44,7 @@ this bot also has special features:
 /ratazano I send you a 21 day <b>spiritual cleanse</b>"""
 
 # ---- /onsaronrona (exact texts, 47737101/47738685; delivered by the bot in the person's DM, 47739008) ----
-ONSARONRONA_OPTIONS_BR = "<b>/single</b> vc recebe apenas uma <b>notificação por dia</b>\n<b>/regular</b> vc recebe <b>3~5 notificações por dia</b>\n<b>/all</b> vc recebe <b>todas as notificações</b>, inclusive as de posts silenciados nos grupos\n<b>/recap</b> vc recebe apenas nossos <b>resumos semanais</b>\n<b>/custom</b> vc escolhe um <b>produto</b> e recebe notificação quando ele aparecer"
+ONSARONRONA_OPTIONS_BR = '<b>/single</b> vc recebe uma <b>notificação por dia</b>\n<b>/regular</b> vc recebe <b>3~5 notificações por dia</b>\n<b>/all</b> vc recebe <b>todas as notificações</b>, inclusive as de posts silenciados nos grupos\n<b>/recap</b> vc recebe nossos <b>resumos semanais</b>\n<b>/custom</b> vc escolhe um <b>produto</b> e recebe notificação quando ele aparecer'
 ONSARONRONA_REPLY_BR = {"single": "pronto, tuas notificações tão ativas: <b>uma por dia</b> ✨", "all": "pronto, tuas notificações tão ativas: <b>todas</b>, inclusive as de posts silenciados nos grupos ✨", "regular": "pronto, tuas notificações tão ativas: <b>3~5 por dia</b> ✨", "recap": "pronto, tuas notificações tão ativas: só nossos <b>resumos semanais</b> ✨"}
 # EN DRAFTS pending her review
 ONSARONRONA_OPTIONS_EN_DRAFT = "<b>/single</b> you get only <b>one notification per day</b>\n<b>/regular</b> you get <b>3~5 notifications per day</b>\n<b>/all</b> you get <b>all notifications</b>, including posts silenced in the groups\n<b>/recap</b> you get only our <b>weekly recaps</b>\n<b>/custom</b> you pick a <b>product</b> and get a notification when it shows up"
