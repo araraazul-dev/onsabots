@@ -8,11 +8,12 @@ Regras de modo (HIPOTESES minhas, a confirmar):
   recap   = nada aqui (resumo semanal e outro job)
   palavra-chave (/custom) = notifica sempre que a palavra aparece, em qualquer modo, sem contar no limite diario
   topicos escolhidos (/topicos) filtram os posts; sem escolha = todos."""
-import json, os, re, time, unicodedata
+import json, os, re, threading, time, unicodedata
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
 HER_ID = 5072451765
+_LOCK = threading.RLock()
 WATCH = {  # bot handle -> {chat_id: (regiao, fuso, mapa de topicos)}
     "onsinhabot": {-1005612336690: ("BR", "America/Sao_Paulo")},
     "onsinhasbot": {-1005886852416: ("US", "America/New_York"), -1005982292417: ("UK", "Europe/London")},
@@ -111,22 +112,63 @@ def message_text(lang, post):
     head = ("novo post" if lang == "br" else "new post") + (f" em #{topic}" if topic else "")
     return "\n".join(x for x in (head, snippet, post["link"]) if x)
 
+def deliver(bot, uid, post):
+    """Copia o post do grupo pra DM (copyMessage / copyMessages p/ album, sem mostrar origem). Se falhar, manda texto+link."""
+    mids = post.get("mids") or ([post["mid"]] if post.get("mid") else [])
+    if post.get("chat") and mids:
+        try:
+            if len(mids) > 1:
+                bot.call("copyMessages", chat_id=int(uid), from_chat_id=post["chat"], message_ids=json.dumps(sorted(mids)))
+            else:
+                bot.call("copyMessage", chat_id=int(uid), from_chat_id=post["chat"], message_id=mids[0])
+            return True, ""
+        except Exception as e:
+            err = f" (copia falhou: {e})"
+    else:
+        err = " (sem ids pra copiar)"
+    try:
+        bot.call("sendMessage", chat_id=int(uid), text=message_text(bot.lang, post), disable_web_page_preview="true")
+        return True, err
+    except Exception as e:
+        return False, err + f" (envio falhou: {e})"
+
 def handle_group_post(bot, msg):
     info = post_info(bot.handle, msg)
     if not info:
         return
-    if info["media_group"]:  # album = 1 notificacao so
-        seen = _load(STATE_FILE, {}).setdefault("albums", {})
-        if info["media_group"] in seen:
-            return
+    with _LOCK:
+        state = _load(STATE_FILE, {"counts": {}, "albums": {}})
+        first_of_album = True
+        if info["media_group"]:
+            first_of_album = info["media_group"] not in state.setdefault("albums", {})
+            state["albums"][info["media_group"]] = time.time()
+            state["albums"] = {k: v for k, v in state["albums"].items() if time.time() - v < 86400}
+            ag = state.setdefault("album_ids", {}).setdefault(f"{info['chat']}:{info['media_group']}", [])
+            if info["mid"] not in ag:
+                ag.append(info["mid"])
+        posts = state.setdefault("posts", {})  # cache pra reacao (o update de reacao nao traz o texto)
+        posts[f"{info['chat']}:{info['mid']}"] = {k: info[k] for k in ("region", "tz", "text", "topic", "link", "chat", "mid")}
+        if info["media_group"]:
+            posts[f"{info['chat']}:{info['mid']}"]["media_group"] = info["media_group"]
+        for k in sorted(posts, key=lambda x: int(x.split(":")[1]))[:-300]:
+            posts.pop(k, None)
+        _save(STATE_FILE, state)
+    if not first_of_album:  # album = 1 notificacao so
+        return
+    if info["media_group"]:  # espera o resto do album chegar pra copiar todos
+        threading.Timer(4.0, _notify_post, args=(bot, info)).start()
+    else:
+        _notify_post(bot, info)
+
+def _album_mids(state, chat, media_group, fallback_mid):
+    ids = state.get("album_ids", {}).get(f"{chat}:{media_group}") if media_group else None
+    return sorted(ids) if ids else [fallback_mid]
+
+def _notify_post(bot, info):
+  try:
+   with _LOCK:
     state = _load(STATE_FILE, {"counts": {}, "albums": {}})
-    if info["media_group"]:
-        state.setdefault("albums", {})[info["media_group"]] = time.time()
-        state["albums"] = {k: v for k, v in state["albums"].items() if time.time() - v < 86400}
-    posts = state.setdefault("posts", {})  # cache pra reacao (o update de reacao nao traz o texto)
-    posts[f"{info['chat']}:{info['mid']}"] = {k: info[k] for k in ("region", "tz", "text", "topic", "link")}
-    for k in sorted(posts, key=lambda x: int(x.split(":")[1]))[:-300]:
-        posts.pop(k, None)
+    info["mids"] = _album_mids(state, info["chat"], info["media_group"], info["mid"])
     now_local = datetime.now(ZoneInfo(info["tz"]))
     info["peak"] = in_peak(info["tz"], now_local)
     day = now_local.strftime("%Y-%m-%d")
@@ -152,15 +194,14 @@ def handle_group_post(bot, msg):
             counts[key] = counts.get(key, 0) + 1
         delivered = False
         if live or int(uid) in config().get("test_recipients", [HER_ID, 7880647130]):
-            try:
-                bot.call("sendMessage", chat_id=int(uid), text=message_text(bot.lang, info), disable_web_page_preview="true")
-                delivered = True
-            except Exception as e:
-                why += f" (envio falhou: {e})"
+            delivered, extra = deliver(bot, uid, info)
+            why += extra
         log.append({"t": datetime.utcnow().isoformat(timespec="seconds"), "bot": bot.handle, "user": uid,
                     "motivo": why, "entregue": delivered, "live": live, "post": info["link"]})
     _save(STATE_FILE, state)
     _save(LOG_FILE, log[-500:])
+  except Exception as e:
+    print("notify_post error:", e, flush=True)
 
 
 def handle_reaction(bot, rx):
@@ -176,14 +217,20 @@ def handle_reaction(bot, rx):
     emojis = lambda lst: {r.get("emoji") for r in lst or [] if r.get("type") == "emoji"}
     if cfg["reaction_emoji"] not in emojis(rx.get("new_reaction")) or cfg["reaction_emoji"] in emojis(rx.get("old_reaction")):
         return
+    with _LOCK:
+        _handle_reaction_locked(bot, rx, cfg, chat_id)
+
+def _handle_reaction_locked(bot, rx, cfg, chat_id):
     state = _load(STATE_FILE, {"counts": {}, "albums": {}})
     key = f"{chat_id}:{rx['message_id']}"
     post = state.get("posts", {}).get(key)
+    if post:
+        post = dict(post, mids=_album_mids(state, chat_id, post.get("media_group"), rx["message_id"]))
     log = _load(LOG_FILE, [])
     if not post:  # post anterior ao boot: sem texto/topico, notifica so com o link (sem efeito colateral no grupo)
         region, tz = WATCH[bot.handle][chat_id]
         cid = str(chat_id)[4:]
-        post = {"region": region, "tz": tz, "text": "", "topic": None, "link": f"https://t.me/c/{cid}/{rx['message_id']}"}
+        post = {"region": region, "tz": tz, "text": "", "topic": None, "link": f"https://t.me/c/{cid}/{rx['message_id']}", "chat": chat_id, "mid": rx["message_id"], "mids": [rx["message_id"]]}
         log.append({"t": datetime.utcnow().isoformat(timespec="seconds"), "bot": bot.handle,
                     "motivo": "reacao em post nao visto: segue so com link", "post": key})
     marked = state.setdefault("marked", {})
@@ -208,14 +255,10 @@ def handle_reaction(bot, rx):
         if counts.get(ckey, 0) >= cfg["regular_daily_safety_cap"]:
             continue
         counts[ckey] = counts.get(ckey, 0) + 1
-        delivered = False
+        delivered, extra = False, ""
         if live or int(u) in cfg.get("test_recipients", [HER_ID, 7880647130]):
-            try:
-                bot.call("sendMessage", chat_id=int(u), text=message_text(bot.lang, post), disable_web_page_preview="true")
-                delivered = True
-            except Exception as e:
-                pass
+            delivered, extra = deliver(bot, u, post)
         log.append({"t": datetime.utcnow().isoformat(timespec="seconds"), "bot": bot.handle, "user": u,
-                    "motivo": "regular (reacao)", "entregue": delivered, "live": live, "post": post["link"]})
+                    "motivo": "regular (reacao)" + extra, "entregue": delivered, "live": live, "post": post["link"]})
     _save(STATE_FILE, state)
     _save(LOG_FILE, log[-500:])
