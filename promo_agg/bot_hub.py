@@ -164,9 +164,10 @@ class Bot:
             from .tarot import draw, image_path
             n = {"/1carta": 1, "/3cartas": 3, "/7cartas": 7, "/simounao": 1}[cmd]
             for cid, dados in draw(n):
+                # textos curtos originais por ora (48527983); legendas v5 ficam guardadas em tarot_resumos_v5_aguardando.json
                 if self.lang == "br":
-                    caption = dados.get("legenda") or f"{dados['nome_pt']}\n\n{dados['resumo_pt']}"
-                else:  # EN: textos EN atuais ate chegar a traducao do Athos (nao misturar idiomas)
+                    caption = f"{dados['nome_pt']}\n\n{dados['resumo_pt']}"
+                else:
                     caption = f"{dados['nome_en']}\n\n{dados['resumo_en']}"
                 extra = None
                 if cmd == "/simounao":
