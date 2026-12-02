@@ -167,10 +167,8 @@ class Bot:
             n = {"/1carta": 1, "/3cartas": 3, "/7cartas": 7, "/simounao": 1}[cmd]
             cards = draw(n, self.lang)
             lines = []
-            pos = txt("TAROT_POS") if n == 3 else None
-            for i, (cid, card, resumo, sim_nao, imagem) in enumerate(cards):
-                head = f"{pos[i]}: {card}" if pos else card
-                lines.append(f"<b>{head}</b>\n{resumo}")
+            for cid, card, resumo, sim_nao, imagem in cards:
+                lines.append(f"<b>{card}</b>\n{resumo}")
             if cmd == "/simounao":
                 cid, nome, resumo, sn, img = cards[0]
                 dados = json.load(open(os.path.join(os.path.dirname(__file__), "tarot_resumos.json")))[cid]
