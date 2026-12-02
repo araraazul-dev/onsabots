@@ -317,7 +317,7 @@ class Bot:
         on = lambda key: any(store in keys for name, keys in self.AFF_STORES.items() if name in enabled and key == name)
         mapping = {"shopee": ShopeeAPIConverter(os.environ.get("SHOPEE_APP_ID"), os.environ.get("SHOPEE_SECRET")),
                    "aliexpress": AliExpressConverter(os.environ.get("ALIEXPRESS_APP_KEY"), os.environ.get("ALIEXPRESS_SECRET")),
-                   "amazon": AmazonAssociatesConverter("br", os.environ.get("AMAZON_TAG_BR")),
+                   "amazon": AmazonAssociatesConverter("br", os.environ.get("AMAZON_TAG_BR", "maitww065-20")),
                    "amazon_us": AmazonAssociatesConverter("us", os.environ.get("AMAZON_TAG_US")),
                    "amazon_uk": AmazonAssociatesConverter("uk", os.environ.get("AMAZON_TAG_UK"))}
         link = None
