@@ -150,8 +150,8 @@ class Bot:
             go = e.pop("after_region", None)
             self._save(self.subs_file, subs)
             self.call("sendMessage", chat_id=chat, text=t.REGION_SET_EN_DRAFT[cmd[1:].upper()])
-            if go:
-                self.call("sendMessage", chat_id=chat, text=txt("ONSARONRONA_OPTIONS"), parse_mode="HTML")
+            # menu de modos sempre apos /us ou /uk (antes so quando after_region estava marcado, e ele e consumido na 1a vez)
+            self.call("sendMessage", chat_id=chat, text=txt("ONSARONRONA_OPTIONS"), parse_mode="HTML")
             return
         if cmd == "/start":
             welcome = txt("WELCOME")
