@@ -168,12 +168,12 @@ class Bot:
             cards = draw(n, self.lang)
             lines = []
             pos = txt("TAROT_POS") if n == 3 else None
-            for i, (card, resumo) in enumerate(cards):
+            for i, (cid, card, resumo, sim_nao, imagem) in enumerate(cards):
                 head = f"{pos[i]}: {card}" if pos else card
                 lines.append(f"<b>{head}</b>\n{resumo}")
             if cmd == "/simounao":
-                import secrets
-                lines.append(txt("TAROT_YESNO")[secrets.SystemRandom().random() < 0.5])
+                rotulo = {"sim": "a resposta pende pra SIM ✨", "não": "a resposta pende pra NÃO 🌑", "talvez": "tá nebuloso, TALVEZ 🌗"} if self.lang == "br" else {"sim": "the answer leans YES ✨", "não": "the answer leans NO 🌑", "talvez": "it's cloudy, MAYBE 🌗"}
+                lines.append(rotulo.get(cards[0][3], cards[0][3] or ""))
             self.call("sendMessage", chat_id=chat, text="🃏\n" + "\n\n".join(lines), parse_mode="HTML")
         elif cmd == "/topicos":
             subs = self._load(self.subs_file, {})

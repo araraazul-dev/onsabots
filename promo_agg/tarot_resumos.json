@@ -1,1 +1,704 @@
-{"br": {}, "en": {}}
+{
+ "maior_00": {
+  "tipo": "arcano_maior",
+  "nome_pt": "O Louco",
+  "nome_en": "The Fool",
+  "resumo_pt": "Novo começo feito com ingenuidade e entusiasmo. Bom para iniciar algo, mas pede atenção aos avisos que a pessoa não quer ver.",
+  "resumo_en": "A fresh start made with innocence and enthusiasm. Good for beginning something, but it asks you to heed the warnings you'd rather not see.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "maior_01": {
+  "tipo": "arcano_maior",
+  "nome_pt": "O Mago",
+  "nome_en": "The Magician",
+  "resumo_pt": "Força ativa que transforma ideia em realidade. O risco é achar que já sabe tudo ou depositar confiança total em alguém.",
+  "resumo_en": "Active force that turns ideas into reality. The risk is thinking you already know it all or trusting someone completely.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "maior_02": {
+  "tipo": "arcano_maior",
+  "nome_pt": "A Sacerdotisa",
+  "nome_en": "The High Priestess",
+  "resumo_pt": "Lado feminino interno e misterioso, sem ligação com maternidade. Pede parar, meditar e prestar atenção ao que se sente de verdade.",
+  "resumo_en": "The inner, mysterious feminine side, unrelated to motherhood. It asks you to pause, meditate and notice what you truly feel.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "maior_03": {
+  "tipo": "arcano_maior",
+  "nome_pt": "A Imperatriz",
+  "nome_en": "The Empress",
+  "resumo_pt": "Maternidade em sentido amplo: gerir, nutrir, fazer crescer. O cuidado não pode virar excesso de proteção.",
+  "resumo_en": "Motherhood in a broad sense: managing, nurturing, helping things grow. Care must not become overprotection.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "maior_04": {
+  "tipo": "arcano_maior",
+  "nome_pt": "O Imperador",
+  "nome_en": "The Emperor",
+  "resumo_pt": "Figura paterna que cria a estrutura e os limites. Autoridade é útil, mas sem rigidez.",
+  "resumo_en": "The father figure who builds structure and limits. Authority is useful, but without rigidity.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "maior_05": {
+  "tipo": "arcano_maior",
+  "nome_pt": "O Hierofante",
+  "nome_en": "The Hierophant",
+  "resumo_pt": "Aquilo que foi herdado e estabelecido: crenças, cultura, regras do sistema em que se vive. Testar os limites com disciplina faz crescer.",
+  "resumo_en": "What was inherited and established: beliefs, culture, the rules of the system you live in. Testing limits with discipline makes you grow.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "maior_06": {
+  "tipo": "arcano_maior",
+  "nome_pt": "Os Enamorados",
+  "nome_en": "The Lovers",
+  "resumo_pt": "Mais que romance, é a carta da escolha importante. Quando aparece, é hora de decidir o rumo ou de se alinhar consigo mesmo.",
+  "resumo_en": "More than romance, it's the card of the important choice. When it appears, it's time to decide your path or align with yourself.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "maior_07": {
+  "tipo": "arcano_maior",
+  "nome_pt": "O Carro",
+  "nome_en": "The Chariot",
+  "resumo_pt": "Avanço rápido depois de uma decisão acertada. Exige disciplina, e o progresso não pode ser a qualquer custo.",
+  "resumo_en": "Fast progress after a well-made decision. It demands discipline, and progress can't come at any cost.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "maior_08": {
+  "tipo": "arcano_maior",
+  "nome_pt": "A Força",
+  "nome_en": "Strength",
+  "resumo_pt": "Não é força física, é domar a fera com vontade e calma. Liderar fazendo o outro querer seguir.",
+  "resumo_en": "Not physical strength: taming the beast with will and calm. Leading so the other wants to follow.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "maior_09": {
+  "tipo": "arcano_maior",
+  "nome_pt": "O Eremita",
+  "nome_en": "The Hermit",
+  "resumo_pt": "Tempo consigo mesmo, buscando propósitos mais altos. Bom em doses, mas não pode virar fuga do mundo.",
+  "resumo_en": "Time with yourself, seeking higher purposes. Good in doses, but it must not become escape from the world.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "maior_10": {
+  "tipo": "arcano_maior",
+  "nome_pt": "A Roda da Fortuna",
+  "nome_en": "Wheel of Fortune",
+  "resumo_pt": "Tudo gira: bons e maus momentos passam. Quem aprende usa a roda a favor, quem não aprende repete a situação.",
+  "resumo_en": "Everything turns: good and bad moments pass. Those who learn ride the wheel; those who don't repeat the lesson.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "maior_11": {
+  "tipo": "arcano_maior",
+  "nome_pt": "A Justiça",
+  "nome_en": "Justice",
+  "resumo_pt": "Decisão pesada com razão, deixando a emoção de lado. Pode exigir sacrifício e traz a justiça que se merece, não a que se quer.",
+  "resumo_en": "A heavy decision made with reason, setting emotion aside. It may demand sacrifice and brings the justice you deserve, not the one you want.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "maior_12": {
+  "tipo": "arcano_maior",
+  "nome_pt": "O Pendurado",
+  "nome_en": "The Hanged Man",
+  "resumo_pt": "Vida que vira de pernas para o ar. Dá para ver as coisas de outro ângulo ou ficar reclamando. Sacrifícios acontecem.",
+  "resumo_en": "Life turned upside down. You can see things from another angle or just complain. Sacrifices happen.",
+  "sim_nao": "não",
+  "imagem": null
+ },
+ "maior_13": {
+  "tipo": "arcano_maior",
+  "nome_pt": "A Morte",
+  "nome_en": "Death",
+  "resumo_pt": "Não é morte física. É largar o que ficou inútil para o novo nascer, como a lagarta e a borboleta.",
+  "resumo_en": "Not physical death. It's letting go of what's become useless so the new can be born, like the caterpillar and the butterfly.",
+  "sim_nao": "não",
+  "imagem": null
+ },
+ "maior_14": {
+  "tipo": "arcano_maior",
+  "nome_pt": "A Temperança",
+  "nome_en": "Temperance",
+  "resumo_pt": "Fase de se reconstruir depois da perda. Pede tempo e retrabalho, sem ficar adiando para sempre.",
+  "resumo_en": "A phase of rebuilding after loss. It asks for time and rework, without postponing forever.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "maior_15": {
+  "tipo": "arcano_maior",
+  "nome_pt": "O Diabo",
+  "nome_en": "The Devil",
+  "resumo_pt": "Não é o mal. Mostra a relação com prazeres e vícios: tudo bem desfrutar, o problema é virar escravo. Correntes frouxas que só prendem quem aceita.",
+  "resumo_en": "Not evil. It shows your relationship with pleasures and vices: enjoying is fine, becoming a slave is the problem. Loose chains only bind those who accept them.",
+  "sim_nao": "não",
+  "imagem": null
+ },
+ "maior_16": {
+  "tipo": "arcano_maior",
+  "nome_pt": "A Torre",
+  "nome_en": "The Tower",
+  "resumo_pt": "O que foi mal construído desaba. Doloroso, mas necessário para erguer algo mais forte sobre as ruínas.",
+  "resumo_en": "What was badly built collapses. Painful, but necessary to raise something stronger over the ruins.",
+  "sim_nao": "não",
+  "imagem": null
+ },
+ "maior_17": {
+  "tipo": "arcano_maior",
+  "nome_pt": "A Estrela",
+  "nome_en": "The Star",
+  "resumo_pt": "Depois da queda, esperança e renovação. Devolver ao mundo o que se aprendeu e se abrir para novas oportunidades.",
+  "resumo_en": "After the fall, hope and renewal. Give back to the world what you learned and open up to new opportunities.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "maior_18": {
+  "tipo": "arcano_maior",
+  "nome_pt": "A Lua",
+  "nome_en": "The Moon",
+  "resumo_pt": "Medos, o que está escondido, emoções confusas. Só atravessa o caminho quem encara o que teme.",
+  "resumo_en": "Fears, what's hidden, confused emotions. Only those who face what they fear get through the path.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "maior_19": {
+  "tipo": "arcano_maior",
+  "nome_pt": "O Sol",
+  "nome_en": "The Sun",
+  "resumo_pt": "Brilho, vitória e vontade de crescer, como a leveza de uma criança. Aproveitar sem se gabar.",
+  "resumo_en": "Shine, victory and the will to grow, with a child's lightness. Enjoy it without bragging.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "maior_20": {
+  "tipo": "arcano_maior",
+  "nome_pt": "O Julgamento",
+  "nome_en": "Judgement",
+  "resumo_pt": "Hora de avaliar o caminho percorrido, assumir erros e acertos e se preparar para uma nova fase.",
+  "resumo_en": "Time to review the road traveled, own your mistakes and wins, and get ready for a new phase.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "maior_21": {
+  "tipo": "arcano_maior",
+  "nome_pt": "O Mundo",
+  "nome_en": "The World",
+  "resumo_pt": "Um ciclo fecha e já abre o próximo. Mostra conclusão, mas pede continuar a caminhada.",
+  "resumo_en": "A cycle closes and the next one opens. It shows completion, but asks you to keep walking.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "menor_wands_01": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Ás de Paus",
+  "nome_en": "Ace of Wands",
+  "resumo_pt": "Nova faísca de ímpeto e vontade de criar. Atenção para não endurecer: o bambu flexível sobrevive ao vendaval.",
+  "resumo_en": "A new spark of drive and the will to create. Careful not to stiffen: the flexible bamboo survives the storm.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "menor_wands_02": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Dois de Paus",
+  "nome_en": "Two of Wands",
+  "resumo_pt": "Já conquistou algo, mas olha para o horizonte. Pergunta se o que tem basta ou se vale ir além.",
+  "resumo_en": "You've already achieved something, but you're looking at the horizon. Ask yourself if what you have is enough or worth going beyond.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "menor_wands_03": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Três de Paus",
+  "nome_en": "Three of Wands",
+  "resumo_pt": "Ir além do que os outros já fizeram, com plano. Não só repetir o que já está estabelecido.",
+  "resumo_en": "Going beyond what others have done, with a plan. Not just repeating what's already established.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "menor_wands_04": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Quatro de Paus",
+  "nome_en": "Four of Wands",
+  "resumo_pt": "Valorizar o que já foi conquistado sem se prender a isso.",
+  "resumo_en": "Valuing what's been conquered without getting stuck in it.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "menor_wands_05": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Cinco de Paus",
+  "nome_en": "Five of Wands",
+  "resumo_pt": "Pequenas disputas que testam ideias. Debater é diferente de dialogar.",
+  "resumo_en": "Small disputes that test ideas. Debating is not the same as dialoguing.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "menor_wands_06": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Seis de Paus",
+  "nome_en": "Six of Wands",
+  "resumo_pt": "Primeira vitória depois do teste. Pode haver inveja ao redor.",
+  "resumo_en": "First victory after the test. There may be envy around.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "menor_wands_07": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Sete de Paus",
+  "nome_en": "Seven of Wands",
+  "resumo_pt": "Seu ponto de vista é testado e precisa ser defendido, sem ficar na defensiva o tempo todo.",
+  "resumo_en": "Your point of view is tested and must be defended, without staying on the defensive all the time.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "menor_wands_08": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Oito de Paus",
+  "nome_en": "Eight of Wands",
+  "resumo_pt": "Agir rápido e com inteligência, em vez de apenas reagir.",
+  "resumo_en": "Act fast and smart, instead of just reacting.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "menor_wands_09": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Nove de Paus",
+  "nome_en": "Nine of Wands",
+  "resumo_pt": "Já levou pancada e segue de guarda. Perceber o limite para não se martirizar.",
+  "resumo_en": "You've taken hits and stay on guard. Know your limits so you don't martyr yourself.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "menor_wands_10": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Dez de Paus",
+  "nome_en": "Ten of Wands",
+  "resumo_pt": "Muitas responsabilidades. Dividir tarefas para evitar burnout.",
+  "resumo_en": "Too many responsibilities. Share the load to avoid burnout.",
+  "sim_nao": "não",
+  "imagem": null
+ },
+ "corte_wands_page": {
+  "tipo": "carta_da_corte",
+  "nome_pt": "Pajem de Paus",
+  "nome_en": "Page of Wands",
+  "resumo_pt": "Criança exploradora e curiosa. Entusiasmo sem experiência.",
+  "resumo_en": "An exploring, curious child. Enthusiasm without experience.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "corte_wands_knight": {
+  "tipo": "carta_da_corte",
+  "nome_pt": "Cavaleiro de Paus",
+  "nome_en": "Knight of Wands",
+  "resumo_pt": "Adolescente exibido e aventureiro. Gosta de contar vantagem.",
+  "resumo_en": "A showy, adventurous teenager. Likes to brag.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "corte_wands_queen": {
+  "tipo": "carta_da_corte",
+  "nome_pt": "Rainha de Paus",
+  "nome_en": "Queen of Wands",
+  "resumo_pt": "Mãe líder e vaidosa, com domínio dos instintos.",
+  "resumo_en": "A leading, proud mother, in command of her instincts.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "corte_wands_king": {
+  "tipo": "carta_da_corte",
+  "nome_pt": "Rei de Paus",
+  "nome_en": "King of Wands",
+  "resumo_pt": "Pai herói e motivador. Quer que todos façam como ele.",
+  "resumo_en": "A heroic, motivating father. Wants everyone to do things his way.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "menor_cups_01": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Ás de Copas",
+  "nome_en": "Ace of Cups",
+  "resumo_pt": "Novo relacionamento ou nova forma de se relacionar, não só amoroso. Sem ir com sede demais ao pote.",
+  "resumo_en": "A new relationship or a new way of relating, not only romantic. Don't dive in too thirstily.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "menor_cups_02": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Dois de Copas",
+  "nome_en": "Two of Cups",
+  "resumo_pt": "Equilíbrio no relacionamento, amoroso, de amizade ou de negócios. Sem depender do outro para tudo.",
+  "resumo_en": "Balance in a relationship, loving, friendly or business. Don't depend on the other for everything.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "menor_cups_03": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Três de Copas",
+  "nome_en": "Three of Cups",
+  "resumo_pt": "Amizade e festa, o todo maior que a soma das partes. O problema é virar obsessão ou grupo fechado.",
+  "resumo_en": "Friendship and celebration, the whole greater than the sum of its parts. The problem is becoming obsession or a closed group.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "menor_cups_04": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Quatro de Copas",
+  "nome_en": "Four of Cups",
+  "resumo_pt": "Satisfação, mas pode virar desinteresse por o que a vida oferece.",
+  "resumo_en": "Satisfaction, but it can turn into disinterest in what life offers.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "menor_cups_05": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Cinco de Copas",
+  "nome_en": "Five of Cups",
+  "resumo_pt": "Frustração por o que se perdeu, sem ver o que ainda resta atrás de si.",
+  "resumo_en": "Frustration over what was lost, without seeing what still remains behind you.",
+  "sim_nao": "não",
+  "imagem": null
+ },
+ "menor_cups_06": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Seis de Copas",
+  "nome_en": "Six of Cups",
+  "resumo_pt": "Prazer simples ligado à infância e ao presente.",
+  "resumo_en": "Simple pleasure tied to childhood and the present.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "menor_cups_07": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Sete de Copas",
+  "nome_en": "Seven of Cups",
+  "resumo_pt": "Muitas opções, tantas que paralisam. Imaginação ajuda se virar ação.",
+  "resumo_en": "So many options they paralyze. Imagination helps if it turns into action.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "menor_cups_08": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Oito de Copas",
+  "nome_en": "Eight of Cups",
+  "resumo_pt": "Sair de algo em que investiu, para ganhar clareza. Sem ser cruel.",
+  "resumo_en": "Leaving something you invested in, to gain clarity. Without being cruel.",
+  "sim_nao": "não",
+  "imagem": null
+ },
+ "menor_cups_09": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Nove de Copas",
+  "nome_en": "Nine of Cups",
+  "resumo_pt": "Desejo realizado, mas com risco de exagero e de aparentar mais do que é.",
+  "resumo_en": "A wish fulfilled, but with the risk of excess and of seeming more than you are.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "menor_cups_10": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Dez de Copas",
+  "nome_en": "Ten of Cups",
+  "resumo_pt": "Felicidade como estado, não como objetivo. Não depositar tudo em uma pessoa ou fato.",
+  "resumo_en": "Happiness as a state, not as a goal. Don't bet everything on one person or event.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "corte_cups_page": {
+  "tipo": "carta_da_corte",
+  "nome_pt": "Pajem de Copas",
+  "nome_en": "Page of Cups",
+  "resumo_pt": "Criança poética e intensa. Emoções à flor da pele.",
+  "resumo_en": "A poetic, intense child. Emotions on the surface.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "corte_cups_knight": {
+  "tipo": "carta_da_corte",
+  "nome_pt": "Cavaleiro de Copas",
+  "nome_en": "Knight of Cups",
+  "resumo_pt": "Adolescente sentimental e cavalheiro. Quer que todos sejam como ele.",
+  "resumo_en": "A sentimental, gallant teenager. Wants everyone to be like him.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "corte_cups_queen": {
+  "tipo": "carta_da_corte",
+  "nome_pt": "Rainha de Copas",
+  "nome_en": "Queen of Cups",
+  "resumo_pt": "Mãe que escuta e aconselha. Mistura as emoções com as do outro.",
+  "resumo_en": "A mother who listens and advises. She mixes her emotions with everyone else's.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "corte_cups_king": {
+  "tipo": "carta_da_corte",
+  "nome_pt": "Rei de Copas",
+  "nome_en": "King of Cups",
+  "resumo_pt": "Controla as emoções, mas pode virar superficial.",
+  "resumo_en": "He controls his emotions, but can turn superficial.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "menor_swords_01": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Ás de Espadas",
+  "nome_en": "Ace of Swords",
+  "resumo_pt": "Nova ideia ou forma de pensar. Mente afiada ajuda, mas pode virar esperteza usada para o mal.",
+  "resumo_en": "A new idea or way of thinking. A sharp mind helps, but it can turn into cleverness used for harm.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "menor_swords_02": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Dois de Espadas",
+  "nome_en": "Two of Swords",
+  "resumo_pt": "Paz consigo mesmo antes de decidir. O risco é ficar julgando sem nunca decidir.",
+  "resumo_en": "Peace with yourself before deciding. The risk is judging forever without ever deciding.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "menor_swords_03": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Três de Espadas",
+  "nome_en": "Three of Swords",
+  "resumo_pt": "Certos sacrifícios são necessários. Ver com clareza qual é, sem ficar preso ao desgosto.",
+  "resumo_en": "Some sacrifices are necessary. See clearly which one, without dwelling in sorrow.",
+  "sim_nao": "não",
+  "imagem": null
+ },
+ "menor_swords_04": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Quatro de Espadas",
+  "nome_en": "Four of Swords",
+  "resumo_pt": "Pausa para refletir depois da batalha. Não pode virar adiar para sempre.",
+  "resumo_en": "A pause to reflect after the battle. It must not become postponing forever.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "menor_swords_05": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Cinco de Espadas",
+  "nome_en": "Five of Swords",
+  "resumo_pt": "Derrota e vitória amarga. Vale perguntar se a briga valia a pena, de qualquer lado.",
+  "resumo_en": "Defeat and bitter victory. Worth asking if the fight was worth it, on either side.",
+  "sim_nao": "não",
+  "imagem": null
+ },
+ "menor_swords_06": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Seis de Espadas",
+  "nome_en": "Six of Swords",
+  "resumo_pt": "Afastar-se do problema para enxergá-lo melhor, sem fugir nem se fazer de vítima.",
+  "resumo_en": "Stepping away from the problem to see it better, without fleeing or playing the victim.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "menor_swords_07": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Sete de Espadas",
+  "nome_en": "Seven of Swords",
+  "resumo_pt": "Usar a mente para evitar a batalha. Pode ser inteligência ou truque egoísta.",
+  "resumo_en": "Using the mind to avoid the battle. It can be intelligence or a selfish trick.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "menor_swords_08": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Oito de Espadas",
+  "nome_en": "Eight of Swords",
+  "resumo_pt": "Restrições que muitas vezes são autoimpostas. Dá para sair.",
+  "resumo_en": "Restrictions that are often self-imposed. There's a way out.",
+  "sim_nao": "não",
+  "imagem": null
+ },
+ "menor_swords_09": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Nove de Espadas",
+  "nome_en": "Nine of Swords",
+  "resumo_pt": "Desespero que revela o peso da situação. Acuado, dá para achar saída.",
+  "resumo_en": "Despair that reveals the weight of the situation. Cornered, you can still find a way out.",
+  "sim_nao": "não",
+  "imagem": null
+ },
+ "menor_swords_10": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Dez de Espadas",
+  "nome_en": "Ten of Swords",
+  "resumo_pt": "Fundo do poço: pior do que isso não fica. Largar a ideia ou relação que não funciona.",
+  "resumo_en": "Rock bottom: it can't get worse than this. Let go of the idea or relationship that doesn't work.",
+  "sim_nao": "não",
+  "imagem": null
+ },
+ "corte_swords_page": {
+  "tipo": "carta_da_corte",
+  "nome_pt": "Pajem de Espadas",
+  "nome_en": "Page of Swords",
+  "resumo_pt": "Criança reservada que defende o que ama. Pode indicar alguém na defensiva.",
+  "resumo_en": "A reserved child who defends what they love. May indicate someone on the defensive.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "corte_swords_knight": {
+  "tipo": "carta_da_corte",
+  "nome_pt": "Cavaleiro de Espadas",
+  "nome_en": "Knight of Swords",
+  "resumo_pt": "Adolescente que se joga e atropela. Argumenta muito, machuca sem ver.",
+  "resumo_en": "A teenager who charges in and tramples. Argues a lot, hurts without noticing.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "corte_swords_queen": {
+  "tipo": "carta_da_corte",
+  "nome_pt": "Rainha de Espadas",
+  "nome_en": "Queen of Swords",
+  "resumo_pt": "Matriarca da razão. Vê além, mas é fria e crítica.",
+  "resumo_en": "The matriarch of reason. Sees beyond, but is cold and critical.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "corte_swords_king": {
+  "tipo": "carta_da_corte",
+  "nome_pt": "Rei de Espadas",
+  "nome_en": "King of Swords",
+  "resumo_pt": "Sabedoria da experiência. Pode ouvir só a si mesmo.",
+  "resumo_en": "Wisdom from experience. May listen only to himself.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "menor_pentacles_01": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Ás de Ouros",
+  "nome_en": "Ace of Pentacles",
+  "resumo_pt": "Oportunidade ou habilidade nova oferecida. Tomar cuidado para não aceitar apenas por sentir obrigação.",
+  "resumo_en": "A new opportunity or skill on offer. Careful not to accept just out of obligation.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "menor_pentacles_02": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Dois de Ouros",
+  "nome_en": "Two of Pentacles",
+  "resumo_pt": "Equilibrar e adaptar recursos como um malabarista. Sem se deixar levar sem questionar.",
+  "resumo_en": "Balancing and adapting resources like a juggler. Without drifting along unquestioningly.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "menor_pentacles_03": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Três de Ouros",
+  "nome_en": "Three of Pentacles",
+  "resumo_pt": "Trabalho e resultado, com apoio dos outros. Atenção ao egoísmo ou a trabalhar fora de sintonia.",
+  "resumo_en": "Work and results, with support from others. Watch out for selfishness or working out of sync.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "menor_pentacles_04": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Quatro de Ouros",
+  "nome_en": "Four of Pentacles",
+  "resumo_pt": "Guardar recursos com sabedoria. Cuidado com ciúme e apego a pessoas e coisas.",
+  "resumo_en": "Saving resources wisely. Beware jealousy and attachment to people and things.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "menor_pentacles_05": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Cinco de Ouros",
+  "nome_en": "Five of Pentacles",
+  "resumo_pt": "Crise que mostra necessidades reais e amigos de verdade. Não se entregar a ela.",
+  "resumo_en": "A crisis that shows real needs and true friends. Don't surrender to it.",
+  "sim_nao": "não",
+  "imagem": null
+ },
+ "menor_pentacles_06": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Seis de Ouros",
+  "nome_en": "Six of Pentacles",
+  "resumo_pt": "Dar o que o outro precisa, não o que quer. Cuidado com quem pede ou dá por interesse.",
+  "resumo_en": "Giving what the other needs, not what they want. Beware those who ask or give out of self-interest.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "menor_pentacles_07": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Sete de Ouros",
+  "nome_en": "Seven of Pentacles",
+  "resumo_pt": "Pensar no tempo certo de colher ou plantar de novo.",
+  "resumo_en": "Thinking about the right time to harvest or plant again.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "menor_pentacles_08": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Oito de Ouros",
+  "nome_en": "Eight of Pentacles",
+  "resumo_pt": "Voltar ao básico e praticar. Não só polir o que já está feito.",
+  "resumo_en": "Back to basics and practice. Not just polishing what's already done.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "menor_pentacles_09": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Nove de Ouros",
+  "nome_en": "Nine of Pentacles",
+  "resumo_pt": "Frutos do esforço. Esforço sozinho não garante o resultado.",
+  "resumo_en": "Fruits of effort. Effort alone doesn't guarantee the result.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "menor_pentacles_10": {
+  "tipo": "arcano_menor",
+  "nome_pt": "Dez de Ouros",
+  "nome_en": "Ten of Pentacles",
+  "resumo_pt": "O que deixar aos outros: conhecimento, exemplo, recursos.",
+  "resumo_en": "What to leave to others: knowledge, example, resources.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "corte_pentacles_page": {
+  "tipo": "carta_da_corte",
+  "nome_pt": "Pajem de Ouros",
+  "nome_en": "Page of Pentacles",
+  "resumo_pt": "Criança colecionadora e silenciosa, voltada ao material.",
+  "resumo_en": "A quiet, collecting child, focused on the material.",
+  "sim_nao": "talvez",
+  "imagem": null
+ },
+ "corte_pentacles_knight": {
+  "tipo": "carta_da_corte",
+  "nome_pt": "Cavaleiro de Ouros",
+  "nome_en": "Knight of Pentacles",
+  "resumo_pt": "Adolescente cuidadoso e nerd que resolve. Pode tomar o crédito só para si.",
+  "resumo_en": "A careful, nerdy teenager who gets things done. May take all the credit.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "corte_pentacles_queen": {
+  "tipo": "carta_da_corte",
+  "nome_pt": "Rainha de Ouros",
+  "nome_en": "Queen of Pentacles",
+  "resumo_pt": "Mãe provedora. Dá tudo para não lidar com a carência.",
+  "resumo_en": "A providing mother. Gives everything to avoid facing neediness.",
+  "sim_nao": "sim",
+  "imagem": null
+ },
+ "corte_pentacles_king": {
+  "tipo": "carta_da_corte",
+  "nome_pt": "Rei de Ouros",
+  "nome_en": "King of Pentacles",
+  "resumo_pt": "Pai que dá recursos e quer o controle. Trabalhador compulsivo.",
+  "resumo_en": "A father who provides resources and wants control. A compulsive worker.",
+  "sim_nao": "talvez",
+  "imagem": null
+ }
+}
