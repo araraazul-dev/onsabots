@@ -116,6 +116,9 @@ class Bot:
                 self.call("sendMessage", chat_id=chat, text=conf)
             return
         cmd = text.split()[0].split("@")[0].lower()
+        # EN command names (PT aliases still accepted): /discounts /onsapurr /socials /custom /remove
+        cmd = {"/discounts": "/descontos", "/onsapurr": "/onsaronrona", "/socials": "/onsinhaonline",
+               "/custom": "/customizado", "/remove": "/tirar"}.get(cmd, cmd)
         arg = text[len(text.split()[0]):].strip()
         if cmd == "/start":
             welcome = txt("WELCOME")
@@ -170,12 +173,12 @@ class Bot:
                 self._save(self.subs_file, subs)
                 conf = ("anotado! tu vai receber notificação de: " + (", ".join(picked) if picked else "nenhum tópico")) if self.lang == "br" else ("done! you'll get notifications for: " + (", ".join(picked) if picked else "no topics"))
                 self.call("sendMessage", chat_id=chat, text=conf)
-        elif cmd in ("/customizado", "/custom"):
+        elif cmd == "/customizado":
             subs = self._load(self.subs_file, {})
             self.entry(subs, chat)["awaiting_keyword"] = True
             self._save(self.subs_file, subs)
             self.call("sendMessage", chat_id=chat, text=txt("CUSTOMIZADO_ASK"))
-        elif cmd in ("/tirar", "/remove"):
+        elif cmd == "/tirar":
             subs = self._load(self.subs_file, {})
             e = self.entry(subs, chat)
             kws = e.get("keywords", [])
@@ -232,6 +235,22 @@ class Bot:
             self.offset = int(open(self.offset_file).read().strip())
         except Exception:
             self.offset = 0
+        cmds = ([("descontos","links de marketplace com desconto"),("onsaronrona","notificações personalizadas"),
+                 ("onsinhaonline","minhas redes sociais e sites"),("ururu","foto do ururu + meditação"),
+                 ("temis","foto da temis + vídeo"),("malu","foto da malu + tópico do reddit"),
+                 ("ratazano","limpeza espiritual de 21 dias"),("topicos","escolher tópicos de notificação"),
+                 ("customizado","notificação por produto"),("tirar","remover produto")]
+                if self.lang == "br" else
+                [("discounts","marketplace links with discounts"),("onsapurr","personalized notifications"),
+                 ("socials","my social networks and sites"),("ururu","ururu photo + guided meditation"),
+                 ("temis","temis photo + youtube video"),("malu","malu photo + reddit topic"),
+                 ("ratazano","21-day spiritual cleanse"),("topicos","choose notification topics"),
+                 ("custom","notification for a product"),("remove","remove a product")])
+        try:
+            r = self.call("setMyCommands", commands=json.dumps([{"command": c, "description": d} for c, d in cmds]))
+            print(f"{self.handle} setMyCommands: {r.get('ok')}", flush=True)
+        except Exception as e:
+            print("setMyCommands error:", e, flush=True)
         print(f"{self.handle} polling from offset {self.offset}", flush=True)
         while True:
             try:
