@@ -8,7 +8,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "forte",
   "sim_nao_texto": "Vai ser uma aventura.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "It's going to be an adventure."
  },
  "maior_01": {
   "tipo": "arcano_maior",
@@ -19,7 +20,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Tem tudo para alcançar o objetivo, falta agir.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "You have everything to reach the goal, you just need to act."
  },
  "maior_02": {
   "tipo": "arcano_maior",
@@ -30,7 +32,8 @@
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Esperar cerca de um mês.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Wait about a month."
  },
  "maior_03": {
   "tipo": "arcano_maior",
@@ -41,7 +44,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Vai aproveitar muita coisa boa.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "You'll enjoy many good things."
  },
  "maior_04": {
   "tipo": "arcano_maior",
@@ -52,7 +56,8 @@
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Precisa equilibrar lógica e emoção.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "You need to balance logic and emotion."
  },
  "maior_05": {
   "tipo": "arcano_maior",
@@ -63,7 +68,8 @@
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Depende da opinião de alguém com poder.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "It depends on the opinion of someone in power."
  },
  "maior_06": {
   "tipo": "arcano_maior",
@@ -74,7 +80,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": ""
  },
  "maior_07": {
   "tipo": "arcano_maior",
@@ -85,7 +92,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Sabe o que quer e está a todo vapor.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "You know what you want and you're going full steam."
  },
  "maior_08": {
   "tipo": "arcano_maior",
@@ -96,7 +104,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Se usar os impulsos com inteligência.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "If you use your impulses wisely."
  },
  "maior_09": {
   "tipo": "arcano_maior",
@@ -107,7 +116,8 @@
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Repensar os motivos ou pedir ajuda de um mentor.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Rethink your reasons or ask a mentor for help."
  },
  "maior_10": {
   "tipo": "arcano_maior",
@@ -118,7 +128,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "De forma inesperada.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "In an unexpected way."
  },
  "maior_11": {
   "tipo": "arcano_maior",
@@ -129,7 +140,8 @@
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Depende do carma.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "It depends on karma."
  },
  "maior_12": {
   "tipo": "arcano_maior",
@@ -140,7 +152,8 @@
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Melhor esperar e observar; o caminho aparece.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Better to wait and watch; the path will show itself."
  },
  "maior_13": {
   "tipo": "arcano_maior",
@@ -151,7 +164,8 @@
   "sim_nao": "não",
   "sim_nao_forca": "forte",
   "sim_nao_texto": "Hora de transformar essa área, e a mudança foge do controle.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Time to transform this area, and the change is out of your control."
  },
  "maior_14": {
   "tipo": "arcano_maior",
@@ -162,7 +176,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Se souber ver os dois lados.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "If you can see both sides."
  },
  "maior_15": {
   "tipo": "arcano_maior",
@@ -173,7 +188,8 @@
   "sim_nao": "não",
   "sim_nao_forca": "forte",
   "sim_nao_texto": "Melhor nem dar certo, pois não é bom.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Better if it doesn't work out, it's not good for you."
  },
  "maior_16": {
   "tipo": "arcano_maior",
@@ -184,7 +200,8 @@
   "sim_nao": "não",
   "sim_nao_forca": "forte",
   "sim_nao_texto": "É preciso sacudir as estruturas para algo melhor vir.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "The structures need shaking for something better to come."
  },
  "maior_17": {
   "tipo": "arcano_maior",
@@ -195,7 +212,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Os desejos se realizam.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Wishes come true."
  },
  "maior_18": {
   "tipo": "arcano_maior",
@@ -206,7 +224,8 @@
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Pelo menos por ora; esperar cerca de um mês.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "At least for now; wait about a month."
  },
  "maior_19": {
   "tipo": "arcano_maior",
@@ -217,7 +236,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Vai ficar muito feliz com o resultado.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "You'll be very happy with the result."
  },
  "maior_20": {
   "tipo": "arcano_maior",
@@ -228,7 +248,8 @@
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Se aceitar seu papel e seu poder de transformar a situação.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "If you accept your role and your power to change the situation."
  },
  "maior_21": {
   "tipo": "arcano_maior",
@@ -239,7 +260,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "forte",
   "sim_nao_texto": "Mas as coisas ficam diferentes depois.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "But things look different afterwards."
  },
  "menor_wands_01": {
   "tipo": "arcano_menor",
@@ -250,7 +272,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "forte",
   "sim_nao_texto": "Atenção para agir na hora certa.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Be careful to act at the right time."
  },
  "menor_wands_02": {
   "tipo": "arcano_menor",
@@ -261,7 +284,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Planejar direitinho.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Plan it out carefully."
  },
  "menor_wands_03": {
   "tipo": "arcano_menor",
@@ -272,7 +296,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Mais de uma oportunidade.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "More than one opportunity."
  },
  "menor_wands_04": {
   "tipo": "arcano_menor",
@@ -283,7 +308,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "forte",
   "sim_nao_texto": "Com direito a festa.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "With a celebration included."
  },
  "menor_wands_05": {
   "tipo": "arcano_menor",
@@ -294,7 +320,8 @@
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Se levar as coisas mais a sério.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "If you take things more seriously."
  },
  "menor_wands_06": {
   "tipo": "arcano_menor",
@@ -305,7 +332,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "forte",
   "sim_nao_texto": "E com elogios de todos.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "And with everyone's praise."
  },
  "menor_wands_07": {
   "tipo": "arcano_menor",
@@ -316,7 +344,8 @@
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Muita oposição.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Lots of opposition."
  },
  "menor_wands_08": {
   "tipo": "arcano_menor",
@@ -327,7 +356,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Rápido, antes do esperado.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Fast, sooner than expected."
  },
  "menor_wands_09": {
   "tipo": "arcano_menor",
@@ -338,7 +368,8 @@
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Se mantiver os pés no chão.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "If you keep your feet on the ground."
  },
  "menor_wands_10": {
   "tipo": "arcano_menor",
@@ -349,7 +380,8 @@
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Se trabalhar duro.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "If you work hard."
  },
  "corte_wands_page": {
   "tipo": "carta_da_corte",
@@ -360,7 +392,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Com ajuda da pessoa descrita pela carta, ou por conta própria se for sua carta pessoal.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "With help from the person the card describes, or on your own if it's your personal card."
  },
  "corte_wands_knight": {
   "tipo": "carta_da_corte",
@@ -371,7 +404,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Com ajuda da pessoa descrita pela carta, ou por conta própria se for sua carta pessoal.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "With help from the person the card describes, or on your own if it's your personal card."
  },
  "corte_wands_queen": {
   "tipo": "carta_da_corte",
@@ -382,7 +416,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Com ajuda da pessoa descrita pela carta, ou por conta própria se for sua carta pessoal.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "With help from the person the card describes, or on your own if it's your personal card."
  },
  "corte_wands_king": {
   "tipo": "carta_da_corte",
@@ -393,7 +428,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Com ajuda da pessoa descrita pela carta, ou por conta própria se for sua carta pessoal.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "With help from the person the card describes, or on your own if it's your personal card."
  },
  "menor_cups_01": {
   "tipo": "arcano_menor",
@@ -404,7 +440,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Vem uma oferta, aproveite.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "An offer is coming, take it."
  },
  "menor_cups_02": {
   "tipo": "arcano_menor",
@@ -415,7 +452,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Por meio de uma parceria.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Through a partnership."
  },
  "menor_cups_03": {
   "tipo": "arcano_menor",
@@ -426,7 +464,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Por meio de amigos ou de um grupo.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Through friends or a group."
  },
  "menor_cups_04": {
   "tipo": "arcano_menor",
@@ -437,7 +476,8 @@
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Repensar se o objetivo é mesmo o que quer.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Rethink whether the goal is really what you want."
  },
  "menor_cups_05": {
   "tipo": "arcano_menor",
@@ -448,7 +488,8 @@
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Parar de chorar pelo leite derramado e ver o lado bom.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Stop crying over spilled milk and look on the bright side."
  },
  "menor_cups_06": {
   "tipo": "arcano_menor",
@@ -459,7 +500,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Por meio de alguém de longa data.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Through someone you've known for a long time."
  },
  "menor_cups_07": {
   "tipo": "arcano_menor",
@@ -470,7 +512,8 @@
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Depende de decidir o que quer de verdade.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "It depends on deciding what you truly want."
  },
  "menor_cups_08": {
   "tipo": "arcano_menor",
@@ -481,7 +524,8 @@
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Hora de abandonar o objetivo.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Time to give up the goal."
  },
  "menor_cups_09": {
   "tipo": "arcano_menor",
@@ -492,7 +536,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "forte",
   "sim_nao_texto": "Tudo, mas cuidado com o que deseja.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Everything, but be careful what you wish for."
  },
  "menor_cups_10": {
   "tipo": "arcano_menor",
@@ -503,7 +548,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "forte",
   "sim_nao_texto": "Tudo o que imaginou acontece.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Everything you imagined happens."
  },
  "corte_cups_page": {
   "tipo": "carta_da_corte",
@@ -514,7 +560,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Com ajuda da pessoa descrita pela carta, ou por conta própria.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "With help from the person the card describes, or on your own."
  },
  "corte_cups_knight": {
   "tipo": "carta_da_corte",
@@ -525,7 +572,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Com ajuda da pessoa descrita pela carta, ou por conta própria.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "With help from the person the card describes, or on your own."
  },
  "corte_cups_queen": {
   "tipo": "carta_da_corte",
@@ -536,7 +584,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Com ajuda da pessoa descrita pela carta, ou por conta própria.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "With help from the person the card describes, or on your own."
  },
  "corte_cups_king": {
   "tipo": "carta_da_corte",
@@ -547,7 +596,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Com ajuda da pessoa descrita pela carta, ou por conta própria.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "With help from the person the card describes, or on your own."
  },
  "menor_swords_01": {
   "tipo": "arcano_menor",
@@ -558,7 +608,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "A verdade vem à tona, talvez de forma brusca, e traz alívio.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "The truth comes out, maybe abruptly, and brings relief."
  },
  "menor_swords_02": {
   "tipo": "arcano_menor",
@@ -569,7 +620,8 @@
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Muita indecisão.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Lots of indecision."
  },
  "menor_swords_03": {
   "tipo": "arcano_menor",
@@ -580,7 +632,8 @@
   "sim_nao": "não",
   "sim_nao_forca": "forte",
   "sim_nao_texto": "",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": ""
  },
  "menor_swords_04": {
   "tipo": "arcano_menor",
@@ -591,7 +644,8 @@
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Preparar-se, sem agir ainda.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Get ready, without acting yet."
  },
  "menor_swords_05": {
   "tipo": "arcano_menor",
@@ -602,7 +656,8 @@
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Inveja, calúnia e briga demais.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Too much envy, gossip and fighting."
  },
  "menor_swords_06": {
   "tipo": "arcano_menor",
@@ -613,7 +668,8 @@
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Melhora, mas devagar.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "It gets better, but slowly."
  },
  "menor_swords_07": {
   "tipo": "arcano_menor",
@@ -624,7 +680,8 @@
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Se for bem esperto.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "If you're really smart about it."
  },
  "menor_swords_08": {
   "tipo": "arcano_menor",
@@ -635,7 +692,8 @@
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Dá para mudar a situação analisando com lógica.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "You can change the situation by looking at it with logic."
  },
  "menor_swords_09": {
   "tipo": "arcano_menor",
@@ -646,7 +704,8 @@
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Perder o sono não adianta.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Losing sleep won't help."
  },
  "menor_swords_10": {
   "tipo": "arcano_menor",
@@ -657,7 +716,8 @@
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Depois disso as coisas melhoram.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Things get better after that."
  },
  "corte_swords_page": {
   "tipo": "carta_da_corte",
@@ -668,7 +728,8 @@
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Costuma trazer notícia negativa.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "It usually brings bad news."
  },
  "corte_swords_knight": {
   "tipo": "carta_da_corte",
@@ -679,7 +740,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Com ajuda da pessoa descrita pela carta, ou por conta própria.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "With help from the person the card describes, or on your own."
  },
  "corte_swords_queen": {
   "tipo": "carta_da_corte",
@@ -690,7 +752,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Com ajuda da pessoa descrita pela carta, ou por conta própria.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "With help from the person the card describes, or on your own."
  },
  "corte_swords_king": {
   "tipo": "carta_da_corte",
@@ -701,7 +764,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Com ajuda da pessoa descrita pela carta, ou por conta própria.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "With help from the person the card describes, or on your own."
  },
  "menor_pentacles_01": {
   "tipo": "arcano_menor",
@@ -712,7 +776,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Atenção a uma oferta concreta.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Watch for a concrete offer."
  },
  "menor_pentacles_02": {
   "tipo": "arcano_menor",
@@ -723,7 +788,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Muita atividade e compromissos.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Lots of activity and commitments."
  },
  "menor_pentacles_03": {
   "tipo": "arcano_menor",
@@ -734,7 +800,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Com ajuda de colegas de trabalho.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "With help from coworkers."
  },
  "menor_pentacles_04": {
   "tipo": "arcano_menor",
@@ -745,7 +812,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Se manter as coisas como estão por ora.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "If you keep things as they are for now."
  },
  "menor_pentacles_05": {
   "tipo": "arcano_menor",
@@ -756,7 +824,8 @@
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Ignorando uma ajuda importante bem perto.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Ignoring important help that's very close."
  },
  "menor_pentacles_06": {
   "tipo": "arcano_menor",
@@ -767,7 +836,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Terá de negociar e dar algo em troca.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "You'll have to negotiate and give something in return."
  },
  "menor_pentacles_07": {
   "tipo": "arcano_menor",
@@ -778,7 +848,8 @@
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Esperar um pouco antes de agir.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Wait a little before acting."
  },
  "menor_pentacles_08": {
   "tipo": "arcano_menor",
@@ -789,7 +860,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Exige mais trabalho e treino.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "It takes more work and practice."
  },
  "menor_pentacles_09": {
   "tipo": "arcano_menor",
@@ -800,7 +872,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Por mérito próprio.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "On your own merit."
  },
  "menor_pentacles_10": {
   "tipo": "arcano_menor",
@@ -811,7 +884,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "forte",
   "sim_nao_texto": "E com o apoio da família.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "And with the family's support."
  },
  "corte_pentacles_page": {
   "tipo": "carta_da_corte",
@@ -822,7 +896,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Sim, mas as coisas vêm no tempo delas, com planejamento e cautela.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Yes, but things come in their own time, with planning and caution."
  },
  "corte_pentacles_knight": {
   "tipo": "carta_da_corte",
@@ -833,7 +908,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Sim, mas as coisas vêm no tempo delas, com planejamento e cautela.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Yes, but things come in their own time, with planning and caution."
  },
  "corte_pentacles_queen": {
   "tipo": "carta_da_corte",
@@ -844,7 +920,8 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Sim, mas as coisas vêm no tempo delas, com planejamento e cautela.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Yes, but things come in their own time, with planning and caution."
  },
  "corte_pentacles_king": {
   "tipo": "carta_da_corte",
@@ -855,6 +932,7 @@
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Sim, mas as coisas vêm no tempo delas, com planejamento e cautela.",
-  "imagem": null
+  "imagem": null,
+  "sim_nao_texto_en": "Yes, but things come in their own time, with planning and caution."
  }
 }

@@ -12,7 +12,7 @@ COMMANDS_BR = [("start","começar"),("descontos","links de marketplace com desco
     ("onsinhaonline","minhas redes sociais e sites"),("tarot","tiragem de tarot"),("ururu","foto do ururu + meditação"),
     ("temis","foto da temis + vídeo"),("malu","foto da malu + tópico do reddit"),
     ("ratazano","limpeza espiritual de 21 dias"),("topicos","escolher tópicos de notificação"),
-    ("customizado","notificação por produto")]
+    ("custom","notificação por produto")]
 COMMANDS_EN = [("start","start"),("discounts","marketplace links with discounts"),("onsapurr","personalized notifications"),
     ("socials","my social networks and sites"),("tarot","tarot reading"),("ururu","ururu photo + guided meditation"),
     ("temis","temis photo + youtube video"),("malu","malu photo + reddit topic"),
@@ -175,7 +175,7 @@ class Bot:
                 base = ({"sim": "SIM ✨", "não": "NÃO 🌑", "talvez": "TALVEZ 🌗"} if self.lang == "br" else {"sim": "YES ✨", "não": "NO 🌑", "talvez": "MAYBE 🌗"}).get(dados.get("sim_nao"), "")
                 if dados.get("sim_nao_forca") == "forte" and base:
                     base = base.replace(" ✨", "! ✨").replace(" 🌑", "! 🌑").replace(" 🌗", "! 🌗")
-                texto = dados.get("sim_nao_texto") or ""
+                texto = (dados.get("sim_nao_texto_en") if self.lang == "en" else dados.get("sim_nao_texto")) or ""
                 linha = f"a resposta: <b>{base}</b>" if self.lang == "br" else f"the answer: <b>{base}</b>"
                 if texto:
                     linha += f"\n{texto}"
@@ -270,7 +270,7 @@ class Bot:
                  ("onsinhaonline","minhas redes sociais e sites"),("tarot","tiragem de tarot"),("ururu","foto do ururu + meditação"),
                  ("temis","foto da temis + vídeo"),("malu","foto da malu + tópico do reddit"),
                  ("ratazano","limpeza espiritual de 21 dias"),("topicos","escolher tópicos de notificação"),
-                 ("customizado","notificação por produto")]
+                 ("custom","notificação por produto")]
                 if self.lang == "br" else
                 [("discounts","marketplace links with discounts"),("onsapurr","personalized notifications"),
                  ("socials","my social networks and sites"),("tarot","tarot reading"),("ururu","ururu photo + guided meditation"),

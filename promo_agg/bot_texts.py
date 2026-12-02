@@ -13,6 +13,7 @@ WELCOME_BR = """｡°✩˖ bem vindo ao bot da onsa ˖✩°｡
 @promosdaonsa é onde posto promoções...
 
 esse bot também tem funcionalidades especiais:
+
 /descontos eu transformo links de marketplace (aliexpress, shopee, mercado livre, amazon) em links com <b>desconto</b>, quando aplicável.
 /onsaronrona você ativa <b>notificações</b> personalizadas, caso deixe canais e grupos silenciados
 /onsinhaonline eu te mando uma lista das minhas <b>redes sociais</b> e sites
@@ -43,7 +44,7 @@ this bot also has special features:
 /ratazano I send you a 21 day <b>spiritual cleanse</b>"""
 
 # ---- /onsaronrona (exact texts, 47737101/47738685; delivered by the bot in the person's DM, 47739008) ----
-ONSARONRONA_OPTIONS_BR = "<b>/single</b> vc recebe apenas uma <b>notificação por dia</b>\n<b>/regular</b> vc recebe <b>3~5 notificações por dia</b>\n<b>/all</b> vc recebe <b>todas as notificações</b>, inclusive as de posts silenciados nos grupos\n<b>/recap</b> vc recebe apenas nossos <b>resumos semanais</b>\n<b>/customizado</b> vc escolhe um <b>produto</b> e recebe notificação quando ele aparecer"
+ONSARONRONA_OPTIONS_BR = "<b>/single</b> vc recebe apenas uma <b>notificação por dia</b>\n<b>/regular</b> vc recebe <b>3~5 notificações por dia</b>\n<b>/all</b> vc recebe <b>todas as notificações</b>, inclusive as de posts silenciados nos grupos\n<b>/recap</b> vc recebe apenas nossos <b>resumos semanais</b>\n<b>/custom</b> vc escolhe um <b>produto</b> e recebe notificação quando ele aparecer"
 ONSARONRONA_REPLY_BR = {"single": "vc recebe apenas uma notificação por dia", "all": "vc ativa todas as notificações, inclusive as de posts silenciados nos grupos", "regular": "vc recebe 3~5 notificações por dia", "recap": "vc recebe apenas nossos resumos semanais"}
 # EN DRAFTS pending her review
 ONSARONRONA_OPTIONS_EN_DRAFT = "<b>/single</b> you get only <b>one notification per day</b>\n<b>/regular</b> you get <b>3~5 notifications per day</b>\n<b>/all</b> you get <b>all notifications</b>, including posts silenced in the groups\n<b>/recap</b> you get only our <b>weekly recaps</b>\n<b>/custom</b> you pick a <b>product</b> and get a notification when it shows up"
