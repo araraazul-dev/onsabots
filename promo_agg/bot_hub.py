@@ -218,8 +218,8 @@ class Bot:
                 self.call("sendMessage", chat_id=chat, text=txt("CUSTOMIZADO_REMOVED").format(kw=kw), parse_mode="HTML")
             else:
                 self.call("sendMessage", chat_id=chat, text=txt("CUSTOMIZADO_NONE"))
-        elif cmd == "/onsaronrona":
-            sub = arg.lower()
+        elif cmd == "/onsaronrona" or cmd in ("/single", "/regular", "/all", "/recap"):
+            sub = cmd[1:] if cmd != "/onsaronrona" else arg.lower()
             replies = txt("ONSARONRONA_REPLY")
             if sub in replies:
                 subs = self._load(self.subs_file, {})
