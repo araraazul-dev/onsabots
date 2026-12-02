@@ -61,6 +61,14 @@ class Bot:
             return json.loads(r.read())
 
     # ---- state ----
+    def entry(self, subs, chat):
+        # normalize legacy plain-string subs (mode only) to dicts with keywords
+        e = subs.get(str(chat))
+        if not isinstance(e, dict):
+            e = {"mode": e} if isinstance(e, str) else {}
+            subs[str(chat)] = e
+        return e
+
     def _load(self, path, default):
         try:
             return json.load(open(path))
@@ -86,6 +94,15 @@ class Bot:
                 return
             subs = self._load(self.subs_file, {})
             entry = subs.get(str(chat))
+            if isinstance(entry, dict) and entry.get("awaiting_keyword") and text and not text.startswith("http"):
+                entry.pop("awaiting_keyword", None)
+                kws = entry.setdefault("keywords", [])
+                kw = text.lower().strip()
+                if kw not in kws:
+                    kws.append(kw)
+                self._save(self.subs_file, subs)
+                self.call("sendMessage", chat_id=chat, text=txt("CUSTOMIZADO_OK").format(kw=kw), parse_mode="HTML")
+                return
             if isinstance(entry, dict) and entry.get("awaiting_topic"):
                 topics = TOPICS_BR if self.lang == "br" else TOPICS_EN
                 valid = {t.lower() for t in topics}
@@ -153,16 +170,32 @@ class Bot:
                 self._save(self.subs_file, subs)
                 conf = ("anotado! tu vai receber notificação de: " + (", ".join(picked) if picked else "nenhum tópico")) if self.lang == "br" else ("done! you'll get notifications for: " + (", ".join(picked) if picked else "no topics"))
                 self.call("sendMessage", chat_id=chat, text=conf)
+        elif cmd == "/tirar":
+            subs = self._load(self.subs_file, {})
+            e = self.entry(subs, chat)
+            kws = e.get("keywords", [])
+            kw = arg.lower().strip()
+            if kw and kw in kws:
+                kws.remove(kw)
+                self._save(self.subs_file, subs)
+                self.call("sendMessage", chat_id=chat, text=txt("CUSTOMIZADO_REMOVED").format(kw=kw), parse_mode="HTML")
+            else:
+                self.call("sendMessage", chat_id=chat, text=txt("CUSTOMIZADO_NONE"))
         elif cmd == "/onsaronrona":
             sub = arg.lower()
             replies = txt("ONSARONRONA_REPLY")
             if sub in replies:
                 subs = self._load(self.subs_file, {})
-                subs[str(chat)] = sub
+                self.entry(subs, chat)["mode"] = sub
                 self._save(self.subs_file, subs)
                 self.call("sendMessage", chat_id=chat, text=replies[sub])
+            elif sub == "/customizado":
+                subs = self._load(self.subs_file, {})
+                self.entry(subs, chat)["awaiting_keyword"] = True
+                self._save(self.subs_file, subs)
+                self.call("sendMessage", chat_id=chat, text=txt("CUSTOMIZADO_ASK"))
             else:
-                self.call("sendMessage", chat_id=chat, text=txt("ONSARONRONA_OPTIONS"))
+                self.call("sendMessage", chat_id=chat, text=txt("ONSARONRONA_OPTIONS"), parse_mode="HTML")
 
     def reply_content(self, chat, *keys):
         t = __import__("promo_agg.bot_texts", fromlist=["x"])

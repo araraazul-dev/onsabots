@@ -12,15 +12,17 @@ WELCOME_BR = """｡°✩˖ bem vindo ao bot da onsa ˖✩°｡
 @xXonsinhapintadaXx é o grupo onde fico tagarelando sobre vários assuntos e também posto minhas comprinhas, reviews, curadoria de produtos, etc!
 @promosdaonsa é onde posto promoções...
 
-esse bot também tem algumas funcionalidades especiais:
+esse bot também tem algumas
 
-/descontos, eu transformo links de marketplace (aliexpress, shopee, mercado livre, amazon) em links com desconto, quando aplicável.
-/onsaronrona você ativa notificações personalizadas, caso deixe canais e grupos silenciados
-/onsinhaonline eu te mando uma lista das minhas redes sociais e sites
-/ururu eu te mando uma foto do ururu e uma meditação guiada
-/temis eu te mando uma foto da temis e sugestão de vídeo do youtube
-/malu te mando uma foto da malu e um tópico interessante do reddit
-/ratazano te mando uma limpeza espiritual de 21 dias"""
+funcionalidades especiais:
+
+<b>/descontos</b> eu transformo links de marketplace (aliexpress, shopee, mercado livre, amazon) em links com desconto, quando aplicável.
+<b>/onsaronrona</b> você ativa notificações personalizadas, caso deixe canais e grupos silenciados
+<b>/onsinhaonline</b> eu te mando uma lista das minhas redes sociais e sites
+<b>/ururu</b> eu te mando uma foto do ururu e uma meditação guiada
+<b>/temis</b> eu te mando uma foto da temis e sugestão de vídeo do youtube
+<b>/malu</b> te mando uma foto da malu e um tópico interessante do reddit
+<b>/ratazano</b> te mando uma limpeza espiritual de 21 dias"""
 
 # EN DRAFT - my translation, PENDING her review (spec 47663318/47663724: same structure,
 # gringo groups @onsinhadeals + @onsinhabargains instead of @promosdaonsa).
@@ -30,21 +32,23 @@ WELCOME_EN_DRAFT = """｡°✩˖ welcome to the onsa bot ˖✩°｡
 @onsinhapintada is the group where I chat about all sorts of things and also post my purchases, reviews, product curation, etc!
 @onsinhadeals and @onsinhabargains are where I post deals...
 
-this bot also has some special features:
+this bot also has some
 
-/descontos, I turn marketplace links (aliexpress, shopee, mercado livre, amazon) into discount links, when applicable.
-/onsaronrona you activate personalized notifications, in case you keep the channels and groups silenced
-/onsinhaonline I send you a list of my social networks and sites
-/ururu I send you a photo of ururu and a guided meditation
-/temis I send you a photo of temis and a youtube video suggestion
-/malu I send you a photo of malu and an interesting reddit topic
-/ratazano I send you a 21-day spiritual cleanse"""
+special features:
+
+<b>/descontos</b> I turn marketplace links (aliexpress, shopee, mercado livre, amazon) into discount links, when applicable.
+<b>/onsaronrona</b> you activate personalized notifications, in case you keep the channels and groups silenced
+<b>/onsinhaonline</b> I send you a list of my social networks and sites
+<b>/ururu</b> I send you a photo of ururu and a guided meditation
+<b>/temis</b> I send you a photo of temis and a youtube video suggestion
+<b>/malu</b> I send you a photo of malu and an interesting reddit topic
+<b>/ratazano</b> I send you a 21-day spiritual cleanse"""
 
 # ---- /onsaronrona (exact texts, 47737101/47738685; delivered by the bot in the person's DM, 47739008) ----
-ONSARONRONA_OPTIONS_BR = "/single vc recebe apenas uma notificação por dia\n\n/all vc ativa todas as notificações, geralmente 3~5 por dia\n\n/recap vc recebe apenas nossos resumos semanais"
+ONSARONRONA_OPTIONS_BR = "<b>/single</b> vc recebe apenas uma <b>notificação por dia</b>\n<b>/all</b> vc ativa <b>todas as notificações</b>, geralmente 3~5 por dia\n<b>/recap</b> vc recebe apenas nossos <b>resumos semanais</b>\n<b>/customizado</b> vc escolhe um <b>produto</b> e recebe notificação quando ele aparecer"
 ONSARONRONA_REPLY_BR = {"single": "vc recebe apenas uma notificação por dia", "all": "vc ativa todas as notificações, geralmente 3~5 por dia", "recap": "vc recebe apenas nossos resumos semanais"}
 # EN DRAFTS pending her review
-ONSARONRONA_OPTIONS_EN_DRAFT = "/single you get only one notification per day\n\n/all you activate all notifications, usually 3~5 per day\n\n/recap you get only our weekly recaps"
+ONSARONRONA_OPTIONS_EN_DRAFT = "<b>/single</b> you get only <b>one notification per day</b>\n<b>/all</b> you activate <b>all notifications</b>, usually 3~5 per day\n<b>/recap</b> you get only our <b>weekly recaps</b>\n<b>/customizado</b> you pick a <b>product</b> and get a notification when it shows up"
 ONSARONRONA_REPLY_EN_DRAFT = {"single": "you get only one notification per day", "all": "you activate all notifications, usually 3~5 per day", "recap": "you get only our weekly recaps"}
 
 # ---- placeholders (content pending her, 47808538: photos/links of ururu, temis, malu owed "por hora") ----
@@ -57,3 +61,14 @@ DESCONTOS_PROMPT_BR = "me manda o link do produto (aliexpress, shopee, mercado l
 DESCONTOS_UNAVAILABLE_BR = "ainda não consigo gerar desconto pra esse link 🥲 me manda outro ou tenta de novo mais tarde"
 DESCONTOS_PROMPT_EN_DRAFT = "send me the product link (aliexpress, shopee, mercado livre or amazon) and I'll try to generate the discount 🐆"
 DESCONTOS_UNAVAILABLE_EN_DRAFT = "I can't generate a discount for that link yet 🥲 send me another one or try again later"
+
+# ---- /customizado keyword subscriptions (48026073: menu option asks for a product; the person is
+# subscribed to that keyword. My wording in her style - PENDING her review) ----
+CUSTOMIZADO_ASK_BR = "agora envie qual produto te interessa"
+CUSTOMIZADO_ASK_EN_DRAFT = "now send me which product you're interested in"
+CUSTOMIZADO_OK_BR = "anotado! eu te aviso quando aparecer <b>{kw}</b> 🐆\npra parar de receber, é só me mandar /tirar {kw}"
+CUSTOMIZADO_OK_EN_DRAFT = "got it! I'll let you know when <b>{kw}</b> shows up 🐆\nto stop, just send /tirar {kw}"
+CUSTOMIZADO_REMOVED_BR = "pronto, tirei <b>{kw}</b> ✨"
+CUSTOMIZADO_REMOVED_EN_DRAFT = "done, removed <b>{kw}</b> ✨"
+CUSTOMIZADO_NONE_BR = "tu não tava inscrita nesse produto 🐆"
+CUSTOMIZADO_NONE_EN_DRAFT = "you weren't subscribed to that product 🐆"
