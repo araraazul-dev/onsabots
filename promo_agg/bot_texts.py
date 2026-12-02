@@ -69,7 +69,7 @@ CUSTOMIZADO_OK_BR = "anotado! eu te aviso quando aparecer <b>{kw}</b> 🐆\npra 
 CUSTOMIZADO_OK_EN_DRAFT = "got it! I'll let you know when <b>{kw}</b> shows up 🐆\nto stop, just send /remove {kw}"
 CUSTOMIZADO_REMOVED_BR = "pronto, tirei <b>{kw}</b> ✨"
 CUSTOMIZADO_REMOVED_EN_DRAFT = "done, removed <b>{kw}</b> ✨"
-CUSTOMIZADO_NONE_BR = "tu não tava inscrita nesse produto 🐆"
+CUSTOMIZADO_NONE_BR = "você não está inscrita nesse produto 🐆"
 CUSTOMIZADO_NONE_EN_DRAFT = "you weren't subscribed to that product 🐆"
 
 # ---- /tarot (48278825; my drafts in her style - PENDING her review; reversed cards pending her ok) ----
