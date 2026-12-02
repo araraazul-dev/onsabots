@@ -12,17 +12,14 @@ WELCOME_BR = """｡°✩˖ bem vindo ao bot da onsa ˖✩°｡
 @xXonsinhapintadaXx é o grupo onde fico tagarelando sobre vários assuntos e também posto minhas comprinhas, reviews, curadoria de produtos, etc!
 @promosdaonsa é onde posto promoções...
 
-esse bot também tem algumas
-
-funcionalidades especiais:
-
-<b>/descontos</b> eu transformo links de marketplace (aliexpress, shopee, mercado livre, amazon) em links com desconto, quando aplicável.
-<b>/onsaronrona</b> você ativa notificações personalizadas, caso deixe canais e grupos silenciados
-<b>/onsinhaonline</b> eu te mando uma lista das minhas redes sociais e sites
-<b>/ururu</b> eu te mando uma foto do ururu e uma meditação guiada
-<b>/temis</b> eu te mando uma foto da temis e sugestão de vídeo do youtube
-<b>/malu</b> te mando uma foto da malu e um tópico interessante do reddit
-<b>/ratazano</b> te mando uma limpeza espiritual de 21 dias"""
+esse bot também tem funcionalidades especiais:
+/descontos eu transformo links de marketplace (aliexpress, shopee, mercado livre, amazon) em links com <b>desconto</b>, quando aplicável.
+/onsaronrona você ativa <b>notificações</b> personalizadas, caso deixe canais e grupos silenciados
+/onsinhaonline eu te mando uma lista das minhas <b>redes sociais</b> e sites
+/ururu eu te mando uma foto do ururu e uma <b>meditação guiada</b>
+/temis eu te mando uma foto da temis e sugestão de <b>vídeo do youtube</b>
+/malu te mando uma foto da malu e um tópico interessante do <b>reddit</b>
+/ratazano te mando uma <b>limpeza espiritual</b> de 21 dias"""
 
 # EN DRAFT - my translation, PENDING her review (spec 47663318/47663724: same structure,
 # gringo groups @onsinhadeals + @onsinhabargains instead of @promosdaonsa).
@@ -32,17 +29,14 @@ WELCOME_EN_DRAFT = """｡°✩˖ welcome to the onsa bot ˖✩°｡
 @onsinhapintada is the group where I chat about all sorts of things and also post my purchases, reviews, product curation, etc!
 @onsinhadeals and @onsinhabargains are where I post deals...
 
-this bot also has some
-
-special features:
-
-<b>/descontos</b> I turn marketplace links (aliexpress, shopee, mercado livre, amazon) into discount links, when applicable.
-<b>/onsaronrona</b> you activate personalized notifications, in case you keep the channels and groups silenced
-<b>/onsinhaonline</b> I send you a list of my social networks and sites
-<b>/ururu</b> I send you a photo of ururu and a guided meditation
-<b>/temis</b> I send you a photo of temis and a youtube video suggestion
-<b>/malu</b> I send you a photo of malu and an interesting reddit topic
-<b>/ratazano</b> I send you a 21-day spiritual cleanse"""
+this bot also has special features:
+/descontos I turn marketplace links (aliexpress, shopee, mercado livre, amazon) into <b>discount</b> links, when applicable.
+/onsaronrona you activate personalized <b>notifications</b>, in case you keep the channels and groups silenced
+/onsinhaonline I send you a list of my <b>social networks</b> and sites
+/ururu I send you a photo of ururu and a <b>guided meditation</b>
+/temis I send you a photo of temis and a <b>youtube video</b> suggestion
+/malu I send you a photo of malu and an interesting <b>reddit</b> topic
+/ratazano I send you a 21-day <b>spiritual cleanse</b>"""
 
 # ---- /onsaronrona (exact texts, 47737101/47738685; delivered by the bot in the person's DM, 47739008) ----
 ONSARONRONA_OPTIONS_BR = "<b>/single</b> vc recebe apenas uma <b>notificação por dia</b>\n<b>/regular</b> vc recebe <b>3~5 notificações por dia</b>\n<b>/all</b> vc recebe <b>todas as notificações</b>, inclusive as de posts silenciados nos grupos\n<b>/recap</b> vc recebe apenas nossos <b>resumos semanais</b>\n<b>/customizado</b> vc escolhe um <b>produto</b> e recebe notificação quando ele aparecer"
