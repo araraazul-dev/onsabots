@@ -12,12 +12,12 @@ COMMANDS_BR = [("descontos","links de marketplace com desconto"),("onsaronrona",
     ("onsinhaonline","minhas redes sociais e sites"),("ururu","foto do ururu + meditação"),
     ("temis","foto da temis + vídeo"),("malu","foto da malu + tópico do reddit"),
     ("ratazano","limpeza espiritual de 21 dias"),("topicos","escolher tópicos de notificação"),
-    ("customizado","notificação por produto"),("tirar","remover produto")]
+    ("customizado","notificação por produto"),("tirar","remover produto"),("tarot","tiragem de tarot")]
 COMMANDS_EN = [("discounts","marketplace links with discounts"),("onsapurr","personalized notifications"),
     ("socials","my social networks and sites"),("ururu","ururu photo + guided meditation"),
     ("temis","temis photo + youtube video"),("malu","malu photo + reddit topic"),
     ("ratazano","21-day spiritual cleanse"),("topicos","choose notification topics"),
-    ("custom","notification for a product"),("remove","remove a product")]
+    ("custom","notification for a product"),("remove","remove a product"),("tarot","tarot reading")]
 WELCOME_PHOTO = os.path.join(os.path.dirname(__file__), "media", "onsa_pantera.jpg")  # /start photo (her 47714948)
 
 # CONTENT SLOTS - pending her (47808538). Fill file paths / text here when she sends them.
@@ -128,7 +128,7 @@ class Bot:
         cmd = text.split()[0].split("@")[0].lower()
         # EN command names (PT aliases still accepted): /discounts /onsapurr /socials /custom /remove
         cmd = {"/discounts": "/descontos", "/onsapurr": "/onsaronrona", "/socials": "/onsinhaonline",
-               "/custom": "/customizado", "/remove": "/tirar"}.get(cmd, cmd)
+               "/custom": "/customizado", "/remove": "/tirar", "/1card": "/1carta", "/3cards": "/3cartas", "/7cards": "/7cartas", "/yesorno": "/simounao"}.get(cmd, cmd)
         arg = text[len(text.split()[0]):].strip()
         if cmd == "/start":
             welcome = txt("WELCOME")
@@ -160,6 +160,21 @@ class Bot:
             self.reply_content(chat, "malu_photo", "malu_topic")
         elif cmd == "/ratazano":
             self.reply_content(chat, "ratazano_text")
+        elif cmd == "/tarot":
+            self.call("sendMessage", chat_id=chat, text=txt("TAROT_MENU"), parse_mode="HTML")
+        elif cmd in ("/1carta", "/3cartas", "/7cartas", "/simounao"):
+            from .tarot import draw
+            n = {"/1carta": 1, "/3cartas": 3, "/7cartas": 7, "/simounao": 1}[cmd]
+            cards = draw(n, self.lang)
+            lines = []
+            pos = txt("TAROT_POS") if n == 3 else None
+            for i, (card, resumo) in enumerate(cards):
+                head = f"{pos[i]}: {card}" if pos else card
+                lines.append(f"<b>{head}</b>\n{resumo}")
+            if cmd == "/simounao":
+                import random
+                lines.append(txt("TAROT_YESNO")[random.random() < 0.5])
+            self.call("sendMessage", chat_id=chat, text="🃏\n" + "\n\n".join(lines), parse_mode="HTML")
         elif cmd == "/topicos":
             subs = self._load(self.subs_file, {})
             prefs = subs.get(str(chat), {}).get("topics") if isinstance(subs.get(str(chat)), dict) else None
@@ -249,13 +264,13 @@ class Bot:
                  ("onsinhaonline","minhas redes sociais e sites"),("ururu","foto do ururu + meditação"),
                  ("temis","foto da temis + vídeo"),("malu","foto da malu + tópico do reddit"),
                  ("ratazano","limpeza espiritual de 21 dias"),("topicos","escolher tópicos de notificação"),
-                 ("customizado","notificação por produto"),("tirar","remover produto")]
+                 ("customizado","notificação por produto"),("tirar","remover produto"),("tarot","tiragem de tarot")]
                 if self.lang == "br" else
                 [("discounts","marketplace links with discounts"),("onsapurr","personalized notifications"),
                  ("socials","my social networks and sites"),("ururu","ururu photo + guided meditation"),
                  ("temis","temis photo + youtube video"),("malu","malu photo + reddit topic"),
                  ("ratazano","21-day spiritual cleanse"),("topicos","choose notification topics"),
-                 ("custom","notification for a product"),("remove","remove a product")])
+                 ("custom","notification for a product"),("remove","remove a product"),("tarot","tarot reading")])
         try:
             r = self.call("setMyCommands", commands=json.dumps([{"command": c, "description": d} for c, d in cmds]))
             print(f"{self.handle} setMyCommands: {r.get('ok')}", flush=True)
