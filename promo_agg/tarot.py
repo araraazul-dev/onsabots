@@ -1,6 +1,7 @@
-"""Tarot draws for /tarot (major+minor, 78 cards from tarot_resumos.json - Tarot Solar/Aton Gondim course,
-converted 48285605-file; imagem field pluggable for Rider-Waite art). secrets.SystemRandom shuffle,
-full deck reshuffled each draw, no repeats within a draw."""
+"""Tarot draws for /tarot (78 cards, tarot_resumos.json - v4: legendas do curso Tarot Solar/Aton Gondim,
+campo legenda = titulo/astrologia/texto em minusculas; EN usa nome_en+resumo_en ate chegar traducao do Athos;
+sim/nao do mapadozodiaco). secrets.SystemRandom shuffle, full deck reshuffled each draw, no repeats within a draw.
+Images: promo_agg/tarot_img/<imagem> (Rider-Waite, ver LICENSE_E_FONTE.txt)."""
 import json, os, secrets
 
 _R = secrets.SystemRandom()
@@ -9,12 +10,15 @@ def _cards():
     p = os.path.join(os.path.dirname(__file__), "tarot_resumos.json")
     return json.load(open(p))
 
-def draw(n, lang):
+def draw(n):
+    """Returns list of (cid, card_dict)."""
     deck = list(_cards().items())
     _R.shuffle(deck)
-    out = []
-    for cid, c in deck[:n]:
-        nome = c["nome_pt"] if lang == "br" else c["nome_en"]
-        resumo = c["resumo_pt"] if lang == "br" else c["resumo_en"]
-        out.append((cid, nome, resumo, c.get("sim_nao"), c.get("imagem")))
-    return out
+    return deck[:n]
+
+def image_path(card):
+    img = card.get("imagem")
+    if not img:
+        return None
+    p = os.path.join(os.path.dirname(__file__), "tarot_img", img)
+    return p if os.path.exists(p) else None

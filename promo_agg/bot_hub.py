@@ -161,24 +161,33 @@ class Bot:
         elif cmd == "/tarot":
             self.call("sendMessage", chat_id=chat, text=txt("TAROT_MENU"), parse_mode="HTML")
         elif cmd in ("/1carta", "/3cartas", "/7cartas", "/simounao"):
-            from .tarot import draw
+            from .tarot import draw, image_path
             n = {"/1carta": 1, "/3cartas": 3, "/7cartas": 7, "/simounao": 1}[cmd]
-            cards = draw(n, self.lang)
-            lines = []
-            for cid, card, resumo, sim_nao, imagem in cards:
-                lines.append(f"<b>{card}</b>\n{resumo}")
-            if cmd == "/simounao":
-                cid, nome, resumo, sn, img = cards[0]
-                dados = json.load(open(os.path.join(os.path.dirname(__file__), "tarot_resumos.json")))[cid]
-                base = ({"sim": "SIM ✨", "não": "NÃO 🌑", "talvez": "TALVEZ 🌗"} if self.lang == "br" else {"sim": "YES ✨", "não": "NO 🌑", "talvez": "MAYBE 🌗"}).get(dados.get("sim_nao"), "")
-                if dados.get("sim_nao_forca") == "forte" and base:
-                    base = base.replace(" ✨", "! ✨").replace(" 🌑", "! 🌑").replace(" 🌗", "! 🌗")
-                texto = (dados.get("sim_nao_texto_en") if self.lang == "en" else dados.get("sim_nao_texto")) or ""
-                linha = f"a resposta: <b>{base}</b>" if self.lang == "br" else f"the answer: <b>{base}</b>"
-                if texto:
-                    linha += f"\n{texto}"
-                lines.append(linha)
-            self.call("sendMessage", chat_id=chat, text="🃏\n" + "\n\n".join(lines), parse_mode="HTML")
+            for cid, dados in draw(n):
+                if self.lang == "br":
+                    caption = dados.get("legenda") or f"{dados['nome_pt']}\n\n{dados['resumo_pt']}"
+                else:  # EN: textos EN atuais ate chegar a traducao do Athos (nao misturar idiomas)
+                    caption = f"{dados['nome_en']}\n\n{dados['resumo_en']}"
+                extra = None
+                if cmd == "/simounao":
+                    base = ({"sim": "SIM ✨", "não": "NÃO 🌑", "talvez": "TALVEZ 🌗"} if self.lang == "br" else {"sim": "YES ✨", "não": "NO 🌑", "talvez": "MAYBE 🌗"}).get(dados.get("sim_nao"), "")
+                    if dados.get("sim_nao_forca") == "forte" and base:
+                        base = base.replace(" ✨", "! ✨").replace(" 🌑", "! 🌑").replace(" 🌗", "! 🌗")
+                    texto = (dados.get("sim_nao_texto_en") if self.lang == "en" else dados.get("sim_nao_texto")) or ""
+                    linha = (f"a resposta: {base}" if self.lang == "br" else f"the answer: {base}")
+                    if texto:
+                        linha += f"\n{texto}"
+                    if len(caption) + len(linha) + 2 <= 1024:
+                        caption += "\n\n" + linha
+                    else:
+                        extra = linha
+                path = image_path(dados)
+                if path:
+                    self.send_photo(chat, path, caption)
+                else:
+                    self.call("sendMessage", chat_id=chat, text=caption)
+                if extra:
+                    self.call("sendMessage", chat_id=chat, text=extra)
         elif cmd == "/topicos":
             subs = self._load(self.subs_file, {})
             prefs = subs.get(str(chat), {}).get("topics") if isinstance(subs.get(str(chat)), dict) else None

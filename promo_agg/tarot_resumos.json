@@ -5,11 +5,18 @@
   "nome_en": "The Fool",
   "resumo_pt": "Novo começo feito com ingenuidade e entusiasmo. Bom para iniciar algo, mas pede atenção aos avisos que a pessoa não quer ver.",
   "resumo_en": "A fresh start made with innocence and enthusiasm. Good for beginning something, but it asks you to heed the warnings you'd rather not see.",
+  "legenda": "o louco\nurano\n\na ideia do louco é essa: todo mundo começa algum projeto, uma empresa, um namoro, como o louco, a gente se deixa levar. é quase uma situação de paixão. quando a gente se apaixona, tudo é lindo, tudo é maravilhoso. o problema é que muitas vezes tem um precipício na frente da gente e a gente não se permite ver. o louco está diretamente ligado à ideia de começar um projeto, um novo começo, uma nova viagem, e de ser ingênuo, de ser inocente, e de receber os avisos do pessoal e ignorar. o cachorrinho está avisando o andarilho que tem um precipício à frente dele. mas tem também o problema da insensatez: a gente é muito imprudente, inclusive com nós mesmos, e sabota a nossa própria inteligência para começar o projeto.",
+  "astrologia": "urano",
+  "complemento_convidado": {
+   "video": "https://www.youtube.com/watch?v=vLy2T46vgF8",
+   "quem_fala": "Liza Golba",
+   "texto": "o ar no final das contas é o fruto da União do fogo masculino com a água feminina então com a união desses dois a gente tem o arco ou álcool mesmo algumas pessoas gostam coloco eu gosto logo acho legal atribuição astrológica então é o elemento ar ou Urano que também tem características fortes de Urano presentes aqui é como o Urano Na oitava a oitava superior de mercúrio ele ele trabalha com a liberdade individual o impulso da diferenciação do outro ele é o sair do lugar-comum ele é ter originalidade criatividade e intuição é se você trabalha ensaio trabalha não se você tem uma profissão que exige criatividade designer mas daí tem que ser não acreditarem que o a maquete mas o design no ambiente criativo né porque tem essas diferenças né se você for um um artista se você for um marqueteiro esse marcando legal porque ele olha como as coisas têm o seu lugar certo né Olha como a cabeça do lou"
+  },
   "sim_nao": "sim",
   "sim_nao_forca": "forte",
   "sim_nao_texto": "Vai ser uma aventura.",
-  "imagem": null,
-  "sim_nao_texto_en": "It's going to be an adventure."
+  "sim_nao_texto_en": "It's going to be an adventure.",
+  "imagem": "major_00_the_fool.jpg"
  },
  "maior_01": {
   "tipo": "arcano_maior",
@@ -17,11 +24,18 @@
   "nome_en": "The Magician",
   "resumo_pt": "Força ativa que transforma ideia em realidade. O risco é achar que já sabe tudo ou depositar confiança total em alguém.",
   "resumo_en": "Active force that turns ideas into reality. The risk is thinking you already know it all or trusting someone completely.",
+  "legenda": "o mago\nmercúrio\n\no mago é a figura perfeita do homem que faz. na carta estão representados os quatro elementos: copas, pentáculos, espadas e paus. ele tem um braço levantado e outro baixado, representando que tudo que está em cima é como o que está embaixo. ele realiza, traz tudo aquilo que está no plano das ideias para o material. o problema é que a gente às vezes deposita confiança demais em outra pessoa ou até em si mesmo. o mago pode ser outra pessoa ou você. no lado positivo, nós temos a maestria. o mago representa a força ativa, aquele que transforma em realidade: \"vou fazer acontecer\". só tem que ter cuidado de achar \"eu já sei de tudo, eu sou bonzão\", ou achar que a outra pessoa vai resolver todos os meus problemas. o depósito completo de confiança não é recomendável. é o primeiro passo na caminhada, e ainda temos 20 passos pela frente.",
+  "astrologia": "mercúrio",
+  "complemento_convidado": {
+   "video": "https://www.youtube.com/watch?v=fLeS_behwjE",
+   "quem_fala": "Marcelo Del Debbio",
+   "texto": "então se o louco é um sopro de Deus esse sopro de Deus que vai permeando o universo inteiro e entra na casa de Deus e agora ele tá fechado na casa de Deus então o mago ele é representado dentro da astrologia dentro da kabbalah hermética p O Júlio é Mercúrio ele é o correspondente né Ele é o cara que se comunica com Deus então ele é o mensageiro dos deuses do que que ele faz ele tá com o bastão dele lá para cima e a mãozinha dele para baixo Então tá falando assim seja feita a vossa vontade né a gente percebe aí que tem até do cristianismo mágico já pega essa só para ele não ele tá vestindo assim com roupas semelhantes a de Jesus e não é por coincidência então bagulho é essa representação do Divino na de alguém que faz as coisas com uma estria então quando o cara é um músico e ele é o mago ele não é mais um músico ele é a a música mani Feriado na Serra através desse camarada que o cara qu"
+  },
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Tem tudo para alcançar o objetivo, falta agir.",
-  "imagem": null,
-  "sim_nao_texto_en": "You have everything to reach the goal, you just need to act."
+  "sim_nao_texto_en": "You have everything to reach the goal, you just need to act.",
+  "imagem": "major_01_the_magician.jpg"
  },
  "maior_02": {
   "tipo": "arcano_maior",
@@ -29,11 +43,14 @@
   "nome_en": "The High Priestess",
   "resumo_pt": "Lado feminino interno e misterioso, sem ligação com maternidade. Pede parar, meditar e prestar atenção ao que se sente de verdade.",
   "resumo_en": "The inner, mysterious feminine side, unrelated to motherhood. It asks you to pause, meditate and notice what you truly feel.",
+  "legenda": "a sacerdotisa\nlua\n\na sacerdotisa traz o aspecto feminino, e tudo que é feminino menos a maternidade. representa todos os aspectos femininos que não são relativos à geração: os aspectos mais ligados à introspecção, aquele sexto sentido que as mulheres têm, bem aguçado, aquela aura de mistério. ela tem a lua crescente sobre os pés e o gato, ligado a tudo que é misterioso e muito feminino. no aspecto de luz, está ligada à intuição. mas o problema de querer ser intuitivo é querer ser e não ser, e aí você passa a ser presunçoso: transforma tudo aquilo que você acha em algo que você presume que é. quando essa carta sai na leitura, ela te recomenda parar, sentar um pouco, meditar e prestar atenção a si mesmo, saber o que você está sentindo efetivamente, observar além do que está sendo mostrado, utilizar-se realmente da intuição.",
+  "astrologia": "lua",
+  "complemento_convidado": null,
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Esperar cerca de um mês.",
-  "imagem": null,
-  "sim_nao_texto_en": "Wait about a month."
+  "sim_nao_texto_en": "Wait about a month.",
+  "imagem": "major_02_the_high_priestess.jpg"
  },
  "maior_03": {
   "tipo": "arcano_maior",
@@ -41,11 +58,18 @@
   "nome_en": "The Empress",
   "resumo_pt": "Maternidade em sentido amplo: gerir, nutrir, fazer crescer. O cuidado não pode virar excesso de proteção.",
   "resumo_en": "Motherhood in a broad sense: managing, nurturing, helping things grow. Care must not become overprotection.",
+  "legenda": "a imperatriz\nvênus\n\na imperatriz é a figura da mãe em si. toda vez que essa carta sai, é uma figura maternal que é remetida. a gente vê isso no escudo de vênus, na floresta atrás dela, nas estrelas, nas rosas que ela tem no vestido. a ideia é de maternidade, de cuidado, de gerar, gerir. não é só questão de fertilidade, é questão de gerir mesmo, como se gere uma empresa, como um pai cuida das crianças. você está cuidando das crianças, mas tem que ter cuidado para não ser superprotetor. essa carta é fantástica nesse sentido de nos remeter à fertilidade, sim, a gerir, a cuidar, a dar frutos. mas também tem o cuidado de não ser superprotetor: nas cartas em que os filhos ficam atrás do trono da mãe, mesmo com a porteira aberta lá na frente, ela não deixa sair.",
+  "astrologia": "vênus",
+  "complemento_convidado": {
+   "video": "https://www.youtube.com/watch?v=j3KWBT-iHIE",
+   "quem_fala": "Eloisa Gebara",
+   "texto": "tá vez o sapo especialmente no lado do eixo né o da esquerda aí ela tá toda vestida toda a cobertinha Mas ela é o símbolo da beleza e da sensualidade da sexualidade e ela está nas pernas e isso da feminilidade Absoluta nós temos um escudo ali com a Vênus né conseguiu devendo ela busca o prazer ela dá um prazer é é a alegria é a produção na nossa agora imagina quando a pessoa vem fazer uma leitura sobre como é que vai ser minha vida sexual com tal pessoa e sai a Imperatriz gente vai ser só felicidade esteja esteja pronto para os resultados tipo assim olha toma pílula se quiser engravidar Gilson porque vai ser muito bom né porque é triste e a criatividade em todos os sentidos né exatamente a o tanto na questão da gravidez em si lógico mas também criativa o fluxo de ideias que vem surgindo as você pense por exemplo eu tô querendo escrever um livro Como é que eu devo me preparar para isso E"
+  },
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Vai aproveitar muita coisa boa.",
-  "imagem": null,
-  "sim_nao_texto_en": "You'll enjoy many good things."
+  "sim_nao_texto_en": "You'll enjoy many good things.",
+  "imagem": "major_03_the_empress.jpg"
  },
  "maior_04": {
   "tipo": "arcano_maior",
@@ -53,11 +77,18 @@
   "nome_en": "The Emperor",
   "resumo_pt": "Figura paterna que cria a estrutura e os limites. Autoridade é útil, mas sem rigidez.",
   "resumo_en": "The father figure who builds structure and limits. Authority is useful, but without rigidity.",
+  "legenda": "o imperador\náries\n\nse a gente tem a figura da mãe, a gente tem também a figura do pai. a mãe está num trono confortável, macio. já o trono do imperador é rígido. até a cor vermelha e o símbolo de áries remetem à rigidez. o pai serve justamente para criar o universo de regras que os filhos vão seguir, delimitar os limites que os filhos vão poder explorar. não é superproteção, é estabelecer diretrizes. o pai é a lei da casa. no aspecto de luz, nós temos a autoridade, que não necessariamente é de um homem, mas da figura paterna. é muito importante dizer não aos filhos. em vários tarôs, vocês vão ver as pernas do imperador cruzadas, em representação ao símbolo do enxofre. mas a figura de autoridade, seja para uma criança, no ambiente de trabalho ou num relacionamento, tem que ter cuidado para não ser rígida e não delimitar um caminho único que só ele seria capaz de traçar.",
+  "astrologia": "áries",
+  "complemento_convidado": {
+   "video": "https://www.youtube.com/watch?v=seF14nEBdCA",
+   "quem_fala": "Caio Chagas",
+   "texto": "com entrega e quando a gente fala de sacrifício nós vamos ter uma outra pontuação aqui sobre esse sacrifício também tá então nós temos Ares segurando fortemente em qual basicamente em qualquer Carta de Tarô que vocês observarem vai ter um símbolo de áries ou de uma águia que representa o império também mas as vezes é mais pela pela pela questão astrológicas e nesse sentido a gente tem a impetuosidade a produtividade Como já foi colocado aqui então aquele que vai à frente que toma toma a dianteira estão as regras e Partiu para frente realmente faz com que o imperador seja aquela figura de liderança aqui aquela que vai à frente aquela que começa a dominar Deixa de ser rei e aí a diferença para os reis dos naipes das cartas de corte para ser aquele que domina ele não ele não contém e ela tem um ponto interessante ele não contém e a figura de eu sou o maior não ele se faz o maior é esse é um"
+  },
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Precisa equilibrar lógica e emoção.",
-  "imagem": null,
-  "sim_nao_texto_en": "You need to balance logic and emotion."
+  "sim_nao_texto_en": "You need to balance logic and emotion.",
+  "imagem": "major_04_the_emperor.jpg"
  },
  "maior_05": {
   "tipo": "arcano_maior",
@@ -65,11 +96,18 @@
   "nome_en": "The Hierophant",
   "resumo_pt": "Aquilo que foi herdado e estabelecido: crenças, cultura, regras do sistema em que se vive. Testar os limites com disciplina faz crescer.",
   "resumo_en": "What was inherited and established: beliefs, culture, the rules of the system you live in. Testing limits with discipline makes you grow.",
+  "legenda": "o hierofante\ntouro\n\no hierofante também pode ser chamado de alto sacerdote ou papa. essa carta não é ruim. a ideia dela é tudo aquilo que está estabelecido: o sistema, tudo aquilo que nos foi passado por nossos pais, que já foi estabelecido por nossos ancestrais. ele remete à fé, sem dúvida, mas também ao sistema capitalista, à cultura organizacional de uma empresa. quando você tem um relacionamento de um certo tempo, você já sabe até onde pode ir, até onde não pode. isso é o hierofante. explorar esses limites da disciplina dentro do sistema já imposto faz com que você tenha um crescimento fantástico. a fé é muito importante para quebrar um pouco a individualidade, porque somos egocêntricos demais. o problema é quando você se dedica só a ela e aquilo passa a ser o centro da sua vida: aí você lida diretamente com o fanatismo. essa carta representa disciplina, fé e também o fanatismo.",
+  "astrologia": "touro",
+  "complemento_convidado": {
+   "video": "https://www.youtube.com/watch?v=oLeF3ajI4HQ",
+   "quem_fala": "Marcelo Menezes",
+   "texto": "s é isso é o que fala o certo ia dizer a sobre esse caminho então nós temos Justamente a sabedoria sendo trazido através da Bondade para para o pelos outros humanos EA bondade a gente vê também representado de outra forma e com outro nome através do touro essa carta ela está astrologicamente ligada ao touro né e o touro não só pelos seus movimentos consistentes fortes virem mas também até pela sua sensualidade de suas roupas teza ele representa amor é um amor busca daquele que não é uma moça sexualizado é aquele amor que Oi tá limpa para o que der e vier o touro também representa isso é por isso que o trono do hierofante é um touro l no caso da carta de literalmente né o ele é literalmente o trono de elefante e ele tem atrás deles dois elefantes que você pode representar você pode se você for a levar por dentro da mitologia hindu você tem ganache fazendo parte da carta como um todo você"
+  },
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Depende da opinião de alguém com poder.",
-  "imagem": null,
-  "sim_nao_texto_en": "It depends on the opinion of someone in power."
+  "sim_nao_texto_en": "It depends on the opinion of someone in power.",
+  "imagem": "major_05_the_hierophant.jpg"
  },
  "maior_06": {
   "tipo": "arcano_maior",
@@ -77,11 +115,18 @@
   "nome_en": "The Lovers",
   "resumo_pt": "Mais que romance, é a carta da escolha importante. Quando aparece, é hora de decidir o rumo ou de se alinhar consigo mesmo.",
   "resumo_en": "More than romance, it's the card of the important choice. When it appears, it's time to decide your path or align with yourself.",
+  "legenda": "os enamorados\ngêmeos\n\nnos enamorados, o rider trabalha muito com a mitologia cristã: a serpente, o jardim do éden, as duas árvores, a do conhecimento e a da vida, e um anjo de olhos fechados como se fosse de julgamento. essa carta representa sim o amor, a paixão e o lado mais sensual, mas representa também a escolha. adão podia ter o conhecimento de tudo que era do bem e do mal ou viver eternamente no paraíso. no aspecto de luz, é a união: quando você toma uma decisão baseada não só na lógica, mas também no sentimento. o problema é quando você se deixa levar mais pela emoção, e algo pode se tornar obsessivo. quando essa carta sai numa leitura, está mais do que na hora de tomar uma decisão que vai definir as diretrizes daí em diante. é difícil ela aparecer, e quando aparece é uma decisão muito importante, ou um conflito interno que você deve resolver, entrando em sintonia consigo mesmo.",
+  "astrologia": "gêmeos",
+  "complemento_convidado": {
+   "video": "https://www.youtube.com/watch?v=tpmRaU2M9Ao",
+   "quem_fala": "Veet Pramad",
+   "texto": "Assim como quando nós como a espada tem dois burro mesmo né o nome destrói mas quando outro poder construir por exemplo um estado de direito a mente também ela afirma amiga né a mente esta carta também é uma carta atribui ao signo de Gémeos signo de gêmeos tu sabe que o verbo do signo de gêmeos eu duvido que uma característica da mente e instintivamente não duvidamos sensor realmente não dúvida almoçou ou está quente ou está frio né isso em mente a mente também não não sentimos atraídos sexualmente para aquela pessoa ou não né mas está nível mental Cia em mente tão bem as dúvidas né olha só já é estamos espada sair atrás né o gêmeos do vidro até de si mesmo né é exatamente né inclusive na medida em que não integramos essas polaridades ficamos com uma Aí ficamos na dúvida será que é minha meia laranja não ser avô e não parou logo para quem me fale a ver se este homem de minha vida ou mulh"
+  },
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "",
-  "imagem": null,
-  "sim_nao_texto_en": ""
+  "sim_nao_texto_en": "",
+  "imagem": "major_06_the_lovers.jpg"
  },
  "maior_07": {
   "tipo": "arcano_maior",
@@ -89,11 +134,18 @@
   "nome_en": "The Chariot",
   "resumo_pt": "Avanço rápido depois de uma decisão acertada. Exige disciplina, e o progresso não pode ser a qualquer custo.",
   "resumo_en": "Fast progress after a well-made decision. It demands discipline, and progress can't come at any cost.",
+  "legenda": "o carro\ncâncer\n\no carro, a carruagem, é uma das cartas mais fantásticas que existem, com um significado fantástico. quando você toma uma decisão acertada, baseada não só na lógica mas também no sentimento, o projeto ou relacionamento começa a funcionar de forma muito mais rápida. o carro representa o progresso. é você passar por todos os turbilhões de emoção, que é o que a água representa. no rider, o rio ficou lá atrás: ele já passou pelo turbilhão de emoções, ele teve o autocontrole para ter progresso. no aspecto de luz, vemos o avanço através do autocontrole e da autodisciplina, numa postura sempre ereta. no aspecto de sombra é a negligência: você sai tão apressado para seguir adiante que atropela quem tiver na frente ou esconde coisas por detrás de você. ele não pode ser a qualquer custo.",
+  "astrologia": "câncer",
+  "complemento_convidado": {
+   "video": "https://www.youtube.com/watch?v=I8czpBoC5kg",
+   "quem_fala": "Liza Golba",
+   "texto": "finges presentes você vê que tem esse e eu diria todo seu Vamos ser e touro no cocho da Carruagem você tem esse teste dossel dorsel acho que do céu é mais faz mais sentido quando você olha para o exemplar do do talão de Tom que você tem o símbolo de câncer acima da cabeça dele no lugar de uma coroa que era o Finn guardou aí você tem a rota né A Roda da futura tem um colo dele e girando E aí absurda tanto que você não consegue ler o que está escrito nela esses esses detalhes eles são super importantes na interpretação da carga pode trazer mais significados e a partir daí com esse repertório você conseguir fazer uma leitura que vai além da dedução você consegue trazer Insight de decepções usada a intuição para trazer uma leitura mais completa se a gente para fazer ou não Sim quando você fala assim mas eu não pensar assim quando a gente está dirigindo um carro mesmo tá não é do Arcano do ca"
+  },
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Sabe o que quer e está a todo vapor.",
-  "imagem": null,
-  "sim_nao_texto_en": "You know what you want and you're going full steam."
+  "sim_nao_texto_en": "You know what you want and you're going full steam.",
+  "imagem": "major_07_the_chariot.jpg"
  },
  "maior_08": {
   "tipo": "arcano_maior",
@@ -101,11 +153,18 @@
   "nome_en": "Strength",
   "resumo_pt": "Não é força física, é domar a fera com vontade e calma. Liderar fazendo o outro querer seguir.",
   "resumo_en": "Not physical strength: taming the beast with will and calm. Leading so the other wants to follow.",
+  "legenda": "a força\nleão\n\né engraçado ela ser chamada de força no rider, porque ela remete tudo menos força. a carta da força não representa a força bruta, ela representa a força de vontade. no tarô de thoth, ela é chamada de tesão: você sentir tesão em fazer alguma coisa. nessa carta, ela não está usando força nenhuma, ela conseguiu domar o leão justamente pela força de vontade. é quando você encontra um líder que não se impõe, você simplesmente tem vontade de seguir, porque é um líder que sabe fazer com que os outros vejam o ponto de vista dele. ela simboliza tudo menos a força física. o contrário é quando você usa a sua força de vontade de forma violenta, e ela se torna agressão. é o que acontece quando a gente perde as estribeiras e acaba utilizando a força bruta, inclusive nas palavras. para domar a fera, é preciso fazer com que ela veja o que nós vemos.",
+  "astrologia": "leão",
+  "complemento_convidado": {
+   "video": "https://www.youtube.com/watch?v=CXouEEUsCxg",
+   "quem_fala": "Aton (solo)",
+   "texto": "ta alegria da cabeça dentro da força é muito legal Juliana eu sou boa a força também é comparada a Volúpia Da Cá ensolarado Dias beijo estamos Afonso É extraordinário primeiro porque não tem como você negar qual é o signo que está travado nesta cá o signo de leão eu acho que ele não tinha como ser mais Óbvio do que né então é o signo de leão está atrelado a casa com força e características a gente consegue ver se está com por exemplo nesta imagem sua imagem quase que de uma virgem das ao ela uma coroa de flores grandes cargas sobre a cabeça é outros ainda estavam representando definido não usam mostrem mais já à esquerda da carta a força total certo o conhecimento tiragem boa o Anderson o Anderson comentou é uma as associações entre as cartas e astrologia eu gosto eu gosto de fazer melhor uso talvez pelo meu parco uso da própria psicologia tô jogando eu não lembro afundei tanto eu acho q"
+  },
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Se usar os impulsos com inteligência.",
-  "imagem": null,
-  "sim_nao_texto_en": "If you use your impulses wisely."
+  "sim_nao_texto_en": "If you use your impulses wisely.",
+  "imagem": "major_08_strength.jpg"
  },
  "maior_09": {
   "tipo": "arcano_maior",
@@ -113,11 +172,18 @@
   "nome_en": "The Hermit",
   "resumo_pt": "Tempo consigo mesmo, buscando propósitos mais altos. Bom em doses, mas não pode virar fuga do mundo.",
   "resumo_en": "Time with yourself, seeking higher purposes. Good in doses, but it must not become escape from the world.",
+  "legenda": "o eremita\nvirgem\n\no eremita é de longe uma das cartas mais admiradas, justamente porque remete à ideia de introspecção, de crescimento espiritual. quem já fez uma meditação num local isolado sabe como é esse sentimento de se afastar de todo mundo para ter um momento consigo mesmo. é exatamente a isso que essa carta se refere: quando você tira esse tempo para si. os lugares são os mais altos possíveis porque você está buscando princípios mais altos e o crescimento espiritual. a lamparina é a luz que guia: são os guias e mentores espirituais, é a sua consciência, é você se deixando guiar. e o cajado é para uma longa caminhada. o aspecto de sombra é o isolamento. é fantástico ter essa capacidade de introspecção, mas você tem que ter cuidado com o isolamento. num casal, depois de uma discussão, é importante um momento de introspecção, mas não ficar só fazendo isso e se isolar. isso vale para casamento, empresas, amizades.",
+  "astrologia": "virgem",
+  "complemento_convidado": {
+   "video": "https://www.youtube.com/watch?v=oKFgGwcgU5A",
+   "quem_fala": "Aton (solo)",
+   "texto": "m momento que você tem que primeiro entender Qual é a serpente que você carrega no disse para não aquele do legal a quando a gente pára para pensar em Pontos todas as correlações com essa carta tenha muita coisa tá é muita coisa nós temos o signo de virgem nós temos o Sim qual o planeta que está associado você pensa isso o número de ter um planeta associado também mas eu não lembro qual é eu tenho as espigas de virgem representado até no plano detox tem lá as espigas de trigo né porque é a Virgem aquela que vai buscar o trigo e que traz a colheita tem um próprio Cerberus ele como guardião das portas do inferno ele guarda os seus segredos internos aqueles que devem ser pés cortados e um dos uma das Cabeças do cérebro olha para trás sabendo que você tem que olhar para o seu passado para poder entender o seu presente e planejar o seu futuro eu não pode deixar pendências né então é isso isso"
+  },
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Repensar os motivos ou pedir ajuda de um mentor.",
-  "imagem": null,
-  "sim_nao_texto_en": "Rethink your reasons or ask a mentor for help."
+  "sim_nao_texto_en": "Rethink your reasons or ask a mentor for help.",
+  "imagem": "major_09_the_hermit.jpg"
  },
  "maior_10": {
   "tipo": "arcano_maior",
@@ -125,11 +191,18 @@
   "nome_en": "Wheel of Fortune",
   "resumo_pt": "Tudo gira: bons e maus momentos passam. Quem aprende usa a roda a favor, quem não aprende repete a situação.",
   "resumo_en": "Everything turns: good and bad moments pass. Those who learn ride the wheel; those who don't repeat the lesson.",
+  "legenda": "a roda da fortuna\njúpiter\n\na roda da fortuna fala sobre todas as mudanças que ocorrem na vida da gente, os ciclos que se repetem, inclusive o ciclo cármico. ela representa o karma que você pode estar recebendo naquele momento, ou que vai receber, ou as mudanças que vão ocorrer em breve. quando a sua vida está fantástica, tudo perfeito, você tem que se preparar para uma mudança brusca. a roda vai girar, querendo ou não. lembra o conto do rei que pediu ao sábio uma frase no anel de ouro: \"tudo vai passar\". o nosso aprendizado e a nossa evolução espiritual dependem dessa roda, porque é nela que a gente passa pelas situações de que precisa para crescer. quando a gente utiliza a roda a nosso favor, \"eu já passei por isso antes e agora eu aprendo\", isso é a causa da evolução. o problema é quando a gente não aprende: o universo faz você passar pela situação de novo, de forma ainda pior. o problema é cair na repetição.",
+  "astrologia": "júpiter",
+  "complemento_convidado": {
+   "video": "https://www.youtube.com/watch?v=PgMHfxtQ70w",
+   "quem_fala": "Liza Golba",
+   "texto": "sofrer então a marcando que sofre ele saiu a roda na frente do teu não definido o teu conselho você sabe que essa pessoa não tá legal bom e quando a pessoa a gente Nossa aqui tá um passo de chegar em Cronos eu explico essa carta ela está associada a Júpiter e Júpiter uma para ganhar um tolerante que está associado com a expansão Qual é o próximo planeta Saturno também conhecido como Cronos que é a carta da Justiça chegando logo aí é o que é o motivo de ter essa progressão aí dos planetas então saiba o que que essa carta porque essa carta associada com a expansão nós estamos falando da expansão da consciência assim nós estamos falando da expansão da inconsciência das ações nós estamos falando de várias expansões que podem acontecer dependendo do aprendizado que nós tiramos essa carta Você só tem no aprendizado do cargo se você conseguir lidar com esse ciclo cármico é isso a gente tá falan"
+  },
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "De forma inesperada.",
-  "imagem": null,
-  "sim_nao_texto_en": "In an unexpected way."
+  "sim_nao_texto_en": "In an unexpected way.",
+  "imagem": "major_10_wheel_of_fortune.jpg"
  },
  "maior_11": {
   "tipo": "arcano_maior",
@@ -137,11 +210,18 @@
   "nome_en": "Justice",
   "resumo_pt": "Decisão pesada com razão, deixando a emoção de lado. Pode exigir sacrifício e traz a justiça que se merece, não a que se quer.",
   "resumo_en": "A heavy decision made with reason, setting emotion aside. It may demand sacrifice and brings the justice you deserve, not the one you want.",
+  "legenda": "a justiça\nlibra\n\nna posição 11, a justiça é bem crua: já normalmente vendada, sentada num trono de pedra, rígido, frio. ela é lógica, trabalha muito com a lógica. a mente da gente, a lógica, é representada pela espada justamente por ser de dois gumes: a gente pode utilizar a nosso favor ou contra nós. ela traz a balança e a espada. o quadrado na coroa é o domínio do material. a carta remete ao uso da lógica para pesar as coisas e tomar uma decisão baseada na justiça. deve trazer o equilíbrio ou questionar a sua parcialidade. é como o julgamento de salomão das duas mães com a criança: ele se utilizou da razão e afastou as paixões e o lado emocional. é por isso que o trono é de pedra: você afasta todo o conforto para tomar uma decisão lógica. a espada remete a sacrifício: você vai provavelmente ter que sacrificar alguma coisa. quando você pergunta \"será que estou sendo injustiçado?\", isso não quer dizer que você vai receber a justiça que quer, mas a que merece.",
+  "astrologia": "libra",
+  "complemento_convidado": {
+   "video": "https://www.youtube.com/watch?v=5rl0JAFXJnE",
+   "quem_fala": "Aton (solo)",
+   "texto": "sso se o meu nomezinho ali tá no verde tá tá vendo do lado do meu nome tá verde é porque aqui é verde também então esse é Essa é a cor correta atrelada tá aqui ó lamed você tem Qual é o caminho você tem tá aqui o desenho do lamed Você tem o signo de Libra que todos os ocultistas concordam que a justiça está associada E você tem isso nos arcanos menores também tá E aí ele ele e o grola com a ajuda do Douglas Duarte eh fizeram Esse novo tarô que é o tarô visions que vai ser o meu novo tarô de leitura sem dúvida nenhuma eu sei que às vezes pode pode ficar parecendo um Jabá tá gente eh mas eu não faço Jabá como eu não ganho nada eu não cobro nada nem nada eu t eu tô falando porque eu sei que é difícil encontrar tarot de estudo é muito difícil porque tem sinceramente tem alguns autores que tão desculpa o termo mas estão cagando e andando pra simbologia que eles vão utilizar na carta então por"
+  },
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Depende do carma.",
-  "imagem": null,
-  "sim_nao_texto_en": "It depends on karma."
+  "sim_nao_texto_en": "It depends on karma.",
+  "imagem": "major_11_justice.jpg"
  },
  "maior_12": {
   "tipo": "arcano_maior",
@@ -149,11 +229,18 @@
   "nome_en": "The Hanged Man",
   "resumo_pt": "Vida que vira de pernas para o ar. Dá para ver as coisas de outro ângulo ou ficar reclamando. Sacrifícios acontecem.",
   "resumo_en": "Life turned upside down. You can see things from another angle or just complain. Sacrifices happen.",
+  "legenda": "o pendurado\nnetuno\n\no pendurado, em alguns tarôs chamado de enforcado. a ideia é você ser pendurado de cabeça para baixo. você já passou pelo processo de decisão, estabeleceu as diretrizes com o imperador, viu em que o sistema se baseava, passou por diversas fases do seu projeto, relacionamento ou empresa, e aí acontece um fato imprevisível, ou que você não esperava, e põe você de pernas pro ar. ele não está gritando, não está em desespero, mas não está numa posição exatamente confortável. remete um pouco à estagnação, mas a mais do que isso. quando a vida te põe numa situação dessa, você pode aproveitar a oportunidade para ver as coisas por um ângulo diferente ou ficar reclamando. quando você é pendurado de cabeça para baixo, o que está no seu bolso vai cair: sacrifícios vão acontecer. é por isso que ela é chamada de carta da transcendência: você vai além da sua zona de conforto.",
+  "astrologia": "netuno",
+  "complemento_convidado": {
+   "video": "https://www.youtube.com/watch?v=UIRbv1MzK_E",
+   "quem_fala": "Veet Pramad",
+   "texto": "eria falar aqui que depois quando se descobrem os planetas que estão além de Saturno né Urano Neptuno e Plutão se relaciona Neptuno a oitava superior de Vênus com esta carta também podemos dizer que esta carta se corresponde com água e com o planeta netuno e finalmente com o caminho cabalístico número 23 né esse é este este caminho que une ur na Árvore da Vida então não estamos pressos a nossas CR nem a nossos mos que eu ia pedir agora então vamos falar sobre algumas das respostas aqui eu acho que você começou pela ideal nós não estamos presos as nossas crenças certíssimo perdão prossiga eu já tava eu me adiantando aqui de novo nem a nossos medos nem a nossa programação infantil nem As convenções sociais tudo isso pode ser trabalhado e ativado tambémm nós estamos presos a nossas responsabilidades seja como profissionais como pais n nossos compromissos econômicos um dia Assumimos essas re"
+  },
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Melhor esperar e observar; o caminho aparece.",
-  "imagem": null,
-  "sim_nao_texto_en": "Better to wait and watch; the path will show itself."
+  "sim_nao_texto_en": "Better to wait and watch; the path will show itself.",
+  "imagem": "major_12_the_hanged_man.jpg"
  },
  "maior_13": {
   "tipo": "arcano_maior",
@@ -161,11 +248,18 @@
   "nome_en": "Death",
   "resumo_pt": "Não é morte física. É largar o que ficou inútil para o novo nascer, como a lagarta e a borboleta.",
   "resumo_en": "Not physical death. It's letting go of what's become useless so the new can be born, like the caterpillar and the butterfly.",
+  "legenda": "a morte\nescorpião\n\npessoal, deixa eu deixar bem claro, mesmo para quem usa o tarô para adivinhação: a carta da morte não significa morte. ela representa você se livrar de tudo aquilo que é inútil. é o fim de uma era para o começo de outra. você morre diversas vezes na sua vida, e isso é muito bem representado pelos ritos de passagem. para eu chegar hoje onde eu estou, eu tive que matar o atom adolescente, o atom criança. a ideia da carta é o desapego. não existem borboletas sem a morte das lagartas, não existe borboleta sem casulo. o esqueleto é você voltar só à estrutura mais básica, ficar apenas com o que é importante. a foice representa o sacrifício que é necessário fazer. não existe replantio sem as outras plantas terem morrido. o problema é que algumas pessoas cortam mais do que deveriam, usam a foice mais do que deveriam. e a morte chega para todo mundo: papa, rei, criança, não interessa.",
+  "astrologia": "escorpião",
+  "complemento_convidado": {
+   "video": "https://www.youtube.com/watch?v=G69CkbrUMIY",
+   "quem_fala": "Emanuelle Nobre",
+   "texto": "o Eh toda essa essa ideia de construção do Futuro ela parte do princípio de que há um futuro e há uma morte ali mas enfim eu eu desculpa essas divagações Mas elas têm relação inclusive com o próprio signo tá e a por isso que a gente vê no o signo de escorpião sendo representado em eh o signo de escorpião Que por sinal tem 13 estrelas principais Salvo engano tem 13 estrelas principais E aí Coincidência né pura coincidência e aí você vê o símbolo do peixe que é nun a letra Hebraica que representa mais o escorpião e tudo que está relacionado a ambas Inclusive a Tamires Lucena fez a fez a pergunta vejo muitos leitores de carta falarem sobre as energias das cartas você está lidando com alguém do signo ou da energia D signo eh e perguntar a nossa visão sobre isso quer Quer comentar Manu Olha só nós temos muitos astrólogos aqui eu queria muito que eles se posicionassem muito mesmo eu acredito m"
+  },
   "sim_nao": "não",
   "sim_nao_forca": "forte",
   "sim_nao_texto": "Hora de transformar essa área, e a mudança foge do controle.",
-  "imagem": null,
-  "sim_nao_texto_en": "Time to transform this area, and the change is out of your control."
+  "sim_nao_texto_en": "Time to transform this area, and the change is out of your control.",
+  "imagem": "major_13_death.jpg"
  },
  "maior_14": {
   "tipo": "arcano_maior",
@@ -173,11 +267,18 @@
   "nome_en": "Temperance",
   "resumo_pt": "Fase de se reconstruir depois da perda. Pede tempo e retrabalho, sem ficar adiando para sempre.",
   "resumo_en": "A phase of rebuilding after loss. It asks for time and rework, without postponing forever.",
+  "legenda": "a temperança\nsagitário\n\nvocê passou por uma época de morte, de sacrifício, de limpeza. aí vem a época da temperança, que é o reequilíbrio. ela sempre remete à paciência, a você se refazer, se reconstruir, se trabalhar: reconstruir o seu coração, se reequilibrar, se transformar. passando pela morte, ele ainda guardou algumas coisas para finalmente se transformar num ente supostamente melhor, através da ampulheta, através do tempo. é uma carta que remete muito a deixar o tempo passar e se reequilibrar durante isso. não à toa o aspecto de luz é a meditação. o problema é o extremismo: quando a pessoa passa por uma privação, tende a se afastar de tudo e de todos. um dos problemas comuns associados a essa carta é a procrastinação: você deixa para depois, e isso não é mais meditar. quando cair numa leitura, ela sempre vai significar paciência, retrabalho: você aprendeu qual é a sua função dentro daquele problema, daquela relação, e se prepara para voltar, remendando o que estava errado.",
+  "astrologia": "sagitário",
+  "complemento_convidado": {
+   "video": "https://www.youtube.com/watch?v=PJPV2HGi7no",
+   "quem_fala": "Veet Pramad",
+   "texto": "ntes e o retorno ao princípio alquímico de coagula na carta da arte né de junta né se é pulsão mental de análises correspondente acima dos gêmeos né está aqui na na carta dos amantes aqui temos a função mental da sinta-se correspondente aos senhores sagitário E aí E como eu falava antes né aqui a coroa a coroa de ouro EA coroa de prata vocês estão juntando nas coroas da deste deste personagem Central que masculino e feminino ao mesmo tempo né uma é uma figura as micro dita né que é a mistura do masculino e do feminino um braço interessante também é de observar que os animais que estão aos pés das imagens também estão com suas cores invertidas enquanto na carta dos Namorados nós temos o leão vermelho e a Águia Branca agora nós temos o leão branco com a águia vermelha em algumas cores são trocador de propósito representante também as polaridades na natureza não é na alquimia representa o l"
+  },
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Se souber ver os dois lados.",
-  "imagem": null,
-  "sim_nao_texto_en": "If you can see both sides."
+  "sim_nao_texto_en": "If you can see both sides.",
+  "imagem": "major_14_temperance.jpg"
  },
  "maior_15": {
   "tipo": "arcano_maior",
@@ -185,11 +286,18 @@
   "nome_en": "The Devil",
   "resumo_pt": "Não é o mal. Mostra a relação com prazeres e vícios: tudo bem desfrutar, o problema é virar escravo. Correntes frouxas que só prendem quem aceita.",
   "resumo_en": "Not evil. It shows your relationship with pleasures and vices: enjoying is fine, becoming a slave is the problem. Loose chains only bind those who accept them.",
+  "legenda": "o diabo\ncapricórnio\n\no diabo é a carta mais temida do tarô. por causa do cristianismo, a gente criou uma aversão à figura do diabo que não era para ser exatamente assim. ele está ali para representar aquilo que nos dá as pequenas indulgências: o momento em que você se permite ser um pouco egoísta, um pouco individualista. nós somos seres espirituais vivendo uma experiência material, e o corpo e a mente precisam de suas indulgências. o problema é quando você é escravo delas. sensualidade não é a mesma coisa que sexualidade: sensualidade é tudo aquilo que te atrai. você tem direito a certas indulgências, só não pode ser escravo delas. o aspecto de sombra é quando você transforma uma pequena autoindulgência numa eterna indulgência. olhando a carta do meio, as duas figuras estão com a corrente ao redor do pescoço, mas a corrente é larga o bastante para tirar se quiserem, e eles não tiram. é o que acontece com os nossos vícios.",
+  "astrologia": "capricórnio",
+  "complemento_convidado": {
+   "video": "https://www.youtube.com/watch?v=ezO-T4JQxYM",
+   "quem_fala": "Marcelo Del Debbio",
+   "texto": "e ta observando todo aquele rebanho em si uma sobrinha vai embora ele vai lá e pega em volta então quando a gente começa utilizar o tarot como ferramenta de autoconhecimento a gente pensa mais no Diabo como urgente capricorniano vamos ver assim Melo capricórnio é um símbolo também está associado a ver com o diabo de a gente se vigiar toda a gente olhar se eles estão fazendo tela eu estou fazendo que eu tenho que fazer e para mim a parte Boys eu tô satisfazendo ali o meu Meu Ego duas daqui até a imagem do tarot de Marselha a gente vai ver que diabo ele é muito parecido com a figura do Mago né é o diabo o mago tá com as duas mãos e aí uma pra cima para baixo na mesa com os quatro elementos são dele fala assim tipo seja feita a vossa vontade meu mago representa Jesus né inclusive as representações mais tardias do Mago ele tem até ali no skate em cima do de algumas figuras de Jesus numa senh"
+  },
   "sim_nao": "não",
   "sim_nao_forca": "forte",
   "sim_nao_texto": "Melhor nem dar certo, pois não é bom.",
-  "imagem": null,
-  "sim_nao_texto_en": "Better if it doesn't work out, it's not good for you."
+  "sim_nao_texto_en": "Better if it doesn't work out, it's not good for you.",
+  "imagem": "major_15_the_devil.jpg"
  },
  "maior_16": {
   "tipo": "arcano_maior",
@@ -197,11 +305,18 @@
   "nome_en": "The Tower",
   "resumo_pt": "O que foi mal construído desaba. Doloroso, mas necessário para erguer algo mais forte sobre as ruínas.",
   "resumo_en": "What was badly built collapses. Painful, but necessary to raise something stronger over the ruins.",
+  "legenda": "a torre\nmarte\n\na torre está diretamente ligada ao diabo: em algum momento do seu projeto você se sabotou, e isso vai repercutir no futuro. não adianta dizer \"foi só uma coluna do prédio que ficou mal feita\": o prédio vai ruir. muitas vezes a torre é representada pela torre de babel. por mais que você tenha se jogado de cabeça, tem certas coisas que estão fora do seu controle. a torre remete diretamente à dissolução: ver dissolver na sua frente aquilo que você demorou tanto para construir. para algumas pessoas é a pior carta do tarô. eu não acho. o aspecto de luz é de demolição: você percebe que aquilo estava errado desde o início, que vai ter que começar do zero, e usa isso como força motriz para construir uma nova torre. parte da torre é você perceber que nenhuma obra humana é perfeita. ela não é negativa, é muito necessária, porque você só consegue construir algo novo em cima das ruínas do antigo. o problema é quando as pessoas se fazem de vítima, de coitadas.",
+  "astrologia": "marte",
+  "complemento_convidado": {
+   "video": "https://www.youtube.com/watch?v=nHkNiBaU-y8",
+   "quem_fala": "Marcelo Menezes",
+   "texto": "o raio vindo de cima porque ele colocou foi uma boca cuspindo fogo abaixo e caule muito Sagaz ele falou a letra p o fé né que depende da forma como o ar é uma ela é associada a letra P ou letras e ela é associada com essa carta assim como o planeta Marte o que ela representa a boca EA boca é por onde você se constrói e se destrói é por onde você se ali eu ia por onde você fala os piores em papel Então você tem uma boca cuspindo fogo ali na casa da torre do tarô de Crowley que fala olha a mesma boca que te sustenta sustenta o teu corpo através da alimentação da de beber água né então do mesmo jeito que tem que ter cuidado com tudo que você tem para dentro tenha muito cuidado com tudo que você põe para fora porque a instituição também vem por aí boca tem muitas não né a gente coloca para fora daquilo que a gente tá cheio dentro né a gente expressa e look tá preenchido e nós então a gente"
+  },
   "sim_nao": "não",
   "sim_nao_forca": "forte",
   "sim_nao_texto": "É preciso sacudir as estruturas para algo melhor vir.",
-  "imagem": null,
-  "sim_nao_texto_en": "The structures need shaking for something better to come."
+  "sim_nao_texto_en": "The structures need shaking for something better to come.",
+  "imagem": "major_16_the_tower.jpg"
  },
  "maior_17": {
   "tipo": "arcano_maior",
@@ -209,11 +324,18 @@
   "nome_en": "The Star",
   "resumo_pt": "Depois da queda, esperança e renovação. Devolver ao mundo o que se aprendeu e se abrir para novas oportunidades.",
   "resumo_en": "After the fall, hope and renewal. Give back to the world what you learned and open up to new opportunities.",
+  "legenda": "a estrela\naquário\n\na estrela está diretamente ligada à ideia de esperança. se já ruiu tudo, o que sobra? a esperança, que na mitologia cristã seria a estrela de belém. são os mesmos jarros que estavam sendo equilibrados pela temperança: é quando tudo aquilo que você aprendeu sobre você, sobre a relação, tudo aquilo que você recebeu, você está devolvendo para a natureza. sempre depois de uma grande destruição, a mulher se encontra nua, e não é à toa. ela está livre de todos aqueles medos, aqueles preceitos. as roupas representam tudo aquilo que estava estabelecido. ela se livrou justamente para se abrir para algo novo. no aspecto de luz, é uma abertura para novas oportunidades: aceitar que a torre ruiu e agora começar tudo de novo. o problema é quando a pessoa entra em negação, que é o complemento da torre: você não aceita que aquilo deu errado e se vitimiza. quando a gente cria a coragem de se permitir ter esperança sobre o futuro, a gente nega a negação e pode dar o próximo passo.",
+  "astrologia": "aquário",
+  "complemento_convidado": {
+   "video": "https://www.youtube.com/watch?v=6EheMEE2VfM",
+   "quem_fala": "Juliana Bernardo",
+   "texto": "m a imagem como sendo de uma mulher mas porquê de uma mulher porque disse que não ser um homem pelado na tua opinião engraçado né porque realmente né a gente daquele tem até ali uma conexão simbólica com o símbolo uma conexão visual com o símbolo de aquário né mas não aquário a gente tem um homem algumas vezes despejando o aguadeiro né e eu penso que o fato de ser uma mulher é porque uma gata muito mas que se conecta com a sensibilidade então a gente pegando nesse lado polarizado do hino É lógico que todos nós temos em Yang dentro de nós mas elas eu vou catar mais esse lado do Rio né então da introspecção da sensibilidade da intuição da conexão eu acho que é por isso e da representação com a mulher você como você interpreta que eu acho eu acho interessante que lutar ou normalmente ele tenta equilibrar as energias de Yin Yang realmente o masculino e feminino e a gente só vê o homem no qua"
+  },
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Os desejos se realizam.",
-  "imagem": null,
-  "sim_nao_texto_en": "Wishes come true."
+  "sim_nao_texto_en": "Wishes come true.",
+  "imagem": "major_17_the_star.jpg"
  },
  "maior_18": {
   "tipo": "arcano_maior",
@@ -221,11 +343,18 @@
   "nome_en": "The Moon",
   "resumo_pt": "Medos, o que está escondido, emoções confusas. Só atravessa o caminho quem encara o que teme.",
   "resumo_en": "Fears, what's hidden, confused emotions. Only those who face what they fear get through the path.",
+  "legenda": "a lua\npeixes\n\na lua não representa só os medos, representa tudo aquilo que é misterioso, tudo aquilo que está escondido. a figura da lagosta ou do caranguejo saindo da água representa as emoções escondidas, quando a gente não se sente muito confortável com alguma coisa. a lua te questiona quais são seus medos e até onde você está disposto a explorá-los, a conhecer-se para poder crescer. os cães representam os maus presságios. ter medos, ter desafios, é necessário para que você se conheça. a lua é você ir atrás das suas sombras. você só vai atravessar o caminho do crescimento, no meio da carta, se enfrentar esses medos, as coisas negativas que você fez. se você foi negligente no trabalho ou no relacionamento, se não foi um bom líder ou um bom empregado, tudo isso vai ser questionado na lua. esses questionamentos são necessários demais para que você cresça. o problema é quando a pessoa cede e nega: \"eu nego que vou ter que crescer\".",
+  "astrologia": "peixes",
+  "complemento_convidado": {
+   "video": "https://www.youtube.com/watch?v=RHwI3UYVUVY",
+   "quem_fala": "Liza Golba",
+   "texto": "ocou aqui a lua na astrologia tradicional é associada ao signo de câncer então sim quem fez Associação lá do Caranguejo da Lagosta saindo da água você está certo é a lua tem essa essa relação com astrologia mas a carta da lua é associada ao signo de Peixes então é as associações feitas entre peixes e lulas eles vão ficando cada vez mais claras porque peixe esse eles região os pés né então trazem o equilíbrio ou desequilíbrio então para quem dá maior valor de sentir aquela aquela blusinha maravilhosa de quando você chuta o móvel da sala com o dedinho do pé pronto É isso aí Lua É isso aí também gente essa bom e ao mesmo tempo aquele que te traz alguma estabilidade é a busca constante pelo pelo ser espiritual cortou eu queria responder uma pergunta que o Rafael perguntou-lhe devido às mudanças que a lua tem suas fases Podemos dizer que a lua pode ser uma pessoa manipuladora não ela é manipu"
+  },
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Pelo menos por ora; esperar cerca de um mês.",
-  "imagem": null,
-  "sim_nao_texto_en": "At least for now; wait about a month."
+  "sim_nao_texto_en": "At least for now; wait about a month.",
+  "imagem": "major_18_the_moon.jpg"
  },
  "maior_19": {
   "tipo": "arcano_maior",
@@ -233,11 +362,18 @@
   "nome_en": "The Sun",
   "resumo_pt": "Brilho, vitória e vontade de crescer, como a leveza de uma criança. Aproveitar sem se gabar.",
   "resumo_en": "Shine, victory and the will to grow, with a child's lightness. Enjoy it without bragging.",
+  "legenda": "o sol\nsol\n\nsó depois de enfrentar os seus medos, de ver suas sombras, é que você vai poder ver a luz que há dentro de você. não à toa as cartas do sol são tão brilhantes, tão claras, que chega a doer na vista. a carta do sol representa tudo aquilo que é brilhante em você, às vezes brilhante até demais. representa a vitória, por isso as bandeiras de vitória. é muito remetida à criança, porque a criança já se purificou: não foi ensinada a ter medo pelos pais, não tem medo de nada. é uma época dentro do seu projeto, da sua caminhada, em que você sente muita energia, muita vontade de crescer, de mostrar mais, de fazer mais. é uma época que deve ser muito aproveitada. você só deve ter cuidado com a frivolidade ligada a isso, que é o orgulho: achar \"sou vitorioso, sou o bambambã\", se gabar, ficar se mostrando para os outros. o menino da carta do meio é todo exibido em cima do cavalo, e pode levar uma queda justamente por causa desse orgulho.",
+  "astrologia": "sol",
+  "complemento_convidado": {
+   "video": "https://www.youtube.com/watch?v=Knh0qAYmsUU",
+   "quem_fala": "Rodrigo Grola",
+   "texto": "te que tá parado na torre entendeu então chamado negacionismo né então enquanto não são os negócio aí isso só que elas são aqueles que estão realmente entrando já enquadra quase que depressivo na Lua né é mas só Esporte Neto Faz parte faz aprendizado também você precisa porque é a entender a solidão entendeu isolamento entendeu a o brasileiro e não entende não compreende isso ele precisa dessa coisa dessa dessa coisa social muito muito de proximidade e o como um cara altamente artificial e introvertido eu sempre falei cara tudo que só tem limite entendeu Você não precisa ir não Vai Piar toda sexta-feira só Pure ficar mais todo mundo aquele trabalho vai tem que também não cara você pode não ir ir para sua casa e se o filme Netflix dá um toque disposto a trabalhar para o marido com seu filho você pode não fazer não ter essa interação é escolha quando você não consegue escolher é o universo"
+  },
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Vai ficar muito feliz com o resultado.",
-  "imagem": null,
-  "sim_nao_texto_en": "You'll be very happy with the result."
+  "sim_nao_texto_en": "You'll be very happy with the result.",
+  "imagem": "major_19_the_sun.jpg"
  },
  "maior_20": {
   "tipo": "arcano_maior",
@@ -245,11 +381,18 @@
   "nome_en": "Judgement",
   "resumo_pt": "Hora de avaliar o caminho percorrido, assumir erros e acertos e se preparar para uma nova fase.",
   "resumo_en": "Time to review the road traveled, own your mistakes and wins, and get ready for a new phase.",
+  "legenda": "o julgamento\nplutão\n\no julgamento é uma das cartas menos compreendidas do tarô. a vitória não é o fim da jornada: a jornada termina quando chega ao fim, e não na vitória. quando uma pessoa consegue atingir um certo objetivo, há o julgamento depois. na mitologia cristã seria aquele julgamento final, quando os mortos ressuscitam e os pecados vão ser lidos. essa carta é na verdade um período de avaliação: você vai avaliar tudo aquilo que passou, todas as dificuldades que teve que enfrentar, tudo aquilo que fez, e daí renascer. no aspecto de luz, a gente tem o renascimento: você avalia, \"errei nisso e acertei naquilo\", e a partir daí está pronto para uma nova vida. é uma preparação para o próximo projeto, para a próxima fase. o problema é quando você se avalia demais, quando se critica demais. você deve se questionar, se criticar, mas se preparar para um renascimento. tem que ter muito cuidado para não se jogar no seu próprio inferno.",
+  "astrologia": "plutão",
+  "complemento_convidado": {
+   "video": "https://www.youtube.com/watch?v=AKID3Z9SctA",
+   "quem_fala": "Marcos Keller",
+   "texto": "vo espaço Vem Aí você entende mesmo aí faz muito mais sentido ela faz muito mais sentido a gente começa para quem já deu uma estudada impressas aqui nós Eita quem gosta de astrologia agora vai fogo e para quem curte algumas linhas de estudo na e com Plutão né a carta do ela é obviamente Plutão está relacionado com a destruição o ciclo um ciclo de destruição em fina surreição fim para Ressurreição no começo do próximo e aí a gente pega a presença dos aqui nós saímos da era de peixes Estamos indo para aquário mas é o seu tipo de coisa que não acontece assim não acho que eu nasci ai nasci no dia Vinte e Dois de Agosto já estou no segundo dele Deixei de ser do signo de Leão passei a ser do signo de Virgem Espera aí calma se tem as transições né Tem às transições não acontece só oi só de beijo agora então é do mesmo jeito com esse isso acontece com um relação as eras nós estamos um transição"
+  },
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Se aceitar seu papel e seu poder de transformar a situação.",
-  "imagem": null,
-  "sim_nao_texto_en": "If you accept your role and your power to change the situation."
+  "sim_nao_texto_en": "If you accept your role and your power to change the situation.",
+  "imagem": "major_20_judgement.jpg"
  },
  "maior_21": {
   "tipo": "arcano_maior",
@@ -257,11 +400,18 @@
   "nome_en": "The World",
   "resumo_pt": "Um ciclo fecha e já abre o próximo. Mostra conclusão, mas pede continuar a caminhada.",
   "resumo_en": "A cycle closes and the next one opens. It shows completion, but asks you to keep walking.",
+  "legenda": "o mundo\nsaturno\n\no mundo é representado por esse ciclo fechado, com os quatro elementos nos quatro animais da esfinge e o equilíbrio da dançarina seminua. essa carta é justamente a plenitude: você terminou aquele ciclo, acabou para começar o próximo. esse ciclo está terminando para começar o próximo, é como se você desse o último passo e ele já fosse o primeiro do próximo. é um momento em que você vai receber todos os elementos de volta e observar tudo à sua volta para se preparar para uma nova jornada, e é o louco que está fazendo essa jornada. digamos que houve uma discussão entre sócios ou entre namorados e sai uma carta como essa: ela questiona, será que o ciclo cessou para você começar o próximo? será que tudo que deveria ter sido feito foi? ou te avisa: cessou, acabou, começa o próximo. sempre vai ter esses dois aspectos, tanto de questionamento quanto de afirmação.",
+  "astrologia": "saturno",
+  "complemento_convidado": {
+   "video": "https://www.youtube.com/watch?v=fy523pdquU4",
+   "quem_fala": "Canal Tarô Terapêutico",
+   "texto": "teu domingo da emoção então a gente constrói esse domingo para ficar seu eterno e quanto mais a gente se aproximar dessa Harmonia dessa Cadência Nesse Ritmo a gente não ser que vai se materializar é pensar e concretizar por isso que a gente fala de Saturno tempo e sincronicidade a gente poder reorganizar nosso pensamento e a nossa fala e na cara dessa gente tem touro o domingo da matéria É porque tem o elemento terra que é forte e a gente se expressa no conteúdo Universal terreno com terra a gente precisa até a água a gente precisa dominar as emoções O que é o Anjo a gente precisa ter domínio do mental a carga total do Minho da criatividade da ação que o fogo é leão então a gente construir a nossa realidade a nossa realização é como se a gente pudesse alquimicamente trazer esses elementos para dentro do nosso Sérgio vindo para ser um grande potencializador isso através da sabedoria EA s"
+  },
   "sim_nao": "sim",
   "sim_nao_forca": "forte",
   "sim_nao_texto": "Mas as coisas ficam diferentes depois.",
-  "imagem": null,
-  "sim_nao_texto_en": "But things look different afterwards."
+  "sim_nao_texto_en": "But things look different afterwards.",
+  "imagem": "major_21_the_world.jpg"
  },
  "menor_wands_01": {
   "tipo": "arcano_menor",
@@ -269,11 +419,14 @@
   "nome_en": "Ace of Wands",
   "resumo_pt": "Nova faísca de ímpeto e vontade de criar. Atenção para não endurecer: o bambu flexível sobrevive ao vendaval.",
   "resumo_en": "A new spark of drive and the will to create. Careful not to stiffen: the flexible bamboo survives the storm.",
+  "legenda": "ás de paus\nfogo\n\nas cartas de paus. como vocês já pensaram, paul paus é ímpeto, espírito, impulsividade e ais é novo. essa associação mais do que correta. o ais de paus, ele diretamente ligado à sua capacidade de inspiração, de você ter vontade de criar algo novo, de você ser algo a mais, enfim, ele é tudo relacionado a uma nova oportunidade, um novo domado ao ímpeto ou à espiritualidade. essa e inclusive no aspecto de luz a gente vê logo a inspiração. já no aspecto de sombra, o que a gente vê? inflexibilidade. ou pelo menos parecidas com essa, que é a inflexibilidade. quando você com ideia nova, quando você com um objetivo novo, é impressionante como as pessoas não lembram daquela história do bambu e do carvalho. ele se deixava levar pelo vento, ele não ele não foi arrancado diferentemente do carvalho.",
+  "astrologia": "fogo",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "forte",
   "sim_nao_texto": "Atenção para agir na hora certa.",
-  "imagem": null,
-  "sim_nao_texto_en": "Be careful to act at the right time."
+  "sim_nao_texto_en": "Be careful to act at the right time.",
+  "imagem": "wands_01_ace_of_wands.jpg"
  },
  "menor_wands_02": {
   "tipo": "arcano_menor",
@@ -281,11 +434,14 @@
   "nome_en": "Two of Wands",
   "resumo_pt": "Já conquistou algo, mas olha para o horizonte. Pergunta se o que tem basta ou se vale ir além.",
   "resumo_en": "You've already achieved something, but you're looking at the horizon. Ask yourself if what you have is enough or worth going beyond.",
+  "legenda": "dois de paus\nfogo\n\né com relação ao ímpeto, como vocês já imaginavam, é a carta chamada domínio no tarô de toto, na tradução livre. o outro bastão encostado na parede e ele tem um mundinho, um globo na mão, mas ele olhando pro horizonte. e a gente pode tirar uma mensagem já a partir dessa carta aí, ele tem o mundo nas mãos, ou pelo menos ele acha que tem, ou as outras pessoas acham que ele tem, o observador, acha que ele tem, mas ele olhando pro horizonte. essa é uma é uma carta justamente que te leva a questionar se você está satisfeito ou não com aquilo que te é oferecido. como é uma carta de equilíbrio e desequilíbrio do ímpeto, você é uma época justamente de escolha. então eu fiz uma a leitura de um de uma carta só para ela e saiu justamente essa.",
+  "astrologia": "fogo",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Planejar direitinho.",
-  "imagem": null,
-  "sim_nao_texto_en": "Plan it out carefully."
+  "sim_nao_texto_en": "Plan it out carefully.",
+  "imagem": "wands_02_two_of_wands.jpg"
  },
  "menor_wands_03": {
   "tipo": "arcano_menor",
@@ -293,11 +449,14 @@
   "nome_en": "Three of Wands",
   "resumo_pt": "Ir além do que os outros já fizeram, com plano. Não só repetir o que já está estabelecido.",
   "resumo_en": "Going beyond what others have done, with a plan. Not just repeating what's already established.",
+  "legenda": "três de paus\nfogo\n\nele lida, bom, se o três é o que é necessário, o e paus é o ímpeto, é o qual o ímpeto necessário para seguir adiante. e essa carta, ela não é chamada de virtude à toa. em alguns deles você vai ver sempre esse rapaz aí de costas para você na leitura e ele já vê que tem dois bastões já fincados e ele carregando dele. é como se ele chegou num ponto em que outras pessoas já chegaram, mas ele tem que ir além. ele tem que ir muito além. ele sabe que ele precisa ir além do horizonte definido. ele vê ali na frente um p quase como se fosse um penhasco para depois ver o mar. mas ele sabe que para chegar do outro lado, ele vai ter que seguir muito além do que os outros já chegaram.",
+  "astrologia": "fogo",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Mais de uma oportunidade.",
-  "imagem": null,
-  "sim_nao_texto_en": "More than one opportunity."
+  "sim_nao_texto_en": "More than one opportunity.",
+  "imagem": "wands_03_three_of_wands.jpg"
  },
  "menor_wands_04": {
   "tipo": "arcano_menor",
@@ -305,11 +464,14 @@
   "nome_en": "Four of Wands",
   "resumo_pt": "Valorizar o que já foi conquistado sem se prender a isso.",
   "resumo_en": "Valuing what's been conquered without getting stuck in it.",
+  "legenda": "quatro de paus\nfogo\n\na estabilidade de ímpeto é quando você consegue ter uma realização. vocês estão vendo aqui que é uma como se fosse uma representação de uma festinha, mas é realmente uma festinha pequena. os bastões segurando aí a as guirlandas. e essa carta leva você a pensar nas pequenas realizações, nas pequenas conquistas que você possui ou que você já alcançou. a as pessoas tendem a fazer a ter 10d pelas pequenas realizações quando na verdade são muito necessários, muito necessários. você não pode desprezar nenhuma conquista que você conseguiu assim. uma coisa é você conquistar algo, outra é você ficar se gabando por est sempre conquistando a mesma coisa. por exemplo, olha, mãe, eu não tirei 10, mas tirei oito. ô, meu filho, parabéns. olha, mãe, não tirei 10, mas tirei oito. ô, meu filho, parabéns.",
+  "astrologia": "fogo",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "forte",
   "sim_nao_texto": "Com direito a festa.",
-  "imagem": null,
-  "sim_nao_texto_en": "With a celebration included."
+  "sim_nao_texto_en": "With a celebration included.",
+  "imagem": "wands_04_four_of_wands.jpg"
  },
  "menor_wands_05": {
   "tipo": "arcano_menor",
@@ -317,11 +479,14 @@
   "nome_en": "Five of Wands",
   "resumo_pt": "Pequenas disputas que testam ideias. Debater é diferente de dialogar.",
   "resumo_en": "Small disputes that test ideas. Debating is not the same as dialoguing.",
+  "legenda": "cinco de paus\nfogo\n\nar, mas também é importante que você saiba diferenciar isso da sua ganância, da do que é essa possessividade extrema. então, a carta também que, querendo ou não, você relaciona com o ciúme, com a inveja, todos esses sentimentos mesquinhos, de mesquinharia relacionados a pessoas, objetos, ideias. essa ideia é minha. quem teve isso fui eu. enfim, nós vamos passar pro número cinco. e o número cinco, ele pega toda a estabilidade do quatro e quebra. aí a gente tem a instabilidade. a primeira é a instabilidade de ímpeto, de ideias, de impulsividade. e a carta da contenda. tem gente até sorrindo aí e tal. então essa é uma essa é uma carta de pequenas disputas, é uma carta de embates. eu vou explicar melhor.",
+  "astrologia": "fogo",
+  "complemento_convidado": null,
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Se levar as coisas mais a sério.",
-  "imagem": null,
-  "sim_nao_texto_en": "If you take things more seriously."
+  "sim_nao_texto_en": "If you take things more seriously.",
+  "imagem": "wands_05_five_of_wands.jpg"
  },
  "menor_wands_06": {
   "tipo": "arcano_menor",
@@ -329,11 +494,14 @@
   "nome_en": "Six of Wands",
   "resumo_pt": "Primeira vitória depois do teste. Pode haver inveja ao redor.",
   "resumo_en": "First victory after the test. There may be envy around.",
+  "legenda": "seis de paus\nfogo\n\nno seis de paus, nós temos o resultado da contenda, que é o triunfo. uma vez que você passa o seu ímpeto à prova, você triunfa. você servir de exemplo para as outras pessoas. lógico, você se vocês olharem aqui, essas pessoas aqui atrás, nem todas estão, torcendo para ele. algumas pessoas estão olhando ele como exemplo, realmente, mas outras, eu poderia estar ali. o que você não pode é ficar contando vantagens sobre isso. e aí, rafa, é que é que a gente vê mais o orgulho em si. para só para por questão de autoindulgência, aqui a gente tem um orgulho, a pessoa que ao ganhar uma batalha já se acha o bonzão. só pelo por ter passado pelo primeiro teste já se achar, a tampa de todas as panelas. e não funciona assim. o é uma carta de vitória, ótima.",
+  "astrologia": "fogo",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "forte",
   "sim_nao_texto": "E com elogios de todos.",
-  "imagem": null,
-  "sim_nao_texto_en": "And with everyone's praise."
+  "sim_nao_texto_en": "And with everyone's praise.",
+  "imagem": "wands_06_six_of_wands.jpg"
  },
  "menor_wands_07": {
   "tipo": "arcano_menor",
@@ -341,11 +509,14 @@
   "nome_en": "Seven of Wands",
   "resumo_pt": "Seu ponto de vista é testado e precisa ser defendido, sem ficar na defensiva o tempo todo.",
   "resumo_en": "Your point of view is tested and must be defended, without staying on the defensive all the time.",
+  "legenda": "sete de paus\nfogo\n\nvocê já tem uma ideia que é uma aprovação do seu ímpeto, ou seja, é um teste da sua bravura. e quase todas as cartas vão remeter essa mesma ideia de um ataque e a defesa. é você realmente ficar na defensiva, você se determinar, não, esse chão aqui é meu, você está, tanto é que quando você fica mais alto, você está você tem um novo ponto de vista. então você tem que defender esse seu ponto de vista. é quando você está pronto para defender seu ponto de vista. então, a sua bravura, o seu ímpeto, vai ser testado, você vai ser posto à prova. então, no aspecto de luz, nós temos a determinação. você não se permitir a certas aberturas, porque como vocês estão vendo, os bastões estão indo em direção, mas nenhum deles bateu, que fique claro, nenhum deles ainda se chocou, pelo menos ainda não.",
+  "astrologia": "fogo",
+  "complemento_convidado": null,
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Muita oposição.",
-  "imagem": null,
-  "sim_nao_texto_en": "Lots of opposition."
+  "sim_nao_texto_en": "Lots of opposition.",
+  "imagem": "wands_07_seven_of_wands.jpg"
  },
  "menor_wands_08": {
   "tipo": "arcano_menor",
@@ -353,11 +524,14 @@
   "nome_en": "Eight of Wands",
   "resumo_pt": "Agir rápido e com inteligência, em vez de apenas reagir.",
   "resumo_en": "Act fast and smart, instead of just reacting.",
+  "legenda": "oito de paus\nfogo\n\no oito de paus é, você vendo que não tem nenhuma figura humana aí. porque essa carta, a única coisa que ela quer dizer é rapidez, é fluir, fazer alguma coisa, fazer rápido, ser o mais rápido possível ou questionar se você não indo rápido demais. então, para ser para ser claro, no aspecto de luz, nós temos a resposta. é quando assim que alguma coisa acontece com você, essa carta ela exige que você responda, você dê uma resposta à altura e com velocidade. no aspecto de sombra, nós temos a reação. é você só reagir as coisas, não é você se preparar, é só você apanhar mesmo. esse daqui da o tarô da direita é o tarô da golden down. e a gente vendo uma índia tentando salvar um índio que foi preso no não dá para ver a carta toda, mas tem a explicação.",
+  "astrologia": "fogo",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Rápido, antes do esperado.",
-  "imagem": null,
-  "sim_nao_texto_en": "Fast, sooner than expected."
+  "sim_nao_texto_en": "Fast, sooner than expected.",
+  "imagem": "wands_08_eight_of_wands.jpg"
  },
  "menor_wands_09": {
   "tipo": "arcano_menor",
@@ -365,11 +539,14 @@
   "nome_en": "Nine of Wands",
   "resumo_pt": "Já levou pancada e segue de guarda. Perceber o limite para não se martirizar.",
   "resumo_en": "You've taken hits and stay on guard. Know your limits so you don't martyr yourself.",
+  "legenda": "nove de paus\nfogo\n\na carta do vigor, ela lembra muito a carta do sete de paus daquele rapaz que tava na defensiva. e justamente a gente já vê aqui que ele com a faixa na cabeça, ou seja, ele levou uma paulada, mas agora ele preparou quase como se fosse uma grade lá atrás, com os bastões que ele coletou. e ele agora de sentinela. ele já apanhou da vida dele, já apanhou na vida dele e ele agora vai utilizar essa experiência a favor dele para o crescimento. então, no aspecto de luz dessa carta, é você ser persistente, é você sempre de guarda, de vigia. como já, como já diria na bíblia, olhar e vigia é você ser persistente, aprender com as suas experiências e ser capaz de ser vigilante, ficar sempre atento no aspecto de sombra é o martírio, é você ir além do que deveria, é você oferecer mais do que deveria.",
+  "astrologia": "fogo",
+  "complemento_convidado": null,
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Se mantiver os pés no chão.",
-  "imagem": null,
-  "sim_nao_texto_en": "If you keep your feet on the ground."
+  "sim_nao_texto_en": "If you keep your feet on the ground.",
+  "imagem": "wands_09_nine_of_wands.jpg"
  },
  "menor_wands_10": {
   "tipo": "arcano_menor",
@@ -377,11 +554,14 @@
   "nome_en": "Ten of Wands",
   "resumo_pt": "Muitas responsabilidades. Dividir tarefas para evitar burnout.",
   "resumo_en": "Too many responsibilities. Share the load to avoid burnout.",
+  "legenda": "dez de paus\nfogo\n\npor exemplo, é o fim do ípeto, ele vai lidar muito mais com a opressão. são as suas conquistas. você no aspecto, até o aspecto de luz dela é a sua tenacidade de você conseguir lidar com tanta coisa. aqui nesse tarô da esquerda, a gente vê o tarô de shadow escapes. a mulher chegou num ponto tal em que ela é base, pilar de toda uma nova cidade, toda uma nova construção. ela é tão é tão sagaz, ela é tão tenaz que ela conseguiu abarcar para si todo esse através do seu esforço, todas essas novas responsabilidades. mas essa carta ela também leva você a questionar sobre a exaustão. não, que é o que a gente vê em tod em todas as três cartas, a gente vê isso, é você ficar sobrecarregado.",
+  "astrologia": "fogo",
+  "complemento_convidado": null,
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Se trabalhar duro.",
-  "imagem": null,
-  "sim_nao_texto_en": "If you work hard."
+  "sim_nao_texto_en": "If you work hard.",
+  "imagem": "wands_10_ten_of_wands.jpg"
  },
  "corte_wands_page": {
   "tipo": "carta_da_corte",
@@ -389,11 +569,14 @@
   "nome_en": "Page of Wands",
   "resumo_pt": "Criança exploradora e curiosa. Entusiasmo sem experiência.",
   "resumo_en": "An exploring, curious child. Enthusiasm without experience.",
+  "legenda": "pajem de paus\nfogo\n\nmas também no aspecto de sombra, a inexperiência. passar por situações, às vezes se vê em perigo. então, é uma é uma forma bem pitoresca de explicar essa carta.",
+  "astrologia": "fogo",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Com ajuda da pessoa descrita pela carta, ou por conta própria se for sua carta pessoal.",
-  "imagem": null,
-  "sim_nao_texto_en": "With help from the person the card describes, or on your own if it's your personal card."
+  "sim_nao_texto_en": "With help from the person the card describes, or on your own if it's your personal card.",
+  "imagem": "wands_page_of_wands.jpg"
  },
  "corte_wands_knight": {
   "tipo": "carta_da_corte",
@@ -401,11 +584,14 @@
   "nome_en": "Knight of Wands",
   "resumo_pt": "Adolescente exibido e aventureiro. Gosta de contar vantagem.",
   "resumo_en": "A showy, adventurous teenager. Likes to brag.",
+  "legenda": "cavaleiro de paus\nfogo\n\naquele cara assim bem o galã, é bem metido. é aquele é o cara que passa no, é o primeiro dos seus colegas que consegue comprar um carro para pegar as menininhas, ele é bem galanteador e tal. e não à toa, ele é o mais audocioso também, aquele que chama a para vamos fazer kite surf, vamos fazer bang jump, ele e ele é o primeiro aí porque ele é o bonzão, ele é o fodão. bravar até quando você acha que é mais do que deveria ser ou do que deveria achar. é quando você se acha tão tampa, tão eu sou massimo, que você começa a se gabar por coisas que você não é ou não faz. então assim, ele é audacioso, sim, mas às vezes ele vai além do que ele deveria, ele explora e vai.",
+  "astrologia": "fogo",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Com ajuda da pessoa descrita pela carta, ou por conta própria se for sua carta pessoal.",
-  "imagem": null,
-  "sim_nao_texto_en": "With help from the person the card describes, or on your own if it's your personal card."
+  "sim_nao_texto_en": "With help from the person the card describes, or on your own if it's your personal card.",
+  "imagem": "wands_knight_of_wands.jpg"
  },
  "corte_wands_queen": {
   "tipo": "carta_da_corte",
@@ -413,11 +599,14 @@
   "nome_en": "Queen of Wands",
   "resumo_pt": "Mãe líder e vaidosa, com domínio dos instintos.",
   "resumo_en": "A leading, proud mother, in command of her instincts.",
+  "legenda": "rainha de paus\nfogo\n\nmuitas vezes chega a ser bem egoísta no que ele fez. nós vamos então para as rainhas, que eu gosto de dizer que são as mães. não é porque são as mães, não. tem muitos pais, tem muitas pessoas que t essas características maternais, mas é porque a gente vai ver algumas mães que são exatamente desse jeito. mães, avós, essas figuras femininas são muito bem representadas por essas cartas.",
+  "astrologia": "fogo",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Com ajuda da pessoa descrita pela carta, ou por conta própria se for sua carta pessoal.",
-  "imagem": null,
-  "sim_nao_texto_en": "With help from the person the card describes, or on your own if it's your personal card."
+  "sim_nao_texto_en": "With help from the person the card describes, or on your own if it's your personal card.",
+  "imagem": "wands_queen_of_wands.jpg"
  },
  "corte_wands_king": {
   "tipo": "carta_da_corte",
@@ -425,11 +614,14 @@
   "nome_en": "King of Wands",
   "resumo_pt": "Pai herói e motivador. Quer que todos façam como ele.",
   "resumo_en": "A heroic, motivating father. Wants everyone to do things his way.",
+  "legenda": "rei de paus\nfogo\n\nobviamente, se você tinha uma mãe que era bem para fora, bem espontânea e tal, o pai vai ser da mesma forma. mas só que o pai não é, não tem essa energia tão feminina de ser, a lourona ou a mãezona de biquíni e tal. aquela figura realmente de poxa, eu quero ser esse cara quando eu crescer. você direcionar as pessoas, mas ao mesmo tempo você fica tentando toher as pessoas para só fazerem o que você quer, só fazer como você fez. olha, cara, quando eu fiz esse projeto, eu fiz desse jeito e deu certo. você tem que fazer do mesmo jeito. ele é ele dá iniciativa, ele é um cara empreendedor e tudo, impetuoso, inclusive ele é feroz nas demonstrações dele.",
+  "astrologia": "fogo",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Com ajuda da pessoa descrita pela carta, ou por conta própria se for sua carta pessoal.",
-  "imagem": null,
-  "sim_nao_texto_en": "With help from the person the card describes, or on your own if it's your personal card."
+  "sim_nao_texto_en": "With help from the person the card describes, or on your own if it's your personal card.",
+  "imagem": "wands_king_of_wands.jpg"
  },
  "menor_cups_01": {
   "tipo": "arcano_menor",
@@ -437,11 +629,14 @@
   "nome_en": "Ace of Cups",
   "resumo_pt": "Novo relacionamento ou nova forma de se relacionar, não só amoroso. Sem ir com sede demais ao pote.",
   "resumo_en": "A new relationship or a new way of relating, not only romantic. Don't dive in too thirstily.",
+  "legenda": "ás de copas\nágua\n\né um dos asis mais bonitos que tem. ele é ele é bem claro. e eu gosto desse termo refrescar-se que é dado pelo tarô de escarabeu para representar o aspecto de luz. é uma é um novo relacionamento, pode ser uma nova amizade, pode ser você redescobrir sua relação com a pessoa, por exemplo, você, eu não tenho muito contato com um tio meu e aí eu fui conhecer o cara, fui me aproximando e ele é um cara incrível, eu gosto muito dele e tal. então, também quer dizer um novo relacionamento lógico, mas não apenas isso. o problema do o aspecto de sombra da dessa carta é a inundação. é você ir com muita sede ao pote, é querer, eu quero querer que aquilo faça parte da sua vida, aquilo permeie você e, enfim, aquilo se torne em você. isso às vezes chega a ser quase que venenoso.",
+  "astrologia": "água",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Vem uma oferta, aproveite.",
-  "imagem": null,
-  "sim_nao_texto_en": "An offer is coming, take it."
+  "sim_nao_texto_en": "An offer is coming, take it.",
+  "imagem": "cups_01_ace_of_cups.jpg"
  },
  "menor_cups_02": {
   "tipo": "arcano_menor",
@@ -449,11 +644,14 @@
   "nome_en": "Two of Cups",
   "resumo_pt": "Equilíbrio no relacionamento, amoroso, de amizade ou de negócios. Sem depender do outro para tudo.",
   "resumo_en": "Balance in a relationship, loving, friendly or business. Don't depend on the other for everything.",
+  "legenda": "dois de copas\nágua\n\nnão é não é só homem e mulher. então eu tenho esses dois exemplos aqui. porque é seria um pouco difícil explicar essas duas figuras como atração, nada de errado com isso, mas eu tô o que eu digo é que essa carta não representa muito bem a atração em si. então essa carta é de equilíbrio emocional, equilíbrio na relação. no aspecto de luz, nós temos a atração, é o tudo atrativo, é o é a troca plena, é você não só se doar, mas você receber também em troca. é você ter um relacionamento de confiança e amizade, inclusive de negócios, o que muito bem representado aqui nessa carta da direita. basta ver todo casal em começo de namoro é uma desgraça. ele esquece das amizades, aí fica um pouco mais complicado. é lindo, maravilhoso aquilo ali, só que as pessoas esquecem, esquecem dos outros.",
+  "astrologia": "água",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Por meio de uma parceria.",
-  "imagem": null,
-  "sim_nao_texto_en": "Through a partnership."
+  "sim_nao_texto_en": "Through a partnership.",
+  "imagem": "cups_02_two_of_cups.jpg"
  },
  "menor_cups_03": {
   "tipo": "arcano_menor",
@@ -461,11 +659,14 @@
   "nome_en": "Three of Cups",
   "resumo_pt": "Amizade e festa, o todo maior que a soma das partes. O problema é virar obsessão ou grupo fechado.",
   "resumo_en": "Friendship and celebration, the whole greater than the sum of its parts. The problem is becoming obsession or a closed group.",
+  "legenda": "três de copas\nágua\n\né aquilo que além de necessário. não que isso seja sempre ruim. na verdade, quando você tem uma emoção, quando você tem um relacionamento que dá muito certo, isso é, isso é ótimo. essa é uma carta que reflete muito as pequenas festividades, mas principalmente a amizade. são círculos de mulheres, por isso que eu coloquei aqui essa carta do lado esquerdo. justamente porque a abundância ela leva à celebração, ao crescimento, a troca mútua e por aí vai. isso sim é um problema maior.",
+  "astrologia": "água",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Por meio de amigos ou de um grupo.",
-  "imagem": null,
-  "sim_nao_texto_en": "Through friends or a group."
+  "sim_nao_texto_en": "Through friends or a group.",
+  "imagem": "cups_03_three_of_cups.jpg"
  },
  "menor_cups_04": {
   "tipo": "arcano_menor",
@@ -473,11 +674,14 @@
   "nome_en": "Four of Cups",
   "resumo_pt": "Satisfação, mas pode virar desinteresse por o que a vida oferece.",
   "resumo_en": "Satisfaction, but it can turn into disinterest in what life offers.",
+  "legenda": "quatro de copas\nágua\n\né a é a mesmice, na estabilização das emoções. no é a ostentação aqui nesse sentido é quando o rapaz aí, por exemplo, ele já tomou dos três cálices e a vida, o universo, deus dando uma nova oportunidade para ele, ele ignorando. é quando você já recebeu, eu tenho tanto. e você se você se entedia e não se fecha para novas oportunidades. então é no aspecto de luz a saciedade você se dá por satisfeito realmente olha aqui eu tenho que me satisfazer com o que eu tenho. eu me dou por realmente por satisfeito. mas no aspecto de sombra é o tédio, literalmente o tédio. chegando ao ponto, por exemplo, nessa carta da direita, o garoto ele já ele já tomou das três taças, vem uma sereia oferecer para ele uma quarta e ele não tô bem.",
+  "astrologia": "água",
+  "complemento_convidado": null,
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Repensar se o objetivo é mesmo o que quer.",
-  "imagem": null,
-  "sim_nao_texto_en": "Rethink whether the goal is really what you want."
+  "sim_nao_texto_en": "Rethink whether the goal is really what you want.",
+  "imagem": "cups_04_four_of_cups.jpg"
  },
  "menor_cups_05": {
   "tipo": "arcano_menor",
@@ -485,11 +689,14 @@
   "nome_en": "Five of Cups",
   "resumo_pt": "Frustração por o que se perdeu, sem ver o que ainda resta atrás de si.",
   "resumo_en": "Frustration over what was lost, without seeing what still remains behind you.",
+  "legenda": "cinco de copas\nágua\n\naqui você vê o rapaz de costas para quem olhando, só vendo as três taças derramadas, mas ele não vê que tem duas atrás dele. e isso é um é uma mensagem já muito clara, que é que é quando as pessoas se fecham para as coisas que ficaram. poxa, mas derrubou as três taças, mas você tem duas outras cheias atrás de você. então, uma é um uma lâmina que vai te lembrar que o arrependimento existe, é ótimo. você se arrepender por ter feito algo errado, por exemplo, mas que você não se prenda nesse, nesse arrependimento, que você não entre em desespero por causa dele. essa história de chorar pelo do leite derramado encaixa muito bem. aí aqui na carta da esquerda a gente vê que tem uma moça que já alguns potes, alguns aquários já viraram.",
+  "astrologia": "água",
+  "complemento_convidado": null,
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Parar de chorar pelo leite derramado e ver o lado bom.",
-  "imagem": null,
-  "sim_nao_texto_en": "Stop crying over spilled milk and look on the bright side."
+  "sim_nao_texto_en": "Stop crying over spilled milk and look on the bright side.",
+  "imagem": "cups_05_five_of_cups.jpg"
  },
  "menor_cups_06": {
   "tipo": "arcano_menor",
@@ -497,11 +704,14 @@
   "nome_en": "Six of Cups",
   "resumo_pt": "Prazer simples ligado à infância e ao presente.",
   "resumo_en": "Simple pleasure tied to childhood and the present.",
+  "legenda": "seis de copas\nágua\n\né com relação ao prazer. essa é uma carta que vai variar muito de tarô para tarô. até no tarô de w ele nem colocou esse aspecto. o w ele quis trabalhar mais com o lado do você ser feliz por ser você, você ser feliz por ser feliz. então é muito comum você encontrar figuras remetendo à infância. é uma carta nostálgica, é uma carta bucólica, é uma carta que vai te levar sempre a lembrar daqueles momentos fantásticos que você tinha quando era criança de troca, de entrega. você se entrega realmente ao momento de você não quando você é criança, você não muito preocupado com o que aconteceu antes, nem com o que vai acontecer no futuro. você quer viver aquele momento e ser feliz.",
+  "astrologia": "água",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Por meio de alguém de longa data.",
-  "imagem": null,
-  "sim_nao_texto_en": "Through someone you've known for a long time."
+  "sim_nao_texto_en": "Through someone you've known for a long time.",
+  "imagem": "cups_06_six_of_cups.jpg"
  },
  "menor_cups_07": {
   "tipo": "arcano_menor",
@@ -509,11 +719,14 @@
   "nome_en": "Seven of Cups",
   "resumo_pt": "Muitas opções, tantas que paralisam. Imaginação ajuda se virar ação.",
   "resumo_en": "So many options they paralyze. Imagination helps if it turns into action.",
+  "legenda": "sete de copas\nágua\n\ns termos, mas são os termos utilizados pelo alice crowy. e eu já digo porquê. é aquele momento em que a vida parece te parece te oferecer inúmeras oportunidades, tantas oportunidades que você fica estagnado. tem gente que começa, é engraçado como tem gente que acha que vai ganhar, aposta um númerozinho na loteria, acha que vai ganhar e já começa a montar 1000 planos. como eu vou ganhar, eu vou fazer isso, isso e isso. você se deixar levar realmente pelas ideias.",
+  "astrologia": "água",
+  "complemento_convidado": null,
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Depende de decidir o que quer de verdade.",
-  "imagem": null,
-  "sim_nao_texto_en": "It depends on deciding what you truly want."
+  "sim_nao_texto_en": "It depends on deciding what you truly want.",
+  "imagem": "cups_07_seven_of_cups.jpg"
  },
  "menor_cups_08": {
   "tipo": "arcano_menor",
@@ -521,11 +734,14 @@
   "nome_en": "Eight of Cups",
   "resumo_pt": "Sair de algo em que investiu, para ganhar clareza. Sem ser cruel.",
   "resumo_en": "Leaving something you invested in, to gain clarity. Without being cruel.",
+  "legenda": "oito de copas\nágua\n\né chamado de indolência pelo crowy, mas é uma é uma carta de afastamento. é aquele momento em que, veja bem, esse rapaz aqui, ele se afastando de todo aquele sentimento que não só ele nutriu, ele se deu o trabalho de organizar. você pode ver que bem empilhadinho, bem cuidadinho assim. ele não só nutriu, ele gastou tempo e esforço, mas ele percebe que é hora de se afastar. é aquele momento que você poxa, eu já eu investi tanto nisso, eu não queria, mas eu vou ter que me afastar.",
+  "astrologia": "água",
+  "complemento_convidado": null,
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Hora de abandonar o objetivo.",
-  "imagem": null,
-  "sim_nao_texto_en": "Time to give up the goal."
+  "sim_nao_texto_en": "Time to give up the goal.",
+  "imagem": "cups_08_eight_of_cups.jpg"
  },
  "menor_cups_09": {
   "tipo": "arcano_menor",
@@ -533,11 +749,14 @@
   "nome_en": "Nine of Cups",
   "resumo_pt": "Desejo realizado, mas com risco de exagero e de aparentar mais do que é.",
   "resumo_en": "A wish fulfilled, but with the risk of excess and of seeming more than you are.",
+  "legenda": "nove de copas\nágua\n\nnós temos a carta chamada pelo l crawley de felicidade. e uma frase que eu gosto muito de utilizar para definir essa carta é felicidade para dar e vender. e essa carta remete muito a isso, pessoas que querem parecer, que são muito felizes, pessoas que sabe, eu tenho saúde para dar e vender, eu tenho recursos para dar e vender, tenho dinheiro para dar e vender, tal, enfim, são pessoas que querem parecer mais felizes do que são, parecer ter mais do que são. então, ao mesmo tempo em que é uma é uma carta sim de felicidade, sim, lógico, é uma carta de excessos. que a pessoa pode, ela quer parecer ter mais do que na verdade tem. tanto é que você pode oferecer para as outras pessoas e mas ter mais do que você pode oferecer muitas vezes constitui excesso.",
+  "astrologia": "água",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "forte",
   "sim_nao_texto": "Tudo, mas cuidado com o que deseja.",
-  "imagem": null,
-  "sim_nao_texto_en": "Everything, but be careful what you wish for."
+  "sim_nao_texto_en": "Everything, but be careful what you wish for.",
+  "imagem": "cups_09_nine_of_cups.jpg"
  },
  "menor_cups_10": {
   "tipo": "arcano_menor",
@@ -545,11 +764,14 @@
   "nome_en": "Ten of Cups",
   "resumo_pt": "Felicidade como estado, não como objetivo. Não depositar tudo em uma pessoa ou fato.",
   "resumo_en": "Happiness as a state, not as a goal. Don't bet everything on one person or event.",
+  "legenda": "dez de copas\nágua\n\na saciedade, a felicidade. a gente tende a achar que a nossa a gente vai chegar a um ponto em que vai ser plenamente feliz. isso é um problema, na verdade, isso pode vir a ser um grande problema. então tem gente que a deposita no filho, ai quando nascer meu filho, eu vou ser feliz, quando eu casar vou ser feliz, quando eu começar a namorar com aquela pessoa, vou ser feliz, quando eu terminar a faculdade, eu vou ser feliz quando eu conseguir abrir minha empresa, eu vou ser feliz. tem gente que fica depositando essa felicidade em fatos, em pessoas. e a gente sabe que a felicidade, na verdade, só depende de nós, só depende de você ser feliz. ser feliz é um estado de espírito, não é um objetivo a ser atingido.",
+  "astrologia": "água",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "forte",
   "sim_nao_texto": "Tudo o que imaginou acontece.",
-  "imagem": null,
-  "sim_nao_texto_en": "Everything you imagined happens."
+  "sim_nao_texto_en": "Everything you imagined happens.",
+  "imagem": "cups_10_ten_of_cups.jpg"
  },
  "corte_cups_page": {
   "tipo": "carta_da_corte",
@@ -557,11 +779,14 @@
   "nome_en": "Page of Cups",
   "resumo_pt": "Criança poética e intensa. Emoções à flor da pele.",
   "resumo_en": "A poetic, intense child. Emotions on the surface.",
+  "legenda": "pajem de copas\nágua\n\neu vou até ler aqui rapidamente o significado dela, segundo o víctor pramet, que ele destrincha isso de uma forma muito boa, muito boa.",
+  "astrologia": "água",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Com ajuda da pessoa descrita pela carta, ou por conta própria.",
-  "imagem": null,
-  "sim_nao_texto_en": "With help from the person the card describes, or on your own."
+  "sim_nao_texto_en": "With help from the person the card describes, or on your own.",
+  "imagem": "cups_page_of_cups.jpg"
  },
  "corte_cups_knight": {
   "tipo": "carta_da_corte",
@@ -569,11 +794,14 @@
   "nome_en": "Knight of Cups",
   "resumo_pt": "Adolescente sentimental e cavalheiro. Quer que todos sejam como ele.",
   "resumo_en": "A sentimental, gallant teenager. Wants everyone to be like him.",
+  "legenda": "cavaleiro de copas\nágua\n\nele tem uma natureza interna muito emocional, mas a expressão dele é muito mental, então ele consegue passar a transmitir as ideias e pensamentos dele de todas as emoções que ele sentindo. por isso que ele é meio visto como o poeta mesmo. então ele é ele é introspectivo e tudo, mas é aquele que já começa a agir, ele já começa a transformar aquilo em conselhos, ele é aquele que aconselha os colegas e tal. ele começa a observar os mecanismos que governam, a as emoções das pessoas. e como eu falei, o aspecto de sombra dele é que ele é muito desconfiado, inclusive até das próprias emoções. ele começa a se observar para controlar, ele começa a pensar antes de atuar. ele é ele é quase que um ator. ele não ele nem sempre é espontâneo. ele quer controlar realmente a situação.",
+  "astrologia": "água",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Com ajuda da pessoa descrita pela carta, ou por conta própria.",
-  "imagem": null,
-  "sim_nao_texto_en": "With help from the person the card describes, or on your own."
+  "sim_nao_texto_en": "With help from the person the card describes, or on your own.",
+  "imagem": "cups_knight_of_cups.jpg"
  },
  "corte_cups_queen": {
   "tipo": "carta_da_corte",
@@ -581,11 +809,14 @@
   "nome_en": "Queen of Cups",
   "resumo_pt": "Mãe que escuta e aconselha. Mistura as emoções com as do outro.",
   "resumo_en": "A mother who listens and advises. She mixes her emotions with everyone else's.",
+  "legenda": "rainha de copas\nágua\n\nentão ela sabe lidar, ela sabe aconselhar, ela sabe ela sabe lidar com o misticismo, com a sensibilidade, com a receptividade. então ela é bem recepível com relação a isso. ela é devota do caminho espiritual. ela assume que realmente que tem emoções que devem ficar, escondidas. ela é o lado bem feminino mesmo das emoções. então, ela sabe ela sabe lidar bem com as emoções, contanto é que ela consegue criar laços empáticos com as pessoas muito facilmente. só que às vezes ela cria um laço empático tão forte que ela deixa o a emoção dela se misturar quando a pessoa e começa a virar uma amálgama que ela não consegue mais separar o que é dela e o que o que é da outra pessoa.",
+  "astrologia": "água",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Com ajuda da pessoa descrita pela carta, ou por conta própria.",
-  "imagem": null,
-  "sim_nao_texto_en": "With help from the person the card describes, or on your own."
+  "sim_nao_texto_en": "With help from the person the card describes, or on your own.",
+  "imagem": "cups_queen_of_cups.jpg"
  },
  "corte_cups_king": {
   "tipo": "carta_da_corte",
@@ -593,11 +824,14 @@
   "nome_en": "King of Cups",
   "resumo_pt": "Controla as emoções, mas pode virar superficial.",
   "resumo_en": "He controls his emotions, but can turn superficial.",
+  "legenda": "rei de copas\nágua\n\ne aí a gente já vê que é um problema muito grande, ao mesmo tempo que é muito bom. você ter controle emocional é fantástico, você ser capaz de você controlar suas paixões, a sua exaltação, você não se deixar levar pelas suas paixões, é sinônimo de compostura. não à toa, aí na carta do red wate no meio, a gente tem o trono dele muito sólido e muito bem estabelecido ao rodeado pelo mar. o mar pode estar revolto do jeito que tiver. o trono dele é sólido. só que quando você quer ser sólido demais, você acaba sendo rígido. e os relacionamentos às vezes acabam sendo superficiais. a rainha, ela tem um ela tem a ligação emocional plena a ponto de se identificar totalmente. e o rei não, ele tem tanto controle emocional que ele às vezes começa a ficar frio, quase como a rainha de espadas.",
+  "astrologia": "água",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Com ajuda da pessoa descrita pela carta, ou por conta própria.",
-  "imagem": null,
-  "sim_nao_texto_en": "With help from the person the card describes, or on your own."
+  "sim_nao_texto_en": "With help from the person the card describes, or on your own.",
+  "imagem": "cups_king_of_cups.jpg"
  },
  "menor_swords_01": {
   "tipo": "arcano_menor",
@@ -605,11 +839,14 @@
   "nome_en": "Ace of Swords",
   "resumo_pt": "Nova ideia ou forma de pensar. Mente afiada ajuda, mas pode virar esperteza usada para o mal.",
   "resumo_en": "A new idea or way of thinking. A sharp mind helps, but it can turn into cleverness used for harm.",
+  "legenda": "ás de espadas\nar\n\nbom, se o i é a mentalidade, ou se o a espada é a mentalidade, o is é o novo. uma nova oportunidade de testar a sua mente ou de colocá-la para trabalhar ao seu favor. e ela tem o aspecto também de luz de sombra. no aspecto de luz, ela tem objetividade. você consegue, lógico, se você se abre para novos pensamentos, você vai se tornar uma pessoa muito mais objetiva, você vai aguçar ainda mais, você vai afiar ainda mais a sua mente. a pessoa se torna astuciosa. ela começa a utilizar da mentalidade da mentalidade dela para ir além dos limites do que ela deveria ir. esse tarô da direita, não, não sei se ele seria a melhor representação, mas é um é uma da é um dos tarôs que eu encontrei com um lado um pouco mais sombrio, que é você utilizado a sua mentalidade para cometer um crime.",
+  "astrologia": "ar",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "A verdade vem à tona, talvez de forma brusca, e traz alívio.",
-  "imagem": null,
-  "sim_nao_texto_en": "The truth comes out, maybe abruptly, and brings relief."
+  "sim_nao_texto_en": "The truth comes out, maybe abruptly, and brings relief.",
+  "imagem": "swords_01_ace_of_swords.jpg"
  },
  "menor_swords_02": {
   "tipo": "arcano_menor",
@@ -617,11 +854,14 @@
   "nome_en": "Two of Swords",
   "resumo_pt": "Paz consigo mesmo antes de decidir. O risco é ficar julgando sem nunca decidir.",
   "resumo_en": "Peace with yourself before deciding. The risk is judging forever without ever deciding.",
+  "legenda": "dois de espadas\nar\n\nchamado de paz ou trégua. nós temos uma outra carta chamada trégua, mas eu acho que ela também é válida aqui. e quando a gente vê essas duas espadas cruzadas, a gente vê que é como se fosse a não, eu não posso tomar nenhuma decisão agora. eu tenho que estar em paz comigo mesmo para poder tomar uma decisão. é um equilíbrio mental necessário para tomar uma decisão. dois equilíbrio, espadamente. pronto, encaixa certinho aqui. quase todos os exemplos vão mostrar justamente essas espadas cruzadas. você balan fazer um balanço do que é realmente lógico. você pode ver que o tronozinho aí é de pedra, você ir para um lugar firme e a partir daí equilibrar as ideias, a os argumentos para poder finalmente tomar uma decisão. é estar em paz consigo mesmo antes de tomar uma decisão.",
+  "astrologia": "ar",
+  "complemento_convidado": null,
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Muita indecisão.",
-  "imagem": null,
-  "sim_nao_texto_en": "Lots of indecision."
+  "sim_nao_texto_en": "Lots of indecision.",
+  "imagem": "swords_02_two_of_swords.jpg"
  },
  "menor_swords_03": {
   "tipo": "arcano_menor",
@@ -629,11 +869,14 @@
   "nome_en": "Three of Swords",
   "resumo_pt": "Certos sacrifícios são necessários. Ver com clareza qual é, sem ficar preso ao desgosto.",
   "resumo_en": "Some sacrifices are necessary. See clearly which one, without dwelling in sorrow.",
+  "legenda": "três de espadas\nar\n\nnós temos uma carta chamada de tristeza ou sacrifício. assim, nós sabemos que e independente do que você estiver fazendo, certos sacrifícios serão necessários. e essa carta remete a isso, você perceber que certos sacrifícios são quase que obrigatórios para você atingir seus objetivos e você definir que sacrifícios serão esses no aspecto de luz é a clareza. você saber, poxa, não tem outra forma, não, não tem uma forma mais honrada, não tem uma forma mais correta de fazer isso. a única forma, a forma coerente é através deste do sacrifício, desse aspecto de mim ou dessa desses meus recursos ou dessa minha ideia.",
+  "astrologia": "ar",
+  "complemento_convidado": null,
   "sim_nao": "não",
   "sim_nao_forca": "forte",
   "sim_nao_texto": "",
-  "imagem": null,
-  "sim_nao_texto_en": ""
+  "sim_nao_texto_en": "",
+  "imagem": "swords_03_three_of_swords.jpg"
  },
  "menor_swords_04": {
   "tipo": "arcano_menor",
@@ -641,11 +884,14 @@
   "nome_en": "Four of Swords",
   "resumo_pt": "Pausa para refletir depois da batalha. Não pode virar adiar para sempre.",
   "resumo_en": "A pause to reflect after the battle. It must not become postponing forever.",
+  "legenda": "quatro de espadas\nar\n\nnós temos a trégua. só para explicar, na época medieval, os cavaleiros com condições mandavam fazer sarcófagos, efiges deles com a imagem que eles tivessem antes de ir para uma batalha. então, por exemplo, o cavaleiro ia lá e mandava um escultor fazer a tampa do caixão com a efige dele, o rosto dele, a escultura dele, do jeito que ele estava naquele momento, porque caso ele morresse em batalha, aí ele seria enterrado dentro daquele sarcófago, dentro daquela tumba com a imagem dele ainda com aquele rosto. e aí quando dava tudo certo na batalha que o guerreiro voltava, era costume, era hábito ele se deitar na tumba. e parar para refletir um pouco. poxa, eu poderia ter morrido aqui. eu poderia ter morrido naquela época. eu poderia ter morrido naquela batalha.",
+  "astrologia": "ar",
+  "complemento_convidado": null,
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Preparar-se, sem agir ainda.",
-  "imagem": null,
-  "sim_nao_texto_en": "Get ready, without acting yet."
+  "sim_nao_texto_en": "Get ready, without acting yet.",
+  "imagem": "swords_04_four_of_swords.jpg"
  },
  "menor_swords_05": {
   "tipo": "arcano_menor",
@@ -653,11 +899,14 @@
   "nome_en": "Five of Swords",
   "resumo_pt": "Derrota e vitória amarga. Vale perguntar se a briga valia a pena, de qualquer lado.",
   "resumo_en": "Defeat and bitter victory. Worth asking if the fight was worth it, on either side.",
+  "legenda": "cinco de espadas\nar\n\né uma das mais questionadas, porque ela é um pouco complicado de realmente de entender. aqui a gente vê duas pessoas que foram derrotadas e um cara que ficou com todas as espadas no final da batalha. então, a carta da de cinco de espadas, a carta da derrota, você tanto pode ser esse vencedor que humilhou os seus adversários, como você pode ser aquele que foi humilhado. basicamente a mesma coisa. se veja no local da no lugar da alemanha e se veja no lugar do brasil que você tem uma ideia. um desses que aqui atrás. poxa, se você sabia que aquele oponente era tão forte, precisava ter entrado nessa batalha. um, seja do lado do vencedor, do lado do perdedor. e é o aspecto de sombra dela é mostrado justamente pela irracionalidade.",
+  "astrologia": "ar",
+  "complemento_convidado": null,
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Inveja, calúnia e briga demais.",
-  "imagem": null,
-  "sim_nao_texto_en": "Too much envy, gossip and fighting."
+  "sim_nao_texto_en": "Too much envy, gossip and fighting.",
+  "imagem": "swords_05_five_of_swords.jpg"
  },
  "menor_swords_06": {
   "tipo": "arcano_menor",
@@ -665,11 +914,14 @@
   "nome_en": "Six of Swords",
   "resumo_pt": "Afastar-se do problema para enxergá-lo melhor, sem fugir nem se fazer de vítima.",
   "resumo_en": "Stepping away from the problem to see it better, without fleeing or playing the victim.",
+  "legenda": "seis de espadas\nar\n\npronto, o seis de espadas é o aprendizado mental. então, nós temos aqui uma carta que você vê os viajantes aqui sendo levados por um barqueiro, levando todas as suas espadas, as suas ideias, sua mentalidade para longe. para você poder realmente entendê-lo. eu tem até uma um uma explicaçãozinha que eu gosto muito, que é essa daqui. você vê um problema quando ele aqui. você vê um problema quando ele aqui mais em cima ou mais embaixo. você vendo, mas muitas vezes você não vê o problema com ele. bem aqui debaixo do seu nariz. então essa carta de ciência do seis de espadas, ela te remete justamente a afastar-se do problema, não para fugir, mas para você ganhar uma perspectiva maior. é você se afastar emocionalmente daquilo ali.",
+  "astrologia": "ar",
+  "complemento_convidado": null,
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Melhora, mas devagar.",
-  "imagem": null,
-  "sim_nao_texto_en": "It gets better, but slowly."
+  "sim_nao_texto_en": "It gets better, but slowly.",
+  "imagem": "swords_06_six_of_swords.jpg"
  },
  "menor_swords_07": {
   "tipo": "arcano_menor",
@@ -677,11 +929,14 @@
   "nome_en": "Seven of Swords",
   "resumo_pt": "Usar a mente para evitar a batalha. Pode ser inteligência ou truque egoísta.",
   "resumo_en": "Using the mind to avoid the battle. It can be intelligence or a selfish trick.",
+  "legenda": "sete de espadas\nar\n\nque a gente já lá no começo do curso. se o a espada lida com a mente, esse é o momento em que você começando a lidar com os jogos mentais. então, por exemplo, só olhando para essa carta aqui do meio, eu sei, todo mundo olhando pro mindinho aí do lado direito da tela. eu explico já porque que ele aí. se vocês olharem para essa carta do meio, do rider weight, nós temos um rapaz que saindo de um acampamento de fininho levando sete, levando cinco espadas. ele utilizando de artifícios, ele usando da mente dele para evitar uma batalha. ele roubando essas espadas. pode ser por um motivo nobre ou não. ele pode ele pode estar encontrando no aspecto de luz, uma justificativa para alcançar um objetivo, digno. ou ele pode estar sendo presunçoso. eu explico melhor.",
+  "astrologia": "ar",
+  "complemento_convidado": null,
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Se for bem esperto.",
-  "imagem": null,
-  "sim_nao_texto_en": "If you're really smart about it."
+  "sim_nao_texto_en": "If you're really smart about it.",
+  "imagem": "swords_07_seven_of_swords.jpg"
  },
  "menor_swords_08": {
   "tipo": "arcano_menor",
@@ -689,11 +944,14 @@
   "nome_en": "Eight of Swords",
   "resumo_pt": "Restrições que muitas vezes são autoimpostas. Dá para sair.",
   "resumo_en": "Restrictions that are often self-imposed. There's a way out.",
+  "legenda": "oito de espadas\nar\n\nchamado de interferência pelo craw e faz até sentido. a gente vendo aqui uma pessoa que presa, uma moça que presa e com oito espadas cravadas ao redor. ela com espada cercando ela. quase todas as os tarôs vão representar da mesma forma. até aqui nesse, esse aqui é o tarô nativo americano. e a gente vê aqui que a mulher se amarrou em uma das espadas, mas se ela quisesse, ela podia, ó, nenhuma das espadas presa firme no chão. então assim, uma coisa é você estabelecer quais são os seus limites, até onde você pode ir, quais são as restrições que você deve seguir. a outra é você realmente você se restringir, você se vê tolhido de tomar decisões, você se vê e eu e eu sou bem claro em dizer, você se vê tolhido, porque como a gente sabe as leis elas são necessárias para haver um mínimo de ordem.",
+  "astrologia": "ar",
+  "complemento_convidado": null,
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Dá para mudar a situação analisando com lógica.",
-  "imagem": null,
-  "sim_nao_texto_en": "You can change the situation by looking at it with logic."
+  "sim_nao_texto_en": "You can change the situation by looking at it with logic.",
+  "imagem": "swords_08_eight_of_swords.jpg"
  },
  "menor_swords_09": {
   "tipo": "arcano_menor",
@@ -701,11 +959,14 @@
   "nome_en": "Nine of Swords",
   "resumo_pt": "Desespero que revela o peso da situação. Acuado, dá para achar saída.",
   "resumo_en": "Despair that reveals the weight of the situation. Cornered, you can still find a way out.",
+  "legenda": "nove de espadas\nar\n\ne espada sempre é um é um é um dos naipes mais cruéis. o problema da carta de das cartas de espadas é que a carta de espadas ela lida com a mente, com a razão. e a razão ela é uma faca de dois gumes, porque ela te ajuda demais, mas ela não ela não tem sentimento nenhum. a razão ela corta, machuca. e se não machucar outra pessoa, vai machucar você. se não machucar você, vai machucar uma outra pessoa. na carta do nove de espadas, ela é representada, ela representa muitas vezes o desespero, as dores de cabeça. é aquele momento em que você se entrega, você tem terrores noturnos, você chega a ter pesadelo. então assim, é aqueles momentos em que o desespero bate, que você se percebe dentro de alguns problemas maiores do que você imaginava. e isso em alguns aspectos é muito bom.",
+  "astrologia": "ar",
+  "complemento_convidado": null,
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Perder o sono não adianta.",
-  "imagem": null,
-  "sim_nao_texto_en": "Losing sleep won't help."
+  "sim_nao_texto_en": "Losing sleep won't help.",
+  "imagem": "swords_09_nine_of_swords.jpg"
  },
  "menor_swords_10": {
   "tipo": "arcano_menor",
@@ -713,11 +974,14 @@
   "nome_en": "Ten of Swords",
   "resumo_pt": "Fundo do poço: pior do que isso não fica. Largar a ideia ou relação que não funciona.",
   "resumo_en": "Rock bottom: it can't get worse than this. Let go of the idea or relationship that doesn't work.",
+  "legenda": "dez de espadas\nar\n\nessa sim, mais do que a torre, mais do que o diabo. para quem conhece um pouquinho de tarô, essa é a carta mais temida. é um corpo, cadáver com 10 espadas cravadas nas costas. então, não à toa, o às vezes atrele até o sentido, o significado de traição, mas não é só traição, não. é quando você deve matar, é quando você deve desistir, é matar aquela ideia. é aquele momento que você deve, sabe, para ir. quando eu puxei a carta, saiu essa. ou seja, o tarô disse para mim: \"não, mate logo essa ideia aí, corta o mal pela raiz que não vai rolar\". e assim, as pessoas têm receio que essa carta saia porque elas acham que é um momento de sacrifício mo que tudo vai dar errado. e não é bem assim. não tem como ir além daquilo.",
+  "astrologia": "ar",
+  "complemento_convidado": null,
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Depois disso as coisas melhoram.",
-  "imagem": null,
-  "sim_nao_texto_en": "Things get better after that."
+  "sim_nao_texto_en": "Things get better after that.",
+  "imagem": "swords_10_ten_of_swords.jpg"
  },
  "corte_swords_page": {
   "tipo": "carta_da_corte",
@@ -725,11 +989,14 @@
   "nome_en": "Page of Swords",
   "resumo_pt": "Criança reservada que defende o que ama. Pode indicar alguém na defensiva.",
   "resumo_en": "A reserved child who defends what they love. May indicate someone on the defensive.",
+  "legenda": "pajem de espadas\nar\n\né aquela criança que sempre, sabe, reservada, sempre na defensiva e é uma energia muito defensiva essa carta, ela lida diretamente com a defensividade. então, as o as crianças desse tipo, o os momentos que lidam, que são representados pelo pagem de espada, é aquele momento bem prático, desculpa, bati aqui. é aquele são aquelas crianças bem práticas, que quando você mexe com a mãe da, não briga com a minha mãe. quando você dá um, todo mundo já um exemplo desse, a gente dá um grito com a pessoa, não briga com a minha mãe, não. então, não, não faz isso, não. aquela que não tem medo de entrar numa briga, justamente porque já na defensiva, já se preparando para ficar na defensiva mesmo. então, mas é muito prática. ela gosta muito de ver isso sendo gosta muito de defender.",
+  "astrologia": "ar",
+  "complemento_convidado": null,
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Costuma trazer notícia negativa.",
-  "imagem": null,
-  "sim_nao_texto_en": "It usually brings bad news."
+  "sim_nao_texto_en": "It usually brings bad news.",
+  "imagem": "swords_page_of_swords.jpg"
  },
  "corte_swords_knight": {
   "tipo": "carta_da_corte",
@@ -737,11 +1004,14 @@
   "nome_en": "Knight of Swords",
   "resumo_pt": "Adolescente que se joga e atropela. Argumenta muito, machuca sem ver.",
   "resumo_en": "A teenager who charges in and tramples. Argues a lot, hurts without noticing.",
+  "legenda": "cavaleiro de espadas\nar\n\né aquele menino, aquela aquele adolescente impetuoso. é aquele que se joga de cabeça, atropela, quer certo, é aquele que traz ideias novas e tal, se joga para um campo de batalha mesmo, se joga de cabeça e não nem vendo. e tanto é que o cavalo dele é o mais acelerado, desembestado de desesperado que tem de todos os cavaleiros. ele é contundente, ele faz valer a palavra dele, é aquele que não sabe, não aceita, errado. ele joga o ponto de vista dele, atropela quem tiver na frente. todo mundo conhece alguém assim. mas não são só adolescentes que são desse jeito, não. muito pelo contrário. então, ele é brusco muitas vezes. esse é o aspecto de sombra dele. mas ao mesmo tempo ele é brusco demais.",
+  "astrologia": "ar",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Com ajuda da pessoa descrita pela carta, ou por conta própria.",
-  "imagem": null,
-  "sim_nao_texto_en": "With help from the person the card describes, or on your own."
+  "sim_nao_texto_en": "With help from the person the card describes, or on your own.",
+  "imagem": "swords_knight_of_swords.jpg"
  },
  "corte_swords_queen": {
   "tipo": "carta_da_corte",
@@ -749,11 +1019,14 @@
   "nome_en": "Queen of Swords",
   "resumo_pt": "Matriarca da razão. Vê além, mas é fria e crítica.",
   "resumo_en": "The matriarch of reason. Sees beyond, but is cold and critical.",
+  "legenda": "rainha de espadas\nar\n\ne todo mundo conhece alguém assim. então é ela é uma boa conselheira e tudo, mas ela é fria, ela é perceptiva. com relação a aos problemas. ela consegue utilizar mais da lógica, ela consegue questionar as normas, as formas como as coisas estão acontecendo, dogmas, assim, ela consegue ver além do que ela consegue, sabe, separar a razão da emoção e usar isso a favor dela. ela é intolerante, ela é uma pessoa amargurada, crítica, ela critica demais e tal. a e todo mundo conhece uma pessoa que é assim, é perceptiva e tal, que bom conversar com ela. não à toa o trono dela é esse trono aqui de pedra branca, é mandona mesmo. e por fim, nós temos a rainha de",
+  "astrologia": "ar",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Com ajuda da pessoa descrita pela carta, ou por conta própria.",
-  "imagem": null,
-  "sim_nao_texto_en": "With help from the person the card describes, or on your own."
+  "sim_nao_texto_en": "With help from the person the card describes, or on your own.",
+  "imagem": "swords_queen_of_swords.jpg"
  },
  "corte_swords_king": {
   "tipo": "carta_da_corte",
@@ -761,11 +1034,14 @@
   "nome_en": "King of Swords",
   "resumo_pt": "Sabedoria da experiência. Pode ouvir só a si mesmo.",
   "resumo_en": "Wisdom from experience. May listen only to himself.",
+  "legenda": "rei de espadas\nar\n\nsó que ao mesmo tempo ele às vezes se prende dentro das próprias na desse próprio intelectualismo dele. ele se acha o bonzão. ele, poxa, eu organizei essas ideias aqui, estão da melhor forma possível. e ele se gaba e ele se satisfaz com isso. e isso é um perigo também. o intelectualismo eles ele faz com que você ache que você se basta, na sua intelectualidade, nas suas não, minhas ideias bastam, meu querido. eu não quero saber das suas opiniões, bastam as minhas. então, ele se fecha, ele é sábio, mas ele se fecha. ele não é tanto de criticar as pessoas, mas ele se fecha para elas. essa di as uma das principais diferenças dele para a rainha de espadas.",
+  "astrologia": "ar",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Com ajuda da pessoa descrita pela carta, ou por conta própria.",
-  "imagem": null,
-  "sim_nao_texto_en": "With help from the person the card describes, or on your own."
+  "sim_nao_texto_en": "With help from the person the card describes, or on your own.",
+  "imagem": "swords_king_of_swords.jpg"
  },
  "menor_pentacles_01": {
   "tipo": "arcano_menor",
@@ -773,11 +1049,14 @@
   "nome_en": "Ace of Pentacles",
   "resumo_pt": "Oportunidade ou habilidade nova oferecida. Tomar cuidado para não aceitar apenas por sentir obrigação.",
   "resumo_en": "A new opportunity or skill on offer. Careful not to accept just out of obligation.",
+  "legenda": "ás de ouros\nterra\n\nse vocês pararem para perceber, todas as cartas de ais tem uma mão oferecendo, que é como se fosse o deus ou o universo, a natureza, te dando algo novo, uma nova oportunidade. no caso do a de pentáculos, novos recursos ou um novo dom, uma nova habilidade, um novo presente. e ele pode ser representado das mais diversas formas também, mas interpretado das mais diversas formas. mas uma oportunidade de trabalho, uma nova oportunidade de aplicar o seu a suas habilidades em algum lugar. o problema é que quando a gente vê uma oportunidade como essa sendo dada, a gente se vê na obrigação. at não consegui entender muito bem. normalmente, quando nos é oferecido uma chance, algo novo, nós nos vemos na obrigação de fazer valer.",
+  "astrologia": "terra",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Atenção a uma oferta concreta.",
-  "imagem": null,
-  "sim_nao_texto_en": "Watch for a concrete offer."
+  "sim_nao_texto_en": "Watch for a concrete offer.",
+  "imagem": "pentacles_01_ace_of_pentacles.jpg"
  },
  "menor_pentacles_02": {
   "tipo": "arcano_menor",
@@ -785,11 +1064,14 @@
   "nome_en": "Two of Pentacles",
   "resumo_pt": "Equilibrar e adaptar recursos como um malabarista. Sem se deixar levar sem questionar.",
   "resumo_en": "Balancing and adapting resources like a juggler. Without drifting along unquestioningly.",
+  "legenda": "dois de ouros\nterra\n\nou pentáculos, que é a carta da mudança. na verdade, eu ainda prefiro um outro nome que é a carta da adaptação. eu não gosto nem de desse termo comparação que tem aqui, não. eu prefiro o termo adaptação. e nessa brincadeira com os malabares, ele às vezes força a barra. é questão realmente de equilíbrio e desequilíbrio na de recursos. então, no aspecto de luz, nós temos a comparação. você já vê o que foi que você já aprendeu, você comparar o que é melhor, você pesar as coisas numa balança e a partir daí você se adaptar à situação em si. e no aspecto de sombra, a palavra não é deliberação, é porque não existe um termo e uma tradução fidedigna do termo em inglês. eu acredito que a o português correto seria a deliberalidade. é você agir sem, sem questionamento nenhum.",
+  "astrologia": "terra",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Muita atividade e compromissos.",
-  "imagem": null,
-  "sim_nao_texto_en": "Lots of activity and commitments."
+  "sim_nao_texto_en": "Lots of activity and commitments.",
+  "imagem": "pentacles_02_two_of_pentacles.jpg"
  },
  "menor_pentacles_03": {
   "tipo": "arcano_menor",
@@ -797,11 +1079,14 @@
   "nome_en": "Three of Pentacles",
   "resumo_pt": "Trabalho e resultado, com apoio dos outros. Atenção ao egoísmo ou a trabalhar fora de sintonia.",
   "resumo_en": "Work and results, with support from others. Watch out for selfishness or working out of sync.",
+  "legenda": "três de ouros\nterra\n\no labor, o trabalho. e perto dele nós temos os equivalentes aos patrões ou os colegas de trabalho mostrando o planejamento da obra. e essa carta eu sei, vocês estão estranhando essa da esquerda, eu explico já. essa carta ela remete justamente a isso, ao labor, ao trabalho e o resultado e o trabalho em equipe também. então, no aspecto de luz, nós temos a realização. essa carta da esquerda do tarô, não é do tarot viking, se eu não me engano, é o tarô do berserker. é porque essa figura aí é de uma lenda nórdica que fala sobre o eterno é o grande caçador, é o eterno caçador, que é o que deu origem ao termo bezerker. depois vocês podem dar uma pesquisada que vai aparecer de onde foi que veio o termo e explicar direitinho essa carta.",
+  "astrologia": "terra",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Com ajuda de colegas de trabalho.",
-  "imagem": null,
-  "sim_nao_texto_en": "With help from coworkers."
+  "sim_nao_texto_en": "With help from coworkers.",
+  "imagem": "pentacles_03_three_of_pentacles.jpg"
  },
  "menor_pentacles_04": {
   "tipo": "arcano_menor",
@@ -809,11 +1094,14 @@
   "nome_en": "Four of Pentacles",
   "resumo_pt": "Guardar recursos com sabedoria. Cuidado com ciúme e apego a pessoas e coisas.",
   "resumo_en": "Saving resources wisely. Beware jealousy and attachment to people and things.",
+  "legenda": "quatro de ouros\nterra\n\nsim, existem tarôs do quem olhou aí pro lado direito, existem tarôs do senhor dos anéis. essa não é uma das cartas dele, é de uma, é de um artista do devant art, mas existem sim tarôs do senhor dos anéis. vocês podem fazer os seus próprios. eu gosto da mitologia do senhor anéis. você pode fazer o seu. essa carta diretamente ligada à posse. se quatro é estabilidade e o e ouros é recursos, é aquela pessoa que quer estabilidade de recursos. estabilidade de recursos é ótimo você aprender a conservar. aí do lado esquerdo nós temos josé do egito com aquela lembrança da história do dos 7 anos de vacas gordas e 7 anos de vacas magras. ele não, ele, nós temos 7 anos de vacas gordas, vamos comer a torto e direito. não, ele soube, ele sabia que depois viria o a época das vacas magras.",
+  "astrologia": "terra",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Se manter as coisas como estão por ora.",
-  "imagem": null,
-  "sim_nao_texto_en": "If you keep things as they are for now."
+  "sim_nao_texto_en": "If you keep things as they are for now.",
+  "imagem": "pentacles_04_four_of_pentacles.jpg"
  },
  "menor_pentacles_05": {
   "tipo": "arcano_menor",
@@ -821,11 +1109,14 @@
   "nome_en": "Five of Pentacles",
   "resumo_pt": "Crise que mostra necessidades reais e amigos de verdade. Não se entregar a ela.",
   "resumo_en": "A crisis that shows real needs and true friends. Don't surrender to it.",
+  "legenda": "cinco de ouros\nterra\n\na preocupação e a crise. essa é uma da das cartas que o teme porque é a carta da pobreza. da tristeza, da doença, do da crise em si. a que carta ruim, não. percebam que toda crise é necessária para você valorizar, dar valor realmente a aquilo que você agora não tem mais. então assim, uma coisa você perceber o que é necessário para você, nós temos aqui essas duas figuras, uma delas, com muletas e a ambas parecem bem pobres, passando em frente a um vitral rico de uma igreja. então, é você parar para refletir sobre as suas reais necessidades, você se preparar para o período, de dificuldades e nesse momento você encontrar as pessoas com quem você pode contar. você não vai além daquilo que você precisa. você não vai atender os seus desejos, você vai saber, você vai aprender a ser comedido.",
+  "astrologia": "terra",
+  "complemento_convidado": null,
   "sim_nao": "não",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Ignorando uma ajuda importante bem perto.",
-  "imagem": null,
-  "sim_nao_texto_en": "Ignoring important help that's very close."
+  "sim_nao_texto_en": "Ignoring important help that's very close.",
+  "imagem": "pentacles_05_five_of_pentacles.jpg"
  },
  "menor_pentacles_06": {
   "tipo": "arcano_menor",
@@ -833,11 +1124,14 @@
   "nome_en": "Six of Pentacles",
   "resumo_pt": "Dar o que o outro precisa, não o que quer. Cuidado com quem pede ou dá por interesse.",
   "resumo_en": "Giving what the other needs, not what they want. Beware those who ask or give out of self-interest.",
+  "legenda": "seis de ouros\nterra\n\nele remete à caridade, ao doar e é ela te pede ou que você seja generoso, não só com o seu dinheiro, é do seu tempo. às vezes tudo que uma pessoa precisa é do seu ombro para poder desabafar. às vezes tudo que é dá para quem precisa, o que ela precisa. tanto é que ele carrega essa balança aí para pesar realmente quem precisa de quanto. esse da esse rapaz da direita, por exemplo, não recebendo nenhuma moeda. só quem recebendo moeda é o da esquerda. porque ele pes a figura principal aí da carta pesou na balança e que a necessidade, só esse da esquerda é que tem uma real necessidade dessa quantidade de moedas. de novo, não é só de recursos financeiros, não é só de o seu tempo, as suas habilidades, tem gente que precisa das suas habilidades.",
+  "astrologia": "terra",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Terá de negociar e dar algo em troca.",
-  "imagem": null,
-  "sim_nao_texto_en": "You'll have to negotiate and give something in return."
+  "sim_nao_texto_en": "You'll have to negotiate and give something in return.",
+  "imagem": "pentacles_06_six_of_pentacles.jpg"
  },
  "menor_pentacles_07": {
   "tipo": "arcano_menor",
@@ -845,11 +1139,14 @@
   "nome_en": "Seven of Pentacles",
   "resumo_pt": "Pensar no tempo certo de colher ou plantar de novo.",
   "resumo_en": "Thinking about the right time to harvest or plant again.",
+  "legenda": "sete de ouros\nterra\n\nque alister crow também pega pesado e chama de fracasso, mas eu vou explicar um pouquinho melhor. não é questão de fracasso, eu acho. essa daqui é a carta do rider wight e essa daqui é a carta do lis carabeu pro mesmo significado. e ela, eu acredito que seja muito mais clara do que a do wes. é uma, essa é uma carta que vai remeter a você se você pesando realmente as consequências de daquela decisão que você tomou. na carta do tarô de golden doll, nós temos um uma não, ou melhor, ainda no shadow escapes é ainda mais claro. no tarô de shadow capes, nós temos uma um rapaz pegando o fruto da árvore e decidindo se ele vai colher ou não.",
+  "astrologia": "terra",
+  "complemento_convidado": null,
   "sim_nao": "talvez",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Esperar um pouco antes de agir.",
-  "imagem": null,
-  "sim_nao_texto_en": "Wait a little before acting."
+  "sim_nao_texto_en": "Wait a little before acting.",
+  "imagem": "pentacles_07_seven_of_pentacles.jpg"
  },
  "menor_pentacles_08": {
   "tipo": "arcano_menor",
@@ -857,11 +1154,14 @@
   "nome_en": "Eight of Pentacles",
   "resumo_pt": "Voltar ao básico e praticar. Não só polir o que já está feito.",
   "resumo_en": "Back to basics and practice. Not just polishing what's already done.",
+  "legenda": "oito de ouros\nterra\n\no trabalho, a prudência e a repetição. como vocês podem ver, normalmente ele é representado pelo pelas figuras do pentáculo, do disco, da moeda, sendo talhado vezes e vezes novamente. essa carta ela vai te remeter a você voltar à prática mais básica que existe. é você pegar tudo aquilo que você tem como base de si, do seu conhecimento ou da sua prática e voltar a praticar. não tem, não tem como você ser um bom professor de matemática avançada se você não sabe matemática básica. não tem como você dizer que tem uma moral elevada da palestra sobre moral, inclusive se você não é minimamente ético. então essa carta vai te remeter a buscar sempre o a laboriosidade, você trabalhar, você praticar aquilo que te é mais básico. poxa, tão é uma figura tão básica fazer esse pentagrama aqui no disco.",
+  "astrologia": "terra",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Exige mais trabalho e treino.",
-  "imagem": null,
-  "sim_nao_texto_en": "It takes more work and practice."
+  "sim_nao_texto_en": "It takes more work and practice.",
+  "imagem": "pentacles_08_eight_of_pentacles.jpg"
  },
  "menor_pentacles_09": {
   "tipo": "arcano_menor",
@@ -869,11 +1169,14 @@
   "nome_en": "Nine of Pentacles",
   "resumo_pt": "Frutos do esforço. Esforço sozinho não garante o resultado.",
   "resumo_en": "Fruits of effort. Effort alone doesn't guarantee the result.",
+  "legenda": "nove de ouros\nterra\n\nse o nove, se o nove é aquele, é uma avaliação de tudo aquilo que você passou, o nove de ouros é justamente isso, é você lidar com os frutos do seu esforço, do seu trabalho. tanto é que normalmente é representado por uma mulher, que através do seu esforço, do seu trabalho, conseguiu as suas pequenas conquistas, ou grandes conquistas. tem o seu castelo agora, tem a sua casa, tem as suas vinhas dando os frutos. você dominar o seu instito animal para poder alcançar finalmente os seus objetivos e aproveitar os frutos do seu trabalho. e essa conquista ela não veio à tua. então essa carta ela vai no aspecto de luz dela, ela vai te remeter a disciplina necessária para você ter os frutos do seu trabalho. e no seu aspecto de sombra é o excesso de confiança.",
+  "astrologia": "terra",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Por mérito próprio.",
-  "imagem": null,
-  "sim_nao_texto_en": "On your own merit."
+  "sim_nao_texto_en": "On your own merit.",
+  "imagem": "pentacles_09_nine_of_pentacles.jpg"
  },
  "menor_pentacles_10": {
   "tipo": "arcano_menor",
@@ -881,11 +1184,14 @@
   "nome_en": "Ten of Pentacles",
   "resumo_pt": "O que deixar aos outros: conhecimento, exemplo, recursos.",
   "resumo_en": "What to leave to others: knowledge, example, resources.",
+  "legenda": "dez de ouros\nterra\n\na carta da riqueza, ou como eu prefiro chamar, a carta da herança. essa carta, ela remete a tudo aquilo que você conquistou e está disposto a deixar de herança para o para o seus. herança não é só questão de dinheiro, não, herança é tudo aquilo, por exemplo, eu aprendi tarô e eu quero deixar de herança para os outros o meu conhecimento. então, é por isso que eu tô fazendo esses vídeos, deixando gravado e acessível para qualquer pessoa. então, é uma carta sim que lida com a abundância, a extravagância.",
+  "astrologia": "terra",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "forte",
   "sim_nao_texto": "E com o apoio da família.",
-  "imagem": null,
-  "sim_nao_texto_en": "And with the family's support."
+  "sim_nao_texto_en": "And with the family's support.",
+  "imagem": "pentacles_10_ten_of_pentacles.jpg"
  },
  "corte_pentacles_page": {
   "tipo": "carta_da_corte",
@@ -893,11 +1199,14 @@
   "nome_en": "Page of Pentacles",
   "resumo_pt": "Criança colecionadora e silenciosa, voltada ao material.",
   "resumo_en": "A quiet, collecting child, focused on the material.",
+  "legenda": "pajem de ouros\nterra\n\né aquele que gosta de das coisas assim bem do jeito dele. em compensação, ela é meio que desligada das emoções, a mente dela é muito da matéria assim, às vezes ela é mais preocupada com objetos do que com pessoas. dependendo do tipo de pessoa, tem até o significado também de ser uma pessoa hipocondríaca, muito mais focado no na satisfação material do que mental ou espiritual. eles são muito bem representados pelos adolescentes. vocês vão, eu acredito que assim como é, vocês vão lo",
+  "astrologia": "terra",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Sim, mas as coisas vêm no tempo delas, com planejamento e cautela.",
-  "imagem": null,
-  "sim_nao_texto_en": "Yes, but things come in their own time, with planning and caution."
+  "sim_nao_texto_en": "Yes, but things come in their own time, with planning and caution.",
+  "imagem": "pentacles_page_of_pentacles.jpg"
  },
  "corte_pentacles_knight": {
   "tipo": "carta_da_corte",
@@ -905,11 +1214,14 @@
   "nome_en": "Knight of Pentacles",
   "resumo_pt": "Adolescente cuidadoso e nerd que resolve. Pode tomar o crédito só para si.",
   "resumo_en": "A careful, nerdy teenager who gets things done. May take all the credit.",
+  "legenda": "cavaleiro de ouros\nterra\n\nele sabe o que ele deve fazer. então ele observa como as coisas funcionam, ele começa a elaborar teorias de como as coisas funcionam, ele acredita no nos talentos intelectuais que ele tem. então ele vai começando a buscar formas e recursos de lidar com as situações, para lidar com as situações. e aprende, vai só, absorvendo bastante, mas quando é na hora de resolver, não tem outro. geralmente quando a gente no colégio, a gente procura gente assim para fazer parte do nosso grupo na hora de fazer trabalho. porque são esses caras que fazem o trabalho. no final das contas, todo mundo tem o cara que faz lá a bravata dele. eu vou, eu faço isso, isso e isso. no final das contas não faz nada. tem o outro que usa um bocado de argumento, eu quero que seja do meu jeito.",
+  "astrologia": "terra",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Sim, mas as coisas vêm no tempo delas, com planejamento e cautela.",
-  "imagem": null,
-  "sim_nao_texto_en": "Yes, but things come in their own time, with planning and caution."
+  "sim_nao_texto_en": "Yes, but things come in their own time, with planning and caution.",
+  "imagem": "pentacles_knight_of_pentacles.jpg"
  },
  "corte_pentacles_queen": {
   "tipo": "carta_da_corte",
@@ -917,11 +1229,14 @@
   "nome_en": "Queen of Pentacles",
   "resumo_pt": "Mãe provedora. Dá tudo para não lidar com a carência.",
   "resumo_en": "A providing mother. Gives everything to avoid facing neediness.",
+  "legenda": "rainha de ouros\nterra\n\nnão é aquela que consola, que cuida, é a mãezona que oferece, sabe, tudo e que, enfim, ela nutre, ela protege, ela cuida, ela consola, enfim, ela tem todo esse aspecto mais das mães assim que querem a todo tempo abraçar os filhos. o aspecto negativo, o aspecto de sombra é a preguiça. uma mãe que nutre uma mãe preguiçosa, na verdade é. se a gente parar para pensar, uma mãe que dá tudo que o filho quer, isso é de educar. ela compra, ela compra os sentimentos dos filhos. então ela, isso dentro da visão do da lis carabu, que colocou esse termo preguiça, mas também do meu. se você parar para analisar, a pessoa que faz tudo que o filho quer, ela é muito preguiçosa. ela não quer lidar com a carência, quer que se exploda. não, eu prefiro, eu vou dar logo que é para ele parar de chorar.",
+  "astrologia": "terra",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Sim, mas as coisas vêm no tempo delas, com planejamento e cautela.",
-  "imagem": null,
-  "sim_nao_texto_en": "Yes, but things come in their own time, with planning and caution."
+  "sim_nao_texto_en": "Yes, but things come in their own time, with planning and caution.",
+  "imagem": "pentacles_queen_of_pentacles.jpg"
  },
  "corte_pentacles_king": {
   "tipo": "carta_da_corte",
@@ -929,10 +1244,13 @@
   "nome_en": "King of Pentacles",
   "resumo_pt": "Pai que dá recursos e quer o controle. Trabalhador compulsivo.",
   "resumo_en": "A father who provides resources and wants control. A compulsive worker.",
+  "legenda": "rei de ouros\nterra\n\nrei de pentáculos, o sogro do personagem de outros personagens principais, ele chega: \"olha, você tinha me pedido aquele dinheiro emprestado, para comprar aquele lote lá de para fazer um estacionamento gigante e tal\". eu vou te arranjar esse dinheiro. depois eu te pago. não, não, você não vai me pagar não. eu vou ser sócio seu. você vai pagar para mim todo mês. ele te dá os recursos, mas ao mesmo tempo ele gosta de ter o controle pleno sobre a situação. o ele não lida muito, não consegue lidar muito bem com isso. até porque para um cara sair do nada e construir um próprio império, ele não fez à toa, mas em compensação ele é compulsível. ele não, às vezes ele o hobby dele é trabalhar. eu sei que são muitas cartas e é por isso que eu coloquei essa mensagem no final delas.",
+  "astrologia": "terra",
+  "complemento_convidado": null,
   "sim_nao": "sim",
   "sim_nao_forca": "normal",
   "sim_nao_texto": "Sim, mas as coisas vêm no tempo delas, com planejamento e cautela.",
-  "imagem": null,
-  "sim_nao_texto_en": "Yes, but things come in their own time, with planning and caution."
+  "sim_nao_texto_en": "Yes, but things come in their own time, with planning and caution.",
+  "imagem": "pentacles_king_of_pentacles.jpg"
  }
 }
