@@ -120,7 +120,7 @@ class Bot:
                 entry["topics"] = picked
                 entry.pop("awaiting_topic", None)
                 self._save(self.subs_file, subs)
-                conf = ("anotado! tu vai receber notificação de: " + (", ".join(picked) if picked else "nenhum tópico")) if self.lang == "br" else ("done! you'll get notifications for: " + (", ".join(picked) if picked else "no topics"))
+                conf = ("anotado! vc vai receber notificação de: {topicos}".replace("{topicos}", ", ".join(picked) if picked else "nenhum tópico")) if self.lang == "br" else ("done! you'll get notifications for: " + (", ".join(picked) if picked else "no topics"))
                 self.call("sendMessage", chat_id=chat, text=conf)
             return
         cmd = text.split()[0].split("@")[0].lower()
@@ -205,7 +205,7 @@ class Bot:
                 subs.setdefault(str(chat), {})["awaiting_topic"] = True
                 self._save(self.subs_file, subs)
                 chosen = ", ".join(prefs) if prefs else ("nenhum" if self.lang == "br" else "none")
-                msg = ("escolhe os tópicos que tu quer receber notificação, separados por vírgula (ou 'todos' pra receber de todos). agora tu tá com: " + chosen + "\n\n" + ", ".join(topics)) if self.lang == "br" else ("pick the topics you want notifications for, comma-separated (or 'all' for every topic). right now you have: " + chosen + "\n\n" + ", ".join(topics))
+                msg = ("escolhe os tópicos que vc quer receber notificação, separados por vírgula (ou 'todos' pra receber de todos). agora tu tá com: {atual}".replace("{atual}", chosen) + "\n\n" + ", ".join(topics)) if self.lang == "br" else ("pick the topics you want notifications for, comma-separated (or 'all' for every topic). right now you have: " + chosen + "\n\n" + ", ".join(topics))
                 self.call("sendMessage", chat_id=chat, text=msg)
             else:
                 picked = [t.strip().lower() for t in arg.split(",") if t.strip()]
@@ -218,7 +218,7 @@ class Bot:
                 entry["topics"] = picked
                 entry.pop("awaiting_topic", None)
                 self._save(self.subs_file, subs)
-                conf = ("anotado! tu vai receber notificação de: " + (", ".join(picked) if picked else "nenhum tópico")) if self.lang == "br" else ("done! you'll get notifications for: " + (", ".join(picked) if picked else "no topics"))
+                conf = ("anotado! vc vai receber notificação de: {topicos}".replace("{topicos}", ", ".join(picked) if picked else "nenhum tópico")) if self.lang == "br" else ("done! you'll get notifications for: " + (", ".join(picked) if picked else "no topics"))
                 self.call("sendMessage", chat_id=chat, text=conf)
         elif cmd == "/customizado":
             subs = self._load(self.subs_file, {})
