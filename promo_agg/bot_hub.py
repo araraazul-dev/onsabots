@@ -166,7 +166,10 @@ class Bot:
             else:
                 self.call("sendMessage", chat_id=chat, text=welcome, parse_mode="HTML")
         elif cmd == "/descontos":
-            if arg:
+            if not os.environ.get("AFF_ENABLED", "").strip():
+                # sem API/afiliado habilitado: so "em breve" (pedido dela 49490704/49491100)
+                self.call("sendMessage", chat_id=chat, text=txt("DESCONTOS_UNAVAILABLE"))
+            elif arg:
                 self.reply_desconto(chat, arg)
             else:
                 pending = self._load(self.pending_file, {})
