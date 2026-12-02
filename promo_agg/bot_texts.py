@@ -63,7 +63,7 @@ DESCONTOS_UNAVAILABLE_EN_DRAFT = "I can't generate a discount for that link yet 
 
 # ---- /customizado keyword subscriptions (48026073: menu option asks for a product; the person is
 # subscribed to that keyword. My wording in her style - PENDING her review) ----
-CUSTOMIZADO_ASK_BR = 'digite a palavra chave do produto \ndesejado 👉👈\n\nexemplo: shampoo'
+CUSTOMIZADO_ASK_BR = 'digite a palavra chave do produto\n\nexemplo: shampoo\n\n🐆'
 CUSTOMIZADO_ASK_EN_DRAFT = "now send me which product you're interested in"
 CUSTOMIZADO_OK_BR = 'anotado! eu te aviso quando aparecer <b>{kw}</b>\n\npara cancelar, me envie /tirar [palavra chave] {kw}\n\nexemplo: /tirar shampoo\n\n🐆'
 CUSTOMIZADO_OK_EN_DRAFT = "got it! I'll let you know when <b>{kw}</b> shows up 🐆\nto stop, just send /remove {kw}"
