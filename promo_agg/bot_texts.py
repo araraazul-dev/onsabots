@@ -85,8 +85,8 @@ REGION_ASK_EN_DRAFT = "where are you? pick one so you only get deals from your g
 REGION_SET_EN_DRAFT = {"US": "done, you'll get notifications from the us group 🇺🇸", "UK": "done, you'll get notifications from the uk group 🇬🇧"}
 
 # confirmacao de modo: texto dela (49068453) com linha em branco entre paragrafos (49070304); 1a linha varia
-_BODY_BR = "\n\n".join(["para recebe-las, o telegram precisa ter autorização para te notificar:",
-    "certifique-se que o telegram está autorizado a te enviar notificações nas configurações do seu celular.",
+_BODY_BR = "\n\n".join(["para recebê-las, o telegram precisa ter autorização para te notificar:",
+    "nas configurações do teu celular, certifica-te de que o telegram está autorizado a te enviar notificações.",
     "caso as notificações estejam desativadas pelo próprio telegram, clique em \"adicionar exceção\" e selecione nosso bot.",
     "não enviaremos mensagens indesejadas, spam, nada que você não tenha solicitado.",
     "🐆 obrigada pela confiança"])
