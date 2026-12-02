@@ -75,8 +75,8 @@ CUSTOMIZADO_NONE_EN_DRAFT = "you weren't subscribed to that product 🐆"
 # ---- /tarot (48278825; my drafts in her style - PENDING her review; reversed cards pending her ok) ----
 TAROT_MENU_BR = "/1carta\n/3cartas\n/7cartas\n/simounao"
 TAROT_MENU_EN_DRAFT = "/1card\n/3cards\n/7cards\n/yesorno"
-TAROT_POS_BR = ["passado","presente","futuro"]
-TAROT_POS_EN_DRAFT = ["past","present","future"]
+TAROT_POS_BR = []
+TAROT_POS_EN_DRAFT = []
 TAROT_YESNO_BR = {True: "a resposta pende pra SIM ✨", False: "a resposta pende pra NÃO 🌑"}
 TAROT_YESNO_EN_DRAFT = {True: "the answer leans YES ✨", False: "the answer leans NO 🌑"}
 
