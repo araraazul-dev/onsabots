@@ -3,7 +3,7 @@ Fonte (48907308, 48907978): posts publicados por ela nos 3 grupos. BR bot ve o g
 Seguro por padrao: DRY-RUN (NOTIFY_LIVE != "1") so entrega pra ela mesma (se assinante); os demais ficam no log.
 Regras de modo (HIPOTESES minhas, a confirmar):
   all     = todo post (inclusive silenciados)
-  regular = so posts "nao silenciados" (marcador a definir); sem marcador = ate 5 por dia
+  regular = so posts "nao silenciados" = posts em que ELA reage com o emoji (padrao 🔥); a DM sai na reacao
   single  = so em horario de pico (almoco/fim do dia, fuso do grupo, configuravel), 1 por dia
   recap   = nada aqui (resumo semanal e outro job)
   palavra-chave (/custom) = notifica sempre que a palavra aparece, em qualquer modo, sem contar no limite diario
@@ -17,12 +17,13 @@ WATCH = {  # bot handle -> {chat_id: (regiao, fuso, mapa de topicos)}
     "onsinhabot": {-1005612336690: ("BR", "America/Sao_Paulo")},
     "onsinhasbot": {-1005886852416: ("US", "America/New_York"), -1005982292417: ("UK", "Europe/London")},
 }
-DAILY_CAP = {"single": 1, "regular": 5}
 CONFIG_FILE = os.path.join(os.path.dirname(__file__), "data", "notify_config.json")
 # SUPOSICAO (48927987/48928472): pico = almoco e fim do dia, no fuso de cada grupo. Sobrescreva em data/notify_config.json:
-# {"peak_windows": [["12:00","14:00"],["18:00","21:00"]], "loud_marker": null}
+# {"peak_windows": [["12:00","14:00"],["18:00","21:00"]], "reaction_emoji": "🔥", "authorized_reactors": [5072451765]}
 DEFAULT_CONFIG = {"peak_windows": [["12:00", "14:00"], ["18:00", "21:00"]],
-                  "loud_marker": None}   # marcador de post "nao silenciado" (a escolher). None = regular usa o teto diario
+                  "reaction_emoji": "🔥",          # reacao dela = post "nao silenciado" (48934402). So conta em post dos grupos vigiados
+                  "authorized_reactors": [HER_ID], # ids que podem marcar (ela e quem ela definir)
+                  "regular_daily_safety_cap": 8}   # trava de seguranca por pessoa/dia (ela mira 3-5)
 
 def config():
     c = dict(DEFAULT_CONFIG)
@@ -99,13 +100,9 @@ def decide(entry, post, day_count):
         if post.get("peak") and day_count < 1:
             return True, "single (pico)"
         return False, "single fora do pico" if not post.get("peak") else "single ja recebeu hoje"
-    marker = config().get("loud_marker")
-    if mode == "regular" and marker:  # nao silenciado = tem o marcador
-        return (marker in post["text"], "regular (marcado)" if marker in post["text"] else "regular: post silenciado")
-    cap = DAILY_CAP.get(mode)
-    if cap and day_count < cap:
-        return True, f"{mode} {day_count + 1}/{cap}"
-    return False, f"modo {mode} sem vaga"
+    if mode == "regular":  # so notifica quando ela reage (handle_reaction), nao no post
+        return False, "regular: espera reacao"
+    return False, f"modo {mode} nao notifica por post"
 
 def message_text(lang, post):
     snippet = re.sub(r"\s+", " ", post["text"]).strip()[:220]
@@ -125,6 +122,10 @@ def handle_group_post(bot, msg):
     if info["media_group"]:
         state.setdefault("albums", {})[info["media_group"]] = time.time()
         state["albums"] = {k: v for k, v in state["albums"].items() if time.time() - v < 86400}
+    posts = state.setdefault("posts", {})  # cache pra reacao (o update de reacao nao traz o texto)
+    posts[f"{info['chat']}:{info['mid']}"] = {k: info[k] for k in ("region", "tz", "text", "topic", "link")}
+    for k in sorted(posts, key=lambda x: int(x.split(":")[1]))[:-300]:
+        posts.pop(k, None)
     now_local = datetime.now(ZoneInfo(info["tz"]))
     info["peak"] = in_peak(info["tz"], now_local)
     day = now_local.strftime("%Y-%m-%d")
@@ -157,5 +158,60 @@ def handle_group_post(bot, msg):
                 why += f" (envio falhou: {e})"
         log.append({"t": datetime.utcnow().isoformat(timespec="seconds"), "bot": bot.handle, "user": uid,
                     "motivo": why, "entregue": delivered, "live": live, "post": info["link"]})
+    _save(STATE_FILE, state)
+    _save(LOG_FILE, log[-500:])
+
+
+def handle_reaction(bot, rx):
+    """update message_reaction: reacao autorizada com o emoji marcador num post vigiado -> DM aos assinantes 'regular'.
+    Fonte: user = quem reagiu (ausente se anonimo, entao actor_chat); doc oficial MessageReactionUpdated."""
+    cfg = config()
+    chat_id = (rx.get("chat") or {}).get("id")
+    if chat_id not in WATCH.get(bot.handle, {}):
+        return
+    uid = (rx.get("user") or {}).get("id")
+    if uid not in cfg["authorized_reactors"]:   # anonimo (actor_chat) ou outra pessoa: ignora
+        return
+    emojis = lambda lst: {r.get("emoji") for r in lst or [] if r.get("type") == "emoji"}
+    if cfg["reaction_emoji"] not in emojis(rx.get("new_reaction")) or cfg["reaction_emoji"] in emojis(rx.get("old_reaction")):
+        return
+    state = _load(STATE_FILE, {"counts": {}, "albums": {}})
+    key = f"{chat_id}:{rx['message_id']}"
+    post = state.get("posts", {}).get(key)
+    log = _load(LOG_FILE, [])
+    if not post:
+        log.append({"t": datetime.utcnow().isoformat(timespec="seconds"), "bot": bot.handle, "motivo": "reacao em post nao visto pelo bot", "post": key})
+        _save(LOG_FILE, log[-500:]); return
+    marked = state.setdefault("marked", {})
+    if key in marked:  # ja notificado por essa marcacao
+        return
+    marked[key] = time.time()
+    state["marked"] = {k: v for k, v in marked.items() if time.time() - v < 7 * 86400}
+    now_local = datetime.now(ZoneInfo(post["tz"]))
+    day = now_local.strftime("%Y-%m-%d")
+    counts = state.setdefault("counts", {})
+    live = os.environ.get("NOTIFY_LIVE") == "1"
+    for u, entry in _load(bot.subs_file, {}).items():
+        if not isinstance(entry, dict) or entry.get("mode") != "regular":
+            continue
+        user_region = "BR" if bot.handle == "onsinhabot" else (entry.get("region") or "").upper()
+        if user_region != post["region"]:
+            continue
+        topics = entry.get("topics")
+        if topics and "todos" not in topics and post["topic"] and post["topic"] not in {_norm(t) for t in topics}:
+            continue
+        ckey = f"{bot.handle}:{u}:{day}:regular"
+        if counts.get(ckey, 0) >= cfg["regular_daily_safety_cap"]:
+            continue
+        counts[ckey] = counts.get(ckey, 0) + 1
+        delivered = False
+        if live or int(u) == HER_ID:
+            try:
+                bot.call("sendMessage", chat_id=int(u), text=message_text(bot.lang, post), disable_web_page_preview="true")
+                delivered = True
+            except Exception as e:
+                pass
+        log.append({"t": datetime.utcnow().isoformat(timespec="seconds"), "bot": bot.handle, "user": u,
+                    "motivo": "regular (reacao)", "entregue": delivered, "live": live, "post": post["link"]})
     _save(STATE_FILE, state)
     _save(LOG_FILE, log[-500:])

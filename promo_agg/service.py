@@ -54,10 +54,16 @@ def run_bot(handle, token):
     print(f"{handle} polling from offset {b.offset}", flush=True)
     while True:
         try:
-            r = b.call("getUpdates", offset=b.offset, timeout=30, allowed_updates='["message"]')
+            r = b.call("getUpdates", offset=b.offset, timeout=30, allowed_updates='["message","message_reaction"]')
             for upd in r.get("result", []):
                 b.offset = upd["update_id"] + 1
                 b._save(b.offset_file, b.offset)
+                if upd.get("message_reaction"):
+                    try:
+                        from promo_agg import notify_engine
+                        notify_engine.handle_reaction(b, upd["message_reaction"])
+                    except Exception as e:
+                        print("notify_engine reaction error:", e, flush=True)
                 msg = upd.get("message")
                 if msg and msg.get("chat", {}).get("type") in ("supergroup", "group"):
                     try:
