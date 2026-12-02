@@ -1,6 +1,6 @@
 """Tarot draws for /tarot (major+minor, 78 cards). Summaries come from tarot_resumos.json
 (pluggable; content agent supplies it). Missing summaries fall back to a placeholder."""
-import json, os, random
+import json, os, secrets
 
 MAJORS_PT = ["o louco","o mago","a sacerdotisa","a imperatriz","o imperador","o hierofante","os amantes","o carro","a justiça","o eremita","a roda da fortuna","a força","o enforcado","a morte","a temperança","o diabo","a torre","a estrela","a lua","o sol","o julgamento","o mundo"]
 MAJORS_EN = ["the fool","the magician","the high priestess","the empress","the emperor","the hierophant","the lovers","the chariot","justice","the hermit","wheel of fortune","strength","the hanged man","death","temperance","the devil","the tower","the star","the moon","the sun","judgement","the world"]
@@ -8,6 +8,8 @@ SUITS_PT = ["copas","espadas","paus","ouros"]
 SUITS_EN = ["cups","swords","wands","pentacles"]
 RANKS_PT = ["ás","dois","três","quatro","cinco","seis","sete","oito","nove","dez","valete","cavaleiro","rainha","rei"]
 RANKS_EN = ["ace","two","three","four","five","six","seven","eight","nine","ten","page","knight","queen","king"]
+
+_R = secrets.SystemRandom()
 
 def deck(lang):
     d = [f"arcano maior: {n}" if lang == "br" else f"major arcana: {n}" for n in (MAJORS_PT if lang == "br" else MAJORS_EN)]
@@ -25,7 +27,7 @@ def _resumos():
         return {}
 
 def draw(n, lang):
-    cards = random.sample(deck(lang), n)
+    cards = _R.sample(deck(lang), n)
     res = _resumos().get(lang, {})
     out = []
     for c in cards:

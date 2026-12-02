@@ -172,8 +172,8 @@ class Bot:
                 head = f"{pos[i]}: {card}" if pos else card
                 lines.append(f"<b>{head}</b>\n{resumo}")
             if cmd == "/simounao":
-                import random
-                lines.append(txt("TAROT_YESNO")[random.random() < 0.5])
+                import secrets
+                lines.append(txt("TAROT_YESNO")[secrets.SystemRandom().random() < 0.5])
             self.call("sendMessage", chat_id=chat, text="🃏\n" + "\n\n".join(lines), parse_mode="HTML")
         elif cmd == "/topicos":
             subs = self._load(self.subs_file, {})
