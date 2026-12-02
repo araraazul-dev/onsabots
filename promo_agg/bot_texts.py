@@ -57,9 +57,9 @@ PLACEHOLDER_REPLY_EN_DRAFT = "coming soon! 🐆"
 
 # /descontos fallback when no converter is wired (Shopee API etc. pending) - my wording, flagged.
 DESCONTOS_PROMPT_BR = "me manda o link do produto (aliexpress, shopee, mercado livre ou amazon) que eu tento gerar o desconto 🐆"
-DESCONTOS_UNAVAILABLE_BR = "ainda não consigo gerar desconto pra esse link 🥲 me manda outro ou tenta de novo mais tarde"
+DESCONTOS_UNAVAILABLE_BR = "em breve! 🐆"
 DESCONTOS_PROMPT_EN_DRAFT = "send me the product link (aliexpress, shopee, mercado livre or amazon) and I'll try to generate the discount 🐆"
-DESCONTOS_UNAVAILABLE_EN_DRAFT = "I can't generate a discount for that link yet 🥲 send me another one or try again later"
+DESCONTOS_UNAVAILABLE_EN_DRAFT = "coming soon! 🐆"
 
 # ---- /customizado keyword subscriptions (48026073: menu option asks for a product; the person is
 # subscribed to that keyword. My wording in her style - PENDING her review) ----
@@ -101,3 +101,10 @@ ONSARONRONA_REPLY_BR = {k: f"pronto, tuas notificações estão ativas: {v} ✨\
 ONSARONRONA_REPLY_EN_DRAFT = {k: f"done, your notifications are on: {v} ✨\n\n" + _BODY_EN for k, v in
     {"single": "<b>one per day</b>", "regular": "<b>3~5 per day</b>",
      "all": "<b>all of them</b>, including silenced posts", "recap": "only our <b>weekly recaps</b>"}.items()}
+
+
+# /descontos: frases embaixo do link de afiliado (49336502). "com desconto" so quando o conversor realmente aplicar desconto.
+DESCONTOS_LINK_COM_DESCONTO_BR = "geramos um link especial para você já com o desconto aplicado"
+DESCONTOS_LINK_SEM_DESCONTO_BR = "geramos um link especial para você, mas não conseguimos aplicar o desconto"
+DESCONTOS_LINK_COM_DESCONTO_EN_DRAFT = "we generated a special link for you with the discount applied"
+DESCONTOS_LINK_SEM_DESCONTO_EN_DRAFT = "we generated a special link for you, but we couldn't apply the discount"

@@ -282,20 +282,35 @@ class Bot:
         else:
             self.call("sendMessage", chat_id=chat, text=getattr(t, f"PLACEHOLDER_REPLY_{L}"))
 
+    # /descontos: link de afiliado SEMPRE que o marketplace estiver ligado (flag AFF_ENABLED=amazon,shopee,...
+    # + credencial do marketplace). Quem ainda nao esta ligado responde "em breve". Ver bot_texts DESCONTOS_*.
+    AFF_STORES = {"amazon": ("amazon", "amazon_us", "amazon_uk"), "shopee": ("shopee",), "aliexpress": ("aliexpress",),
+                  "mercadolivre": ("mercadolivre",), "shein": ("shein",)}
+
     def reply_desconto(self, chat, url):
         t = __import__("promo_agg.bot_texts", fromlist=["x"])
         L = "BR" if self.lang == "br" else "EN_DRAFT"
-        from .converter import ChainConverter, ShopeeAPIConverter, AliExpressConverter, AmazonAssociatesConverter, StoreRouterConverter, ConverterUnavailable
+        from .converter import ShopeeAPIConverter, AliExpressConverter, AmazonAssociatesConverter, StoreRouterConverter, ConverterUnavailable
         from .detector import detect_store
         store = detect_store(url)
-        conv = StoreRouterConverter({"shopee": ShopeeAPIConverter(), "aliexpress": AliExpressConverter(), "amazon": AmazonAssociatesConverter(region=self.lang)})
-        reply = None
-        if store:
+        enabled = {x.strip() for x in os.environ.get("AFF_ENABLED", "").split(",") if x.strip()}
+        on = lambda key: any(store in keys for name, keys in self.AFF_STORES.items() if name in enabled and key == name)
+        mapping = {"shopee": ShopeeAPIConverter(os.environ.get("SHOPEE_APP_ID"), os.environ.get("SHOPEE_SECRET")),
+                   "aliexpress": AliExpressConverter(os.environ.get("ALIEXPRESS_APP_KEY"), os.environ.get("ALIEXPRESS_SECRET")),
+                   "amazon": AmazonAssociatesConverter("br", os.environ.get("AMAZON_TAG_BR")),
+                   "amazon_us": AmazonAssociatesConverter("us", os.environ.get("AMAZON_TAG_US")),
+                   "amazon_uk": AmazonAssociatesConverter("uk", os.environ.get("AMAZON_TAG_UK"))}
+        link = None
+        if store and any(on(n) for n in self.AFF_STORES):
             try:
-                reply = conv.convert(store, url)
-            except ConverterUnavailable:
-                reply = None
-        self.call("sendMessage", chat_id=chat, text=reply or getattr(t, f"DESCONTOS_UNAVAILABLE_{L}"))
+                link = StoreRouterConverter(mapping).convert(store, url)
+            except (ConverterUnavailable, NotImplementedError):
+                link = None
+        if link:
+            # nenhum conversor atual aplica desconto de verdade (so o link de afiliado): frase "sem desconto"
+            self.call("sendMessage", chat_id=chat, text=link + "\n\n" + getattr(t, f"DESCONTOS_LINK_SEM_DESCONTO_{L}"), disable_web_page_preview="true")
+        else:
+            self.call("sendMessage", chat_id=chat, text=getattr(t, f"DESCONTOS_UNAVAILABLE_{L}"))
 
     def run(self):
         try:

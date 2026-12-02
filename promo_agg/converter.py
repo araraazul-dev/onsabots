@@ -50,7 +50,11 @@ class AmazonAssociatesConverter(LinkConverter):
     def convert(self, store, product_url):
         if not self.tag:
             raise ConverterUnavailable(f"Amazon Associates {self.region} tag not available")
-        raise NotImplementedError("append tag / generate short link once account exists")
+        # link de afiliado da Amazon = a URL do produto com ?tag=<store id>. Sem desconto: so rastreia a comissao.
+        import urllib.parse as up
+        p = up.urlsplit(product_url)
+        q = [(k, v) for k, v in up.parse_qsl(p.query) if k != "tag"] + [("tag", self.tag)]
+        return up.urlunsplit((p.scheme, p.netloc, p.path, up.urlencode(q), ""))
 
 class EbayPartnerConverter(LinkConverter):
     def __init__(self, region, campaign_id=None):
