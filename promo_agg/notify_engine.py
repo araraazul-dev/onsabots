@@ -3,8 +3,8 @@ Fonte (48907308, 48907978): posts publicados por ela nos 3 grupos. BR bot ve o g
 Seguro por padrao: DRY-RUN (NOTIFY_LIVE != "1") so entrega pra ela mesma (se assinante); os demais ficam no log.
 Regras de modo (HIPOTESES minhas, a confirmar):
   all     = todo post (inclusive silenciados)
-  regular = ate 5 posts por dia, os primeiros do dia
-  single  = o primeiro post do dia
+  regular = so posts "nao silenciados" (marcador a definir); sem marcador = ate 5 por dia
+  single  = so em horario de pico (almoco/fim do dia, fuso do grupo, configuravel), 1 por dia
   recap   = nada aqui (resumo semanal e outro job)
   palavra-chave (/custom) = notifica sempre que a palavra aparece, em qualquer modo, sem contar no limite diario
   topicos escolhidos (/topicos) filtram os posts; sem escolha = todos."""
@@ -18,6 +18,24 @@ WATCH = {  # bot handle -> {chat_id: (regiao, fuso, mapa de topicos)}
     "onsinhasbot": {-1005886852416: ("US", "America/New_York"), -1005982292417: ("UK", "Europe/London")},
 }
 DAILY_CAP = {"single": 1, "regular": 5}
+CONFIG_FILE = os.path.join(os.path.dirname(__file__), "data", "notify_config.json")
+# SUPOSICAO (48927987/48928472): pico = almoco e fim do dia, no fuso de cada grupo. Sobrescreva em data/notify_config.json:
+# {"peak_windows": [["12:00","14:00"],["18:00","21:00"]], "loud_marker": null}
+DEFAULT_CONFIG = {"peak_windows": [["12:00", "14:00"], ["18:00", "21:00"]],
+                  "loud_marker": None}   # marcador de post "nao silenciado" (a escolher). None = regular usa o teto diario
+
+def config():
+    c = dict(DEFAULT_CONFIG)
+    try:
+        c.update(json.load(open(CONFIG_FILE)))
+    except Exception:
+        pass
+    return c
+
+def in_peak(tz, now=None):
+    now = now or datetime.now(ZoneInfo(tz))
+    hm = now.strftime("%H:%M")
+    return any(a <= hm < b for a, b in config()["peak_windows"])
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 LOG_FILE = os.path.join(DATA_DIR, "notify_log.json")
 STATE_FILE = os.path.join(DATA_DIR, "notify_state.json")
@@ -77,6 +95,13 @@ def decide(entry, post, day_count):
     mode = entry.get("mode")
     if mode == "all":
         return True, "all"
+    if mode == "single":
+        if post.get("peak") and day_count < 1:
+            return True, "single (pico)"
+        return False, "single fora do pico" if not post.get("peak") else "single ja recebeu hoje"
+    marker = config().get("loud_marker")
+    if mode == "regular" and marker:  # nao silenciado = tem o marcador
+        return (marker in post["text"], "regular (marcado)" if marker in post["text"] else "regular: post silenciado")
     cap = DAILY_CAP.get(mode)
     if cap and day_count < cap:
         return True, f"{mode} {day_count + 1}/{cap}"
@@ -100,7 +125,9 @@ def handle_group_post(bot, msg):
     if info["media_group"]:
         state.setdefault("albums", {})[info["media_group"]] = time.time()
         state["albums"] = {k: v for k, v in state["albums"].items() if time.time() - v < 86400}
-    day = datetime.now(ZoneInfo(info["tz"])).strftime("%Y-%m-%d")
+    now_local = datetime.now(ZoneInfo(info["tz"]))
+    info["peak"] = in_peak(info["tz"], now_local)
+    day = now_local.strftime("%Y-%m-%d")
     counts = state.setdefault("counts", {})
     subs = _load(bot.subs_file, {})
     live = os.environ.get("NOTIFY_LIVE") == "1"
