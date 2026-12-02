@@ -59,7 +59,13 @@ def run_bot(handle, token):
                 b.offset = upd["update_id"] + 1
                 b._save(b.offset_file, b.offset)
                 msg = upd.get("message")
-                if msg and msg.get("chat", {}).get("type") == "private":
+                if msg and msg.get("chat", {}).get("type") in ("supergroup", "group"):
+                    try:
+                        from promo_agg import notify_engine
+                        notify_engine.handle_group_post(b, msg)
+                    except Exception as e:
+                        print("notify_engine error:", e, flush=True)
+                elif msg and msg.get("chat", {}).get("type") == "private":
                     try:
                         b.dispatch(msg)
                     except Exception as e:

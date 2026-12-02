@@ -1,0 +1,134 @@
+"""Motor de notificacoes: posts DELA nos grupos -> DM aos assinantes (modo / palavras / topicos).
+Fonte (48907308, 48907978): posts publicados por ela nos 3 grupos. BR bot ve o grupo BR; EN bot ve US e UK.
+Seguro por padrao: DRY-RUN (NOTIFY_LIVE != "1") so entrega pra ela mesma (se assinante); os demais ficam no log.
+Regras de modo (HIPOTESES minhas, a confirmar):
+  all     = todo post (inclusive silenciados)
+  regular = ate 5 posts por dia, os primeiros do dia
+  single  = o primeiro post do dia
+  recap   = nada aqui (resumo semanal e outro job)
+  palavra-chave (/custom) = notifica sempre que a palavra aparece, em qualquer modo, sem contar no limite diario
+  topicos escolhidos (/topicos) filtram os posts; sem escolha = todos."""
+import json, os, re, time, unicodedata
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+HER_ID = 5072451765
+WATCH = {  # bot handle -> {chat_id: (regiao, fuso, mapa de topicos)}
+    "onsinhabot": {-1005612336690: ("BR", "America/Sao_Paulo")},
+    "onsinhasbot": {-1005886852416: ("US", "America/New_York"), -1005982292417: ("UK", "Europe/London")},
+}
+DAILY_CAP = {"single": 1, "regular": 5}
+DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
+LOG_FILE = os.path.join(DATA_DIR, "notify_log.json")
+STATE_FILE = os.path.join(DATA_DIR, "notify_state.json")
+
+def _norm(s):
+    return "".join(c for c in unicodedata.normalize("NFD", (s or "").lower()) if unicodedata.category(c) != "Mn").strip()
+
+def _load(p, d):
+    try:
+        return json.load(open(p))
+    except Exception:
+        return d
+
+def _save(p, v):
+    os.makedirs(DATA_DIR, exist_ok=True)
+    tmp = p + ".tmp"
+    json.dump(v, open(tmp, "w"), ensure_ascii=False)
+    os.replace(tmp, p)
+
+def topic_key(region, thread_id):
+    from . import categories as c
+    ids = {"BR": c.BR_TOPIC_IDS, "US": c.US_TOPIC_IDS, "UK": c.UK_TOPIC_IDS}[region]
+    for k, v in ids.items():
+        if v == thread_id:
+            return k
+    return None
+
+def post_info(handle, msg):
+    """None se a msg nao e um post dela num grupo vigiado; senao dict com os dados do post."""
+    chat = msg.get("chat", {})
+    w = WATCH.get(handle, {}).get(chat.get("id"))
+    if not w or (msg.get("from") or {}).get("id") != HER_ID:
+        return None
+    if msg.get("forum_topic_created") or msg.get("forum_topic_edited") or msg.get("pinned_message"):
+        return None
+    text = msg.get("text") or msg.get("caption") or ""
+    if not text and not (msg.get("photo") or msg.get("video") or msg.get("document")):
+        return None
+    region, tz = w
+    tid = msg.get("message_thread_id") if msg.get("is_topic_message") else None
+    cid = str(chat["id"])[4:]  # -100xxxx -> xxxx
+    link = f"https://t.me/c/{cid}/{tid}/{msg['message_id']}" if tid else f"https://t.me/c/{cid}/{msg['message_id']}"
+    return {"region": region, "tz": tz, "text": text, "topic": topic_key(region, tid) if tid else None,
+            "link": link, "media_group": msg.get("media_group_id"), "chat": chat["id"], "mid": msg["message_id"]}
+
+def decide(entry, post, day_count):
+    """-> (notificar?, motivo)."""
+    low = _norm(post["text"])
+    for kw in entry.get("keywords", []) or []:
+        k = _norm(kw if isinstance(kw, str) else kw.get("kw", ""))
+        if k and k in low:
+            return True, f"palavra:{k}"
+    topics = entry.get("topics")
+    if topics and "todos" not in topics and post["topic"]:
+        if post["topic"] not in {_norm(t) for t in topics}:
+            return False, "topico fora da escolha"
+    mode = entry.get("mode")
+    if mode == "all":
+        return True, "all"
+    cap = DAILY_CAP.get(mode)
+    if cap and day_count < cap:
+        return True, f"{mode} {day_count + 1}/{cap}"
+    return False, f"modo {mode} sem vaga"
+
+def message_text(lang, post):
+    snippet = re.sub(r"\s+", " ", post["text"]).strip()[:220]
+    topic = post["topic"] or ""
+    head = ("novo post" if lang == "br" else "new post") + (f" em #{topic}" if topic else "")
+    return f"{head}\n{snippet}\n{post['link']}".strip()
+
+def handle_group_post(bot, msg):
+    info = post_info(bot.handle, msg)
+    if not info:
+        return
+    if info["media_group"]:  # album = 1 notificacao so
+        seen = _load(STATE_FILE, {}).setdefault("albums", {})
+        if info["media_group"] in seen:
+            return
+    state = _load(STATE_FILE, {"counts": {}, "albums": {}})
+    if info["media_group"]:
+        state.setdefault("albums", {})[info["media_group"]] = time.time()
+        state["albums"] = {k: v for k, v in state["albums"].items() if time.time() - v < 86400}
+    day = datetime.now(ZoneInfo(info["tz"])).strftime("%Y-%m-%d")
+    counts = state.setdefault("counts", {})
+    subs = _load(bot.subs_file, {})
+    live = os.environ.get("NOTIFY_LIVE") == "1"
+    log = _load(LOG_FILE, [])
+    for uid, entry in subs.items():
+        if not isinstance(entry, dict):
+            continue
+        # por regiao (48909071): so recebe do SEU grupo. BR bot = BR; EN bot: entry["region"] = "US" ou "UK"
+        user_region = "BR" if bot.handle == "onsinhabot" else (entry.get("region") or "").upper()
+        if user_region != info["region"]:
+            if not user_region:
+                log.append({"t": datetime.utcnow().isoformat(timespec="seconds"), "bot": bot.handle, "user": uid,
+                            "motivo": "sem regiao escolhida", "entregue": False, "live": live, "post": info["link"]})
+            continue
+        key = f"{bot.handle}:{uid}:{day}"
+        ok, why = decide(entry, info, counts.get(key, 0))
+        if not ok:
+            continue
+        if not why.startswith("palavra"):
+            counts[key] = counts.get(key, 0) + 1
+        delivered = False
+        if live or int(uid) == HER_ID:
+            try:
+                bot.call("sendMessage", chat_id=int(uid), text=message_text(bot.lang, info), disable_web_page_preview="true")
+                delivered = True
+            except Exception as e:
+                why += f" (envio falhou: {e})"
+        log.append({"t": datetime.utcnow().isoformat(timespec="seconds"), "bot": bot.handle, "user": uid,
+                    "motivo": why, "entregue": delivered, "live": live, "post": info["link"]})
+    _save(STATE_FILE, state)
+    _save(LOG_FILE, log[-500:])
