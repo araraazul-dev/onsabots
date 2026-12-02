@@ -11,11 +11,11 @@ HANDLES = {"onsinhabot": "br", "onsinhasbot": "en"}
 COMMANDS_BR = [("start","começar"),("descontos","links de marketplace com desconto"),("onsaronrona","notificações personalizadas"),
     ("onsinhaonline","minhas redes sociais e sites"),("tarot","tiragem de tarot"),("ururu","foto do ururu + meditação"),
     ("temis","foto da temis + vídeo"),("malu","foto da malu + tópico do reddit"),
-    ("ratazano","limpeza espiritual de 21 dias"),("custom","notificação por produto")]
+    ("ratazano","limpeza espiritual de 21 dias")]
 COMMANDS_EN = [("start","start"),("discounts","marketplace links with discounts"),("onsapurr","personalized notifications"),
     ("socials","my social networks and sites"),("tarot","tarot reading"),("ururu","ururu photo + guided meditation"),
     ("temis","temis photo + youtube video"),("malu","malu photo + reddit topic"),
-    ("ratazano","21-day spiritual cleanse"),("custom","notification for a product")]
+    ("ratazano","21-day spiritual cleanse")]
 WELCOME_PHOTO = os.path.join(os.path.dirname(__file__), "media", "onsa_pantera.jpg")  # /start photo (her 47714948)
 
 # CONTENT SLOTS - pending her (47808538). Fill file paths / text here when she sends them.
@@ -264,15 +264,7 @@ class Bot:
             self.offset = int(open(self.offset_file).read().strip())
         except Exception:
             self.offset = 0
-        cmds = ([("descontos","links de marketplace com desconto"),("onsaronrona","notificações personalizadas"),
-                 ("onsinhaonline","minhas redes sociais e sites"),("tarot","tiragem de tarot"),("ururu","foto do ururu + meditação"),
-                 ("temis","foto da temis + vídeo"),("malu","foto da malu + tópico do reddit"),
-                 ("ratazano","limpeza espiritual de 21 dias"),("custom","notificação por produto")]
-                if self.lang == "br" else
-                [("discounts","marketplace links with discounts"),("onsapurr","personalized notifications"),
-                 ("socials","my social networks and sites"),("tarot","tarot reading"),("ururu","ururu photo + guided meditation"),
-                 ("temis","temis photo + youtube video"),("malu","malu photo + reddit topic"),
-                 ("ratazano","21-day spiritual cleanse"),("custom","notification for a product")])
+        cmds = COMMANDS_BR if self.lang == "br" else COMMANDS_EN
         try:
             r = self.call("setMyCommands", commands=json.dumps([{"command": c, "description": d} for c, d in cmds]))
             print(f"{self.handle} setMyCommands: {r.get('ok')}", flush=True)
