@@ -12,12 +12,12 @@ COMMANDS_BR = [("descontos","links de marketplace com desconto"),("onsaronrona",
     ("onsinhaonline","minhas redes sociais e sites"),("tarot","tiragem de tarot"),("ururu","foto do ururu + meditação"),
     ("temis","foto da temis + vídeo"),("malu","foto da malu + tópico do reddit"),
     ("ratazano","limpeza espiritual de 21 dias"),("topicos","escolher tópicos de notificação"),
-    ("customizado","notificação por produto"),("tirar","remover produto")]
+    ("customizado","notificação por produto")]
 COMMANDS_EN = [("discounts","marketplace links with discounts"),("onsapurr","personalized notifications"),
     ("socials","my social networks and sites"),("tarot","tarot reading"),("ururu","ururu photo + guided meditation"),
     ("temis","temis photo + youtube video"),("malu","malu photo + reddit topic"),
     ("ratazano","21-day spiritual cleanse"),("topicos","choose notification topics"),
-    ("custom","notification for a product"),("remove","remove a product")]
+    ("custom","notification for a product")]
 WELCOME_PHOTO = os.path.join(os.path.dirname(__file__), "media", "onsa_pantera.jpg")  # /start photo (her 47714948)
 
 # CONTENT SLOTS - pending her (47808538). Fill file paths / text here when she sends them.
@@ -270,13 +270,13 @@ class Bot:
                  ("onsinhaonline","minhas redes sociais e sites"),("tarot","tiragem de tarot"),("ururu","foto do ururu + meditação"),
                  ("temis","foto da temis + vídeo"),("malu","foto da malu + tópico do reddit"),
                  ("ratazano","limpeza espiritual de 21 dias"),("topicos","escolher tópicos de notificação"),
-                 ("customizado","notificação por produto"),("tirar","remover produto")]
+                 ("customizado","notificação por produto")]
                 if self.lang == "br" else
                 [("discounts","marketplace links with discounts"),("onsapurr","personalized notifications"),
                  ("socials","my social networks and sites"),("tarot","tarot reading"),("ururu","ururu photo + guided meditation"),
                  ("temis","temis photo + youtube video"),("malu","malu photo + reddit topic"),
                  ("ratazano","21-day spiritual cleanse"),("topicos","choose notification topics"),
-                 ("custom","notification for a product"),("remove","remove a product")])
+                 ("custom","notification for a product")])
         try:
             r = self.call("setMyCommands", commands=json.dumps([{"command": c, "description": d} for c, d in cmds]))
             print(f"{self.handle} setMyCommands: {r.get('ok')}", flush=True)
