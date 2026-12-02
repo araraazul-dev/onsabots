@@ -44,6 +44,13 @@ def run_bot(handle, token):
         except Exception:
             b.offset = 0
         b._save(b.offset_file, b.offset)
+    cmds = (b.__class__.__dict__.get("COMMANDS_BR"), b.__class__.__dict__.get("COMMANDS_EN"))
+    from promo_agg.bot_hub import COMMANDS_BR, COMMANDS_EN
+    try:
+        r = b.call("setMyCommands", commands=json.dumps([{"command": c, "description": d} for c, d in (COMMANDS_BR if b.lang == "br" else COMMANDS_EN)]))
+        print(f"{handle} setMyCommands: {r.get('ok')}", flush=True)
+    except Exception as e:
+        print("setMyCommands error:", e, flush=True)
     print(f"{handle} polling from offset {b.offset}", flush=True)
     while True:
         try:
