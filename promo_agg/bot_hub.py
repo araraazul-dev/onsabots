@@ -301,7 +301,7 @@ class Bot:
     # /descontos: link de afiliado SEMPRE que o marketplace estiver ligado (flag AFF_ENABLED=amazon,shopee,...
     # + credencial do marketplace). Quem ainda nao esta ligado responde "em breve". Ver bot_texts DESCONTOS_*.
     AFF_STORES = {"amazon": ("amazon", "amazon_us", "amazon_uk"), "shopee": ("shopee",), "aliexpress": ("aliexpress",),
-                  "mercadolivre": ("mercadolivre",), "shein": ("shein",)}
+                  "shein": ("shein",), "etsy": ("etsy",)}
 
     def reply_desconto(self, chat, url):
         t = __import__("promo_agg.bot_texts", fromlist=["x"])

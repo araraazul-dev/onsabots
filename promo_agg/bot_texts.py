@@ -14,7 +14,7 @@ WELCOME_BR = """｡°✩˖ bem vindo ao bot da onsa ˖✩°｡
 
 esse bot também tem funcionalidades especiais:
 
-/descontos eu transformo links de marketplace (aliexpress, shopee, mercado livre, amazon, shein) em links com <b>desconto</b>, quando aplicável.
+/descontos eu transformo links de marketplace (aliexpress, shopee, amazon, shein) em links com <b>desconto</b>, quando aplicável.
 /onsaronrona você ativa <b>notificações</b> personalizadas, caso deixe canais e grupos silenciados
 /onsinhaonline eu te mando uma lista das minhas <b>redes sociais</b> e sites
 /tarot eu sorteio <b>cartas de tarot</b>
@@ -34,7 +34,7 @@ WELCOME_EN_DRAFT = """｡°✩˖ welcome to the onsa bot ˖✩°｡
 
 this bot also has special features:
 
-/discounts i turn marketplace links (aliexpress, shopee, mercado livre, amazon, shein) into <b>discount</b> links, when applicable.
+/discounts i turn marketplace links (aliexpress, amazon, shein, etsy) into <b>discount</b> links, when applicable.
 /onsapurr you activate personalized <b>notifications</b>, in case you keep the channels and groups silenced
 /socials i send you a list of my <b>social media</b> and websites
 /tarot i draw <b>tarot cards</b> for you
@@ -56,9 +56,9 @@ PLACEHOLDER_REPLY_BR = "em breve! 🐆"
 PLACEHOLDER_REPLY_EN_DRAFT = "coming soon! 🐆"
 
 # /descontos fallback when no converter is wired (Shopee API etc. pending) - my wording, flagged.
-DESCONTOS_PROMPT_BR = "me manda o link do produto (aliexpress, shopee, mercado livre, amazon ou shein) que eu tento gerar o desconto 🐆"
+DESCONTOS_PROMPT_BR = "me manda o link do produto (aliexpress, shopee, amazon ou shein) que eu tento gerar o desconto 🐆"
 DESCONTOS_UNAVAILABLE_BR = "em breve! 🐆"
-DESCONTOS_PROMPT_EN_DRAFT = "send me the product link (aliexpress, shopee, mercado livre, amazon or shein) and i'll try to generate the discount 🐆"
+DESCONTOS_PROMPT_EN_DRAFT = "send me the product link (aliexpress, amazon, shein or etsy) and i'll try to generate the discount 🐆"
 DESCONTOS_UNAVAILABLE_EN_DRAFT = "coming soon! 🐆"
 
 # ---- /customizado keyword subscriptions (48026073: menu option asks for a product; the person is
