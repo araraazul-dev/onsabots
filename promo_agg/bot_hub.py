@@ -294,7 +294,7 @@ class Bot:
             self.offset = 0
         cmds = COMMANDS_BR if self.lang == "br" else COMMANDS_EN
         try:
-            r = self.call("setMyCommands", commands=json.dumps([{"command": c, "description": d} for c, d in cmds]))
+            r = self.call("setMyCommands", commands=json.dumps([{"command": c, "description": "\u200b" + d} for c, d in cmds]))
             print(f"{self.handle} setMyCommands: {r.get('ok')}", flush=True)
         except Exception as e:
             print("setMyCommands error:", e, flush=True)
