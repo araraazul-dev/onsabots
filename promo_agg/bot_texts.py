@@ -16,7 +16,7 @@ esse bot também tem funcionalidades especiais:
 /descontos eu transformo links de marketplace (aliexpress, shopee, mercado livre, amazon) em links com <b>desconto</b>, quando aplicável.
 /onsaronrona você ativa <b>notificações</b> personalizadas, caso deixe canais e grupos silenciados
 /onsinhaonline eu te mando uma lista das minhas <b>redes sociais</b> e sites
-/tarot eu sorteio <b>cartas de tarot</b> pra ti
+/tarot eu sorteio <b>cartas de tarot</b>
 /ururu eu te mando uma foto do ururu e uma <b>meditação guiada</b>
 /temis eu te mando uma foto da temis e sugestão de <b>vídeo do youtube</b>
 /malu te mando uma foto da malu e um tópico interessante do <b>reddit</b>
