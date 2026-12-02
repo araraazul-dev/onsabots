@@ -100,6 +100,10 @@ class Bot:
                 self._save(self.pending_file, pending)
                 self.reply_desconto(chat, text)
                 return
+            if str(chat) in pending and text:
+                # /descontos aberto e a pessoa mandou algo que nao e link: pede o link, nao cai no /custom
+                self.call("sendMessage", chat_id=chat, text=txt("DESCONTOS_PROMPT"))
+                return
             subs = self._load(self.subs_file, {})
             entry = subs.get(str(chat))
             if isinstance(entry, dict) and entry.get("awaiting_keyword") and text and not text.startswith("http"):
@@ -128,6 +132,18 @@ class Bot:
         cmd = {"/discounts": "/descontos", "/onsapurr": "/onsaronrona", "/socials": "/onsinhaonline",
                "/custom": "/customizado", "/remove": "/tirar", "/1card": "/1carta", "/3cards": "/3cartas", "/7cards": "/7cartas", "/yesorno": "/simounao"}.get(cmd, cmd)
         arg = text[len(text.split()[0]):].strip()
+        # qualquer comando novo fecha esperas abertas (palavra-chave do /custom, topicos, link do /descontos):
+        # so o proprio /customizado, /topicos ou /descontos reabre a sua espera.
+        subs0 = self._load(self.subs_file, {})
+        e0 = subs0.get(str(chat))
+        if isinstance(e0, dict) and cmd not in ("/customizado", "/topicos") and (e0.get("awaiting_keyword") or e0.get("awaiting_topic")):
+            e0.pop("awaiting_keyword", None); e0.pop("awaiting_topic", None)
+            self._save(self.subs_file, subs0)
+        if cmd != "/descontos":
+            pend0 = self._load(self.pending_file, {})
+            if str(chat) in pend0:
+                del pend0[str(chat)]
+                self._save(self.pending_file, pend0)
         if cmd in ("/us", "/uk") and self.lang == "en":
             t = __import__("promo_agg.bot_texts", fromlist=["x"])
             subs = self._load(self.subs_file, {})
