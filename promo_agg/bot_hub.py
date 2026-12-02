@@ -11,13 +11,11 @@ HANDLES = {"onsinhabot": "br", "onsinhasbot": "en"}
 COMMANDS_BR = [("start","começar"),("descontos","links de marketplace com desconto"),("onsaronrona","notificações personalizadas"),
     ("onsinhaonline","minhas redes sociais e sites"),("tarot","tiragem de tarot"),("ururu","foto do ururu + meditação"),
     ("temis","foto da temis + vídeo"),("malu","foto da malu + tópico do reddit"),
-    ("ratazano","limpeza espiritual de 21 dias"),("topicos","escolher tópicos de notificação"),
-    ("custom","notificação por produto")]
+    ("ratazano","limpeza espiritual de 21 dias"),("custom","notificação por produto")]
 COMMANDS_EN = [("start","start"),("discounts","marketplace links with discounts"),("onsapurr","personalized notifications"),
     ("socials","my social networks and sites"),("tarot","tarot reading"),("ururu","ururu photo + guided meditation"),
     ("temis","temis photo + youtube video"),("malu","malu photo + reddit topic"),
-    ("ratazano","21-day spiritual cleanse"),("topicos","choose notification topics"),
-    ("custom","notification for a product")]
+    ("ratazano","21-day spiritual cleanse"),("custom","notification for a product")]
 WELCOME_PHOTO = os.path.join(os.path.dirname(__file__), "media", "onsa_pantera.jpg")  # /start photo (her 47714948)
 
 # CONTENT SLOTS - pending her (47808538). Fill file paths / text here when she sends them.
@@ -227,7 +225,7 @@ class Bot:
                 subs = self._load(self.subs_file, {})
                 self.entry(subs, chat)["mode"] = sub
                 self._save(self.subs_file, subs)
-                self.call("sendMessage", chat_id=chat, text=replies[sub])
+                self.call("sendMessage", chat_id=chat, text=replies[sub], parse_mode="HTML")
             else:
                 self.call("sendMessage", chat_id=chat, text=txt("ONSARONRONA_OPTIONS"), parse_mode="HTML")
 
