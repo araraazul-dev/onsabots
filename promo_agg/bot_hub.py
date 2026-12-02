@@ -95,14 +95,11 @@ class Bot:
         txt = lambda key: getattr(t, f"{key}_{L}")
         if not text.startswith("/"):
             pending = self._load(self.pending_file, {})
-            if str(chat) in pending and text.startswith("http"):
+            if str(chat) in pending and text:
+                # /descontos aberto: qualquer texto (link, dominio ou nome da loja) recebe a resposta do /descontos
                 del pending[str(chat)]
                 self._save(self.pending_file, pending)
                 self.reply_desconto(chat, text)
-                return
-            if str(chat) in pending and text:
-                # /descontos aberto e a pessoa mandou algo que nao e link: pede o link, nao cai no /custom
-                self.call("sendMessage", chat_id=chat, text=txt("DESCONTOS_PROMPT"))
                 return
             subs = self._load(self.subs_file, {})
             entry = subs.get(str(chat))
@@ -169,7 +166,7 @@ class Bot:
             else:
                 self.call("sendMessage", chat_id=chat, text=welcome, parse_mode="HTML")
         elif cmd == "/descontos":
-            if arg.startswith("http"):
+            if arg:
                 self.reply_desconto(chat, arg)
             else:
                 pending = self._load(self.pending_file, {})
@@ -308,6 +305,8 @@ class Bot:
         L = "BR" if self.lang == "br" else "EN_DRAFT"
         from .converter import ShopeeAPIConverter, AliExpressConverter, AmazonAssociatesConverter, StoreRouterConverter, ConverterUnavailable
         from .detector import detect_store
+        if not url.startswith("http") and " " not in url.strip() and "." in url:
+            url = "https://" + url.strip()
         store = detect_store(url)
         enabled = {x.strip() for x in os.environ.get("AFF_ENABLED", "").split(",") if x.strip()}
         on = lambda key: any(store in keys for name, keys in self.AFF_STORES.items() if name in enabled and key == name)
