@@ -97,7 +97,7 @@ _BODY_EN = "\n\n".join(["to receive them, telegram needs to be allowed to notify
     "🐆 thank you for trusting us"])
 ONSARONRONA_REPLY_BR = {k: f"pronto, tuas notificações estão ativas: {v} ✨\n\n" + _BODY_BR for k, v in
     {"single": "<b>uma por dia</b>", "regular": "<b>3~5 por dia</b>",
-     "all": "<b>todas</b>, inclusive as de posts silenciados nos grupos", "recap": "só nossos <b>resumos semanais</b>"}.items()}
+     "all": "<b>todas</b>, inclusive as de posts silenciados", "recap": "só nossos <b>resumos semanais</b>"}.items()}
 ONSARONRONA_REPLY_EN_DRAFT = {k: f"done, your notifications are on: {v} ✨\n\n" + _BODY_EN for k, v in
     {"single": "<b>one per day</b>", "regular": "<b>3~5 per day</b>",
-     "all": "<b>all of them</b>, including posts silenced in the groups", "recap": "only our <b>weekly recaps</b>"}.items()}
+     "all": "<b>all of them</b>, including silenced posts", "recap": "only our <b>weekly recaps</b>"}.items()}
