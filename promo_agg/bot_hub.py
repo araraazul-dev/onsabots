@@ -1,0 +1,222 @@
+"""Bot hub runner - long polling for @onsinhabot (BR) and @onsinhasbot (gringo).
+Spec: README "Bot (hub: welcome + commands)". Texts: bot_texts.py (BR exact, EN drafts pending her review).
+Content slots (photos/links of ururu, temis, malu, ratazano, onsinhaonline list) pending her - CONTENT below.
+Tokens come from the vault, passed as a file path: BOT_TOKEN_FILE env or argv[2]. Never in the repo.
+
+Run: python3 -m promo_agg.bot_hub onsinhabot /path/to/tokenfile
+"""
+import json, os, sys, time, urllib.parse, urllib.request
+
+HANDLES = {"onsinhabot": "br", "onsinhasbot": "en"}
+WELCOME_PHOTO = os.path.join(os.path.dirname(__file__), "media", "onsa_pantera.jpg")  # /start photo (her 47714948)
+
+# CONTENT SLOTS - pending her (47808538). Fill file paths / text here when she sends them.
+CONTENT = {
+    "ururu_photo": None, "ururu_meditation": None,   # 47655658: photo of ururu + guided meditation
+    "temis_photo": None, "temis_video": None,        # 47655658: photo of temis + YouTube suggestion
+    "malu_photo": None, "malu_topic": None,          # 47657210/47657711: reddit topic + photo of malu
+    "ratazano_text": None,                           # 47659650/47661152: 21-day spiritual cleanse
+    "onsinhaonline_list": None,                      # 47653098: her social networks and sites
+}
+
+DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
+
+# Per-topic notification prefs (her 47843425): /topicos toggles which topics the person gets notified about.
+TOPICS_BR = ["mercado","calçados","domésticos","farmácia","moda","pets","camping","carros","eletrônicos","viagens","unhas","makes","cosméticos","esotéricos","hobbies","serviços","livros","acessórios","esportes","grow","jardinagem"]
+TOPICS_EN = ["groceries","shoes","home","pharmacy","fashion","pets","camping","cars","tech","travel","nails","makeup","cosmetics","esoteric","hobbies","services","books","accessories","sports","grow","gardening"]
+
+class Bot:
+    def __init__(self, handle, token_file):
+        self.handle, self.lang = handle, HANDLES[handle]
+        self.token = open(token_file).read().strip()
+        self.api = f"https://api.telegram.org/bot{self.token}"
+        self.offset_file = os.path.join(DATA_DIR, f"{handle}_offset.txt")
+        self.subs_file = os.path.join(DATA_DIR, f"{handle}_subs.json")
+        self.pending_file = os.path.join(DATA_DIR, f"{handle}_pending_desconto.json")
+        os.makedirs(DATA_DIR, exist_ok=True)
+
+    # ---- API ----
+    def call(self, method, **params):
+        data = urllib.parse.urlencode(params).encode()
+        req = urllib.request.Request(f"{self.api}/{method}", data=data)
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read())
+
+    def send_photo(self, chat_id, path, caption=None, parse_mode=None):
+        boundary = "----pybot"
+        parts = []
+        def field(name, value):
+            parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"{name}\"\r\n\r\n{value}\r\n".encode())
+        field("chat_id", chat_id)
+        if caption:
+            field("caption", caption)
+        if parse_mode:
+            field("parse_mode", parse_mode)
+        photo = open(path, "rb").read()
+        parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"photo.jpg\"\r\nContent-Type: image/jpeg\r\n\r\n".encode() + photo + b"\r\n")
+        parts.append(f"--{boundary}--\r\n".encode())
+        req = urllib.request.Request(f"{self.api}/sendPhoto", data=b"".join(parts),
+                                     headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read())
+
+    # ---- state ----
+    def _load(self, path, default):
+        try:
+            return json.load(open(path))
+        except Exception:
+            return default
+
+    def _save(self, path, obj):
+        json.dump(obj, open(path, "w"))
+
+    # ---- handlers ----
+    def dispatch(self, msg):
+        chat = msg["chat"]["id"]
+        text = (msg.get("text") or "").strip()
+        t = __import__("promo_agg.bot_texts", fromlist=["x"])
+        L = "BR" if self.lang == "br" else "EN_DRAFT"
+        txt = lambda key: getattr(t, f"{key}_{L}")
+        if not text.startswith("/"):
+            pending = self._load(self.pending_file, {})
+            if str(chat) in pending and text.startswith("http"):
+                del pending[str(chat)]
+                self._save(self.pending_file, pending)
+                self.reply_desconto(chat, text)
+                return
+            subs = self._load(self.subs_file, {})
+            entry = subs.get(str(chat))
+            if isinstance(entry, dict) and entry.get("awaiting_topic"):
+                topics = TOPICS_BR if self.lang == "br" else TOPICS_EN
+                valid = {t.lower() for t in topics}
+                picked = [t.strip().lower() for t in text.split(",") if t.strip() and t.strip().lower() in valid]
+                if any(t in ("todos", "all") for t in text.lower().split(",")):
+                    picked = ["todos"]
+                entry["topics"] = picked
+                entry.pop("awaiting_topic", None)
+                self._save(self.subs_file, subs)
+                conf = ("anotado! tu vai receber notificação de: " + (", ".join(picked) if picked else "nenhum tópico")) if self.lang == "br" else ("done! you'll get notifications for: " + (", ".join(picked) if picked else "no topics"))
+                self.call("sendMessage", chat_id=chat, text=conf)
+            return
+        cmd = text.split()[0].split("@")[0].lower()
+        arg = text[len(text.split()[0]):].strip()
+        if cmd == "/start":
+            welcome = txt("WELCOME")
+            if os.path.exists(WELCOME_PHOTO):
+                # caption limit is 1024 chars; if the welcome text is longer, send photo then full text.
+                # parse_mode=HTML for the <s>quase</s> strikethrough (her 47876260); texts contain no other <>&
+                if len(welcome) <= 1024:
+                    self.send_photo(chat, WELCOME_PHOTO, welcome, parse_mode="HTML")
+                else:
+                    self.send_photo(chat, WELCOME_PHOTO)
+                    self.call("sendMessage", chat_id=chat, text=welcome, parse_mode="HTML")
+            else:
+                self.call("sendMessage", chat_id=chat, text=welcome, parse_mode="HTML")
+        elif cmd == "/descontos":
+            if arg.startswith("http"):
+                self.reply_desconto(chat, arg)
+            else:
+                pending = self._load(self.pending_file, {})
+                pending[str(chat)] = True
+                self._save(self.pending_file, pending)
+                self.call("sendMessage", chat_id=chat, text=txt("DESCONTOS_PROMPT"))
+        elif cmd == "/onsinhaonline":
+            self.reply_content(chat, "onsinhaonline_list")
+        elif cmd == "/ururu":
+            self.reply_content(chat, "ururu_photo", "ururu_meditation")
+        elif cmd == "/temis":
+            self.reply_content(chat, "temis_photo", "temis_video")
+        elif cmd == "/malu":
+            self.reply_content(chat, "malu_photo", "malu_topic")
+        elif cmd == "/ratazano":
+            self.reply_content(chat, "ratazano_text")
+        elif cmd == "/topicos":
+            subs = self._load(self.subs_file, {})
+            prefs = subs.get(str(chat), {}).get("topics") if isinstance(subs.get(str(chat)), dict) else None
+            topics = TOPICS_BR if self.lang == "br" else TOPICS_EN
+            if not arg:
+                subs.setdefault(str(chat), {})["awaiting_topic"] = True
+                self._save(self.subs_file, subs)
+                chosen = ", ".join(prefs) if prefs else ("nenhum" if self.lang == "br" else "none")
+                msg = ("escolhe os tópicos que tu quer receber notificação, separados por vírgula (ou 'todos' pra receber de todos). agora tu tá com: " + chosen + "\n\n" + ", ".join(topics)) if self.lang == "br" else ("pick the topics you want notifications for, comma-separated (or 'all' for every topic). right now you have: " + chosen + "\n\n" + ", ".join(topics))
+                self.call("sendMessage", chat_id=chat, text=msg)
+            else:
+                picked = [t.strip().lower() for t in arg.split(",") if t.strip()]
+                valid = {t.lower() for t in topics}
+                if any(t in ("todos", "all") for t in picked):
+                    picked = ["todos"]
+                else:
+                    picked = [t for t in picked if t in valid]
+                entry = subs.setdefault(str(chat), {})
+                entry["topics"] = picked
+                entry.pop("awaiting_topic", None)
+                self._save(self.subs_file, subs)
+                conf = ("anotado! tu vai receber notificação de: " + (", ".join(picked) if picked else "nenhum tópico")) if self.lang == "br" else ("done! you'll get notifications for: " + (", ".join(picked) if picked else "no topics"))
+                self.call("sendMessage", chat_id=chat, text=conf)
+        elif cmd == "/onsaronrona":
+            sub = arg.lower()
+            replies = txt("ONSARONRONA_REPLY")
+            if sub in replies:
+                subs = self._load(self.subs_file, {})
+                subs[str(chat)] = sub
+                self._save(self.subs_file, subs)
+                self.call("sendMessage", chat_id=chat, text=replies[sub])
+            else:
+                self.call("sendMessage", chat_id=chat, text=txt("ONSARONRONA_OPTIONS"))
+
+    def reply_content(self, chat, *keys):
+        t = __import__("promo_agg.bot_texts", fromlist=["x"])
+        L = "BR" if self.lang == "br" else "EN_DRAFT"
+        if any(CONTENT.get(k) for k in keys):
+            for k in keys:
+                v = CONTENT.get(k)
+                if not v:
+                    continue
+                if k.endswith("_photo") and os.path.exists(v):
+                    self.send_photo(chat, v)
+                else:
+                    self.call("sendMessage", chat_id=chat, text=v)
+        else:
+            self.call("sendMessage", chat_id=chat, text=getattr(t, f"PLACEHOLDER_REPLY_{L}"))
+
+    def reply_desconto(self, chat, url):
+        t = __import__("promo_agg.bot_texts", fromlist=["x"])
+        L = "BR" if self.lang == "br" else "EN_DRAFT"
+        from .converter import ChainConverter, ShopeeAPIConverter, AliExpressConverter, AmazonAssociatesConverter, StoreRouterConverter, ConverterUnavailable
+        from .detector import detect_store
+        store = detect_store(url)
+        conv = StoreRouterConverter({"shopee": ShopeeAPIConverter(), "aliexpress": AliExpressConverter(), "amazon": AmazonAssociatesConverter(region=self.lang)})
+        reply = None
+        if store:
+            try:
+                reply = conv.convert(store, url)
+            except ConverterUnavailable:
+                reply = None
+        self.call("sendMessage", chat_id=chat, text=reply or getattr(t, f"DESCONTOS_UNAVAILABLE_{L}"))
+
+    def run(self):
+        try:
+            self.offset = int(open(self.offset_file).read().strip())
+        except Exception:
+            self.offset = 0
+        print(f"{self.handle} polling from offset {self.offset}", flush=True)
+        while True:
+            try:
+                r = self.call("getUpdates", offset=self.offset, timeout=30, allowed_updates='["message"]')
+                for upd in r.get("result", []):
+                    self.offset = upd["update_id"] + 1
+                    self._save(self.offset_file, self.offset)
+                    msg = upd.get("message")
+                    if msg and msg.get("chat", {}).get("type") == "private":
+                        try:
+                            self.dispatch(msg)
+                        except Exception as e:
+                            print("handler error:", e, flush=True)
+            except Exception as e:
+                print("poll error:", e, flush=True)
+                time.sleep(5)
+
+if __name__ == "__main__":
+    handle = sys.argv[1]
+    token_file = sys.argv[2] if len(sys.argv) > 2 else os.environ["BOT_TOKEN_FILE"]
+    Bot(handle, token_file).run()
