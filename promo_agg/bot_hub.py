@@ -147,7 +147,6 @@ class Bot:
                     self.call("sendMessage", chat_id=chat, text=welcome, parse_mode="HTML")
             else:
                 self.call("sendMessage", chat_id=chat, text=welcome, parse_mode="HTML")
-            self.ask_region_if_needed(chat)
         elif cmd == "/descontos":
             if arg.startswith("http"):
                 self.reply_desconto(chat, arg)
@@ -247,6 +246,7 @@ class Bot:
                 self.ask_region_if_needed(chat)
             else:
                 self.call("sendMessage", chat_id=chat, text=txt("ONSARONRONA_OPTIONS"), parse_mode="HTML")
+                self.ask_region_if_needed(chat)
 
     def ask_region_if_needed(self, chat):
         if self.lang != "en":
