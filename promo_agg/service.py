@@ -82,6 +82,13 @@ def keep_alive(url):
             print("self-ping failed:", e, flush=True)
 
 if __name__ == "__main__":
+    from promo_agg import state_sync
+    try:
+        state_sync.restore()
+    except Exception as e:
+        print("state_sync restore error:", e, flush=True)
+    if state_sync.enabled():
+        threading.Thread(target=state_sync.loop, daemon=True).start()
     t_br = os.environ["BOT_TOKEN_BR"]
     t_en = os.environ["BOT_TOKEN_EN"]
     threading.Thread(target=run_bot, args=("onsinhabot", t_br), daemon=True).start()
