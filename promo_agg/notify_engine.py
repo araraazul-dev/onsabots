@@ -23,7 +23,8 @@ CONFIG_FILE = os.path.join(os.path.dirname(__file__), "data", "notify_config.jso
 DEFAULT_CONFIG = {"peak_windows": [["12:00", "14:00"], ["18:00", "21:00"]],
                   "reaction_emoji": "🔥",          # reacao dela = post "nao silenciado" (48934402). So conta em post dos grupos vigiados
                   "authorized_reactors": [HER_ID], # ids que podem marcar (ela e quem ela definir)
-                  "regular_daily_safety_cap": 8}   # trava de seguranca por pessoa/dia (ela mira 3-5)
+                  "regular_daily_safety_cap": 8,
+                  "test_recipients": [HER_ID]}  # em dry-run so estes recebem DM de verdade   # trava de seguranca por pessoa/dia (ela mira 3-5)
 
 def config():
     c = dict(DEFAULT_CONFIG)
@@ -108,7 +109,7 @@ def message_text(lang, post):
     snippet = re.sub(r"\s+", " ", post["text"]).strip()[:220]
     topic = post["topic"] or ""
     head = ("novo post" if lang == "br" else "new post") + (f" em #{topic}" if topic else "")
-    return f"{head}\n{snippet}\n{post['link']}".strip()
+    return "\n".join(x for x in (head, snippet, post["link"]) if x)
 
 def handle_group_post(bot, msg):
     info = post_info(bot.handle, msg)
@@ -150,7 +151,7 @@ def handle_group_post(bot, msg):
         if not why.startswith("palavra"):
             counts[key] = counts.get(key, 0) + 1
         delivered = False
-        if live or int(uid) == HER_ID:
+        if live or int(uid) in config().get("test_recipients", [HER_ID]):
             try:
                 bot.call("sendMessage", chat_id=int(uid), text=message_text(bot.lang, info), disable_web_page_preview="true")
                 delivered = True
@@ -179,9 +180,12 @@ def handle_reaction(bot, rx):
     key = f"{chat_id}:{rx['message_id']}"
     post = state.get("posts", {}).get(key)
     log = _load(LOG_FILE, [])
-    if not post:
-        log.append({"t": datetime.utcnow().isoformat(timespec="seconds"), "bot": bot.handle, "motivo": "reacao em post nao visto pelo bot", "post": key})
-        _save(LOG_FILE, log[-500:]); return
+    if not post:  # post anterior ao boot: sem texto/topico, notifica so com o link (sem efeito colateral no grupo)
+        region, tz = WATCH[bot.handle][chat_id]
+        cid = str(chat_id)[4:]
+        post = {"region": region, "tz": tz, "text": "", "topic": None, "link": f"https://t.me/c/{cid}/{rx['message_id']}"}
+        log.append({"t": datetime.utcnow().isoformat(timespec="seconds"), "bot": bot.handle,
+                    "motivo": "reacao em post nao visto: segue so com link", "post": key})
     marked = state.setdefault("marked", {})
     if key in marked:  # ja notificado por essa marcacao
         return
@@ -205,7 +209,7 @@ def handle_reaction(bot, rx):
             continue
         counts[ckey] = counts.get(ckey, 0) + 1
         delivered = False
-        if live or int(u) == HER_ID:
+        if live or int(u) in cfg.get("test_recipients", [HER_ID]):
             try:
                 bot.call("sendMessage", chat_id=int(u), text=message_text(bot.lang, post), disable_web_page_preview="true")
                 delivered = True
