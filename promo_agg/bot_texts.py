@@ -83,3 +83,21 @@ TAROT_YESNO_EN_DRAFT = {True: "the answer leans YES ✨", False: "the answer lea
 # regiao do bot EN (48925282): rascunho meu, aguardando ok dela
 REGION_ASK_EN_DRAFT = "where are you? pick one so you only get deals from your group:\n/us united states 🇺🇸\n/uk united kingdom 🇬🇧"
 REGION_SET_EN_DRAFT = {"US": "done, you'll get notifications from the us group 🇺🇸", "UK": "done, you'll get notifications from the uk group 🇬🇧"}
+
+# confirmacao de modo: texto dela (49068453) com linha em branco entre paragrafos (49070304); 1a linha varia
+_BODY_BR = "\n\n".join(["para recebe-las, o telegram precisa ter autorização para te notificar:",
+    "certifique-se que o telegram está autorizado a te enviar notificações nas configurações do seu celular.",
+    "caso as notificações estejam desativadas pelo próprio telegram, clique em \"adicionar exceção\" e selecione nosso bot.",
+    "não enviaremos mensagens indesejadas, spam, nada que você não tenha solicitado.",
+    "🐆 obrigada pela confiança"])
+_BODY_EN = "\n\n".join(["to receive them, telegram needs to be allowed to notify you:",
+    "make sure telegram is allowed to send you notifications in your phone settings.",
+    "if notifications are turned off by telegram itself, tap \"add exception\" and select our bot.",
+    "we won't send unwanted messages, spam, nothing you didn't ask for.",
+    "🐆 thank you for trusting us"])
+ONSARONRONA_REPLY_BR = {k: f"pronto, tuas notificações estão ativas: {v} ✨\n\n" + _BODY_BR for k, v in
+    {"single": "<b>uma por dia</b>", "regular": "<b>3~5 por dia</b>",
+     "all": "<b>todas</b>, inclusive as de posts silenciados nos grupos", "recap": "só nossos <b>resumos semanais</b>"}.items()}
+ONSARONRONA_REPLY_EN_DRAFT = {k: f"done, your notifications are on: {v} ✨\n\n" + _BODY_EN for k, v in
+    {"single": "<b>one per day</b>", "regular": "<b>3~5 per day</b>",
+     "all": "<b>all of them</b>, including posts silenced in the groups", "recap": "only our <b>weekly recaps</b>"}.items()}
