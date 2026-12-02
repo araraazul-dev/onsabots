@@ -9,12 +9,12 @@ import json, os, sys, time, urllib.parse, urllib.request
 
 HANDLES = {"onsinhabot": "br", "onsinhasbot": "en"}
 COMMANDS_BR = [("descontos","links de marketplace com desconto"),("onsaronrona","notificações personalizadas"),
-    ("onsinhaonline","minhas redes sociais e sites"),("ururu","foto do ururu + meditação"),
+    ("onsinhaonline","minhas redes sociais e sites"),("tarot","tiragem de tarot"),("ururu","foto do ururu + meditação"),
     ("temis","foto da temis + vídeo"),("malu","foto da malu + tópico do reddit"),
     ("ratazano","limpeza espiritual de 21 dias"),("topicos","escolher tópicos de notificação"),
     ("customizado","notificação por produto"),("tirar","remover produto"),("tarot","tiragem de tarot")]
 COMMANDS_EN = [("discounts","marketplace links with discounts"),("onsapurr","personalized notifications"),
-    ("socials","my social networks and sites"),("ururu","ururu photo + guided meditation"),
+    ("socials","my social networks and sites"),("tarot","tarot reading"),("ururu","ururu photo + guided meditation"),
     ("temis","temis photo + youtube video"),("malu","malu photo + reddit topic"),
     ("ratazano","21-day spiritual cleanse"),("topicos","choose notification topics"),
     ("custom","notification for a product"),("remove","remove a product"),("tarot","tarot reading")]
@@ -261,16 +261,16 @@ class Bot:
         except Exception:
             self.offset = 0
         cmds = ([("descontos","links de marketplace com desconto"),("onsaronrona","notificações personalizadas"),
-                 ("onsinhaonline","minhas redes sociais e sites"),("ururu","foto do ururu + meditação"),
+                 ("onsinhaonline","minhas redes sociais e sites"),("tarot","tiragem de tarot"),("ururu","foto do ururu + meditação"),
                  ("temis","foto da temis + vídeo"),("malu","foto da malu + tópico do reddit"),
                  ("ratazano","limpeza espiritual de 21 dias"),("topicos","escolher tópicos de notificação"),
-                 ("customizado","notificação por produto"),("tirar","remover produto"),("tarot","tiragem de tarot")]
+                 ("customizado","notificação por produto"),("tirar","remover produto")]
                 if self.lang == "br" else
                 [("discounts","marketplace links with discounts"),("onsapurr","personalized notifications"),
-                 ("socials","my social networks and sites"),("ururu","ururu photo + guided meditation"),
+                 ("socials","my social networks and sites"),("tarot","tarot reading"),("ururu","ururu photo + guided meditation"),
                  ("temis","temis photo + youtube video"),("malu","malu photo + reddit topic"),
                  ("ratazano","21-day spiritual cleanse"),("topicos","choose notification topics"),
-                 ("custom","notification for a product"),("remove","remove a product"),("tarot","tarot reading")])
+                 ("custom","notification for a product"),("remove","remove a product")])
         try:
             r = self.call("setMyCommands", commands=json.dumps([{"command": c, "description": d} for c, d in cmds]))
             print(f"{self.handle} setMyCommands: {r.get('ok')}", flush=True)

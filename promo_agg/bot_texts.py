@@ -16,6 +16,7 @@ esse bot também tem funcionalidades especiais:
 /descontos eu transformo links de marketplace (aliexpress, shopee, mercado livre, amazon) em links com <b>desconto</b>, quando aplicável.
 /onsaronrona você ativa <b>notificações</b> personalizadas, caso deixe canais e grupos silenciados
 /onsinhaonline eu te mando uma lista das minhas <b>redes sociais</b> e sites
+/tarot eu sorteio <b>cartas de tarot</b> pra ti
 /ururu eu te mando uma foto do ururu e uma <b>meditação guiada</b>
 /temis eu te mando uma foto da temis e sugestão de <b>vídeo do youtube</b>
 /malu te mando uma foto da malu e um tópico interessante do <b>reddit</b>
@@ -35,6 +36,7 @@ this bot also has special features:
 /discounts I turn marketplace links (aliexpress, shopee, mercado livre, amazon) into <b>discount</b> links, when applicable.
 /onsapurr you activate personalized <b>notifications</b>, in case you keep the channels and groups silenced
 /socials I send you a list of my <b>social media</b> and websites
+/tarot I draw <b>tarot cards</b> for you
 /ururu I send you a photo of ururu and a <b>guided meditation</b>
 /temis I send you a photo of temis and a <b>youtube video</b> suggestion
 /malu I send you a photo of malu and an interesting <b>reddit</b> topic
