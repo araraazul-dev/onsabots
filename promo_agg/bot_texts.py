@@ -47,7 +47,7 @@ this bot also has special features:
 ONSARONRONA_OPTIONS_BR = '<b>/single</b> vc recebe uma <b>notificação por dia</b>\n<b>/regular</b> vc recebe <b>3~5 notificações por dia</b>\n<b>/all</b> vc recebe <b>todas as notificações</b>, inclusive as de posts silenciados nos grupos\n<b>/recap</b> vc recebe nossos <b>resumos semanais</b>\n<b>/custom</b> vc escolhe um <b>produto</b> e recebe notificação quando ele aparecer'
 ONSARONRONA_REPLY_BR = {"single": "pronto, tuas notificações tão ativas: <b>uma por dia</b> ✨", "all": "pronto, tuas notificações tão ativas: <b>todas</b>, inclusive as de posts silenciados nos grupos ✨", "regular": "pronto, tuas notificações tão ativas: <b>3~5 por dia</b> ✨", "recap": "pronto, tuas notificações tão ativas: só nossos <b>resumos semanais</b> ✨"}
 # EN DRAFTS pending her review
-ONSARONRONA_OPTIONS_EN_DRAFT = "<b>/single</b> you get only <b>one notification per day</b>\n<b>/regular</b> you get <b>3~5 notifications per day</b>\n<b>/all</b> you get <b>all notifications</b>, including posts silenced in the groups\n<b>/recap</b> you get only our <b>weekly recaps</b>\n<b>/custom</b> you pick a <b>product</b> and get a notification when it shows up"
+ONSARONRONA_OPTIONS_EN_DRAFT = '<b>/single</b> you get one <b>notification per day</b>\n<b>/regular</b> you get <b>3~5 notifications per day</b>\n<b>/all</b> you get <b>all notifications</b>, including posts silenced in the groups\n<b>/recap</b> you get our <b>weekly recaps</b>\n<b>/custom</b> you pick a <b>product</b> and get a notification when it shows up'
 ONSARONRONA_REPLY_EN_DRAFT = {"single": "done, your notifications are on: <b>one per day</b> ✨", "all": "done, your notifications are on: <b>all of them</b>, including posts silenced in the groups ✨", "regular": "done, your notifications are on: <b>3~5 per day</b> ✨", "recap": "done, your notifications are on: only our <b>weekly recaps</b> ✨"}
 
 # ---- placeholders (content pending her, 47808538: photos/links of ururu, temis, malu owed "por hora") ----
@@ -64,13 +64,13 @@ DESCONTOS_UNAVAILABLE_EN_DRAFT = "I can't generate a discount for that link yet 
 # ---- /customizado keyword subscriptions (48026073: menu option asks for a product; the person is
 # subscribed to that keyword. My wording in her style - PENDING her review) ----
 CUSTOMIZADO_ASK_BR = 'digite a palavra chave do produto\n\nexemplo: shampoo\n\n🐆'
-CUSTOMIZADO_ASK_EN_DRAFT = "now send me which product you're interested in"
+CUSTOMIZADO_ASK_EN_DRAFT = 'type the product keyword\n\nexample: shampoo\n\n🐆'
 CUSTOMIZADO_OK_BR = 'anotado! eu te aviso quando aparecer <b>{kw}</b>\n\npara cancelar, me envie /tirar {kw}\n\n🐆'
-CUSTOMIZADO_OK_EN_DRAFT = "got it! I'll let you know when <b>{kw}</b> shows up 🐆\nto stop, just send /remove {kw}"
+CUSTOMIZADO_OK_EN_DRAFT = "got it! i'll let you know when <b>{kw}</b> shows up\n\nto cancel, send me /remove {kw}\n\n🐆"
 CUSTOMIZADO_REMOVED_BR = "pronto, tirei <b>{kw}</b> ✨"
 CUSTOMIZADO_REMOVED_EN_DRAFT = "done, removed <b>{kw}</b> ✨"
 CUSTOMIZADO_NONE_BR = "você não está inscrita nesse produto 🐆"
-CUSTOMIZADO_NONE_EN_DRAFT = "you weren't subscribed to that product 🐆"
+CUSTOMIZADO_NONE_EN_DRAFT = "you're not subscribed to that product 🐆"
 
 # ---- /tarot (48278825; my drafts in her style - PENDING her review; reversed cards pending her ok) ----
 TAROT_MENU_BR = "/1carta\n/3cartas\n/7cartas\n/simounao"
@@ -91,7 +91,7 @@ _BODY_BR = "\n\n".join(["para recebê-las, o telegram precisa ter autorização 
     "não enviaremos mensagens indesejadas, spam, nada que você não tenha solicitado.",
     "🐆 obrigada pela confiança"])
 _BODY_EN = "\n\n".join(["to receive them, telegram needs to be allowed to notify you:",
-    "make sure telegram is allowed to send you notifications in your phone settings.",
+    "in your phone settings, make sure telegram is allowed to send you notifications.",
     "if notifications are turned off by telegram itself, tap \"add exception\" and select our bot.",
     "we won't send unwanted messages, spam, nothing you didn't ask for.",
     "🐆 thank you for trusting us"])

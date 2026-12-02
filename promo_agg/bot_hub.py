@@ -133,7 +133,12 @@ class Bot:
             subs = self._load(self.subs_file, {})
             self.entry(subs, chat)["region"] = cmd[1:].upper()
             self._save(self.subs_file, subs)
+            e = self.entry(subs, chat)
+            go = e.pop("after_region", None)
+            self._save(self.subs_file, subs)
             self.call("sendMessage", chat_id=chat, text=t.REGION_SET_EN_DRAFT[cmd[1:].upper()])
+            if go:
+                self.call("sendMessage", chat_id=chat, text=txt("ONSARONRONA_OPTIONS"), parse_mode="HTML")
             return
         if cmd == "/start":
             welcome = txt("WELCOME")
@@ -245,8 +250,13 @@ class Bot:
                 self.call("sendMessage", chat_id=chat, text=replies[sub], parse_mode="HTML")
                 self.ask_region_if_needed(chat)
             else:
-                self.call("sendMessage", chat_id=chat, text=txt("ONSARONRONA_OPTIONS"), parse_mode="HTML")
-                self.ask_region_if_needed(chat)
+                if self.lang == "en" and not self.entry(self._load(self.subs_file, {}), chat).get("region"):
+                    subs = self._load(self.subs_file, {})
+                    self.entry(subs, chat)["after_region"] = True
+                    self._save(self.subs_file, subs)
+                    self.ask_region_if_needed(chat)
+                else:
+                    self.call("sendMessage", chat_id=chat, text=txt("ONSARONRONA_OPTIONS"), parse_mode="HTML")
 
     def ask_region_if_needed(self, chat):
         if self.lang != "en":
