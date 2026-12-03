@@ -65,7 +65,13 @@ def run_bot(handle, token):
                     except Exception as e:
                         print("notify_engine reaction error:", e, flush=True)
                 msg = upd.get("message")
-                if msg and msg.get("chat", {}).get("type") in ("supergroup", "group"):
+                if msg and msg.get("chat", {}).get("type") in ("supergroup", "group") and _group_command(b, msg):
+                    # comando explicito "/cmd@bot" em grupo: so comandos de conteudo (sem inscricao/notificacao)
+                    try:
+                        b.dispatch(msg)
+                    except Exception as e:
+                        print("group handler error:", e, flush=True)
+                elif msg and msg.get("chat", {}).get("type") in ("supergroup", "group"):
                     try:
                         from promo_agg import notify_engine
                         notify_engine.handle_group_post(b, msg)
@@ -79,6 +85,20 @@ def run_bot(handle, token):
         except Exception as e:
             print("poll error:", e, flush=True)
             time.sleep(5)
+
+GROUP_CMDS = {"/start", "/tarot", "/1carta", "/3cartas", "/7cartas", "/simounao", "/1card", "/3cards", "/7cards", "/yesorno",
+              "/ururu", "/temis", "/malu", "/ratazano", "/onsinhaonline", "/socials"}
+
+def _group_command(b, msg):
+    """Em grupo so responde a comando de conteudo enderecado a ESTE bot (/cmd@handle); nada de inscricao/notificacao."""
+    text = (msg.get("text") or "").strip()
+    if not text.startswith("/"):
+        return False
+    first = text.split()[0].lower()
+    if "@" not in first:
+        return False
+    cmd, _, who = first.partition("@")
+    return who == b.handle.lower() and cmd in GROUP_CMDS
 
 class Health(BaseHTTPRequestHandler):
     def do_GET(self):
