@@ -8,11 +8,14 @@ Run: python3 -m promo_agg.bot_hub onsinhabot /path/to/tokenfile
 import json, os, sys, time, urllib.parse, urllib.request
 
 HANDLES = {"onsinhabot": "br", "onsinhasbot": "en"}
-COMMANDS_BR = [("start","começar"),("onsaronrona","notificações personalizadas"),
+DESCONTOS_ON = os.environ.get("DESCONTOS_ON") == "1"
+_DB = [("descontos","links de marketplace com desconto")] if DESCONTOS_ON else []
+_DE = [("discounts","marketplace links with discounts")] if DESCONTOS_ON else []
+COMMANDS_BR = [("start","começar")] + _DB + [("onsaronrona","notificações personalizadas"),
     ("onsinhaonline","minhas redes sociais e sites"),("tarot","tiragem de tarot"),("ururu","foto do ururu + meditação"),
     ("temis","foto da temis + vídeo"),("malu","foto da malu + tópico do reddit"),
     ("ratazano","limpeza espiritual de 21 dias")]
-COMMANDS_EN = [("start","start"),("onsapurr","personalized notifications"),
+COMMANDS_EN = [("start","start")] + _DE + [("onsapurr","personalized notifications"),
     ("socials","my social networks and sites"),("tarot","tarot reading"),("ururu","ururu photo + guided meditation"),
     ("temis","temis photo + youtube video"),("malu","malu photo + reddit topic"),
     ("ratazano","21-day spiritual cleanse")]
@@ -165,8 +168,18 @@ class Bot:
                     self.call("sendMessage", chat_id=chat, text=welcome, parse_mode="HTML")
             else:
                 self.call("sendMessage", chat_id=chat, text=welcome, parse_mode="HTML")
+        elif cmd == "/descontos" and not DESCONTOS_ON:
+            pass  # desativado (pedido dela 51985417/51985891). Religar: env DESCONTOS_ON=1 no Render + redeploy
         elif cmd == "/descontos":
-            pass  # comando removido (pedido dela 51985417); codigo do fluxo mantido abaixo (reply_desconto) p/ reativar
+            if not os.environ.get("AFF_ENABLED", "").strip():
+                self.call("sendMessage", chat_id=chat, text=txt("DESCONTOS_UNAVAILABLE"))
+            elif arg:
+                self.reply_desconto(chat, arg)
+            else:
+                pending = self._load(self.pending_file, {})
+                pending[str(chat)] = True
+                self._save(self.pending_file, pending)
+                self.call("sendMessage", chat_id=chat, text=txt("DESCONTOS_PROMPT"))
         elif cmd == "/onsinhaonline":
             self.reply_content(chat, "onsinhaonline_list")
         elif cmd == "/ururu":

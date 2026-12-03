@@ -41,6 +41,25 @@ this bot also has special features:
 /malu i send you a photo of malu and an interesting <b>reddit</b> topic
 /ratazano i send you a 21 day <b>spiritual cleanse</b>"""
 
+# ---- toggles reversiveis (pedido dela 51985891 / 51986352: "so desativa", "dps a gnt volta") ----
+# Religar: no Render, env DESCONTOS_ON=1 (comando /descontos + linha no /start + menu) e/ou WELCOME_HANDLES_ON=1 (linhas com @ no /start); redeploy.
+import os as _os
+DESCONTOS_ON = _os.environ.get("DESCONTOS_ON") == "1"
+WELCOME_HANDLES_ON = _os.environ.get("WELCOME_HANDLES_ON") == "1"
+WELCOME_BR_FULL, WELCOME_EN_FULL = WELCOME_BR, WELCOME_EN_DRAFT   # textos originais com @ (sem /descontos)
+_DBR = '/descontos eu transformo links de marketplace (aliexpress, shopee, mercado livre, amazon, shein) em links com <b>desconto</b>, quando aplicável.'
+_DEN = '/discounts i turn marketplace links (aliexpress, amazon, shein, etsy) into <b>discount</b> links, when applicable.'
+def _build(full, dline):
+    t = full
+    if not WELCOME_HANDLES_ON:
+        t = "\n".join(l for l in t.split("\n") if not l.startswith("@"))
+        t = t.replace("\n\n\n", "\n\n")
+    if DESCONTOS_ON:
+        t = t.replace("funcionalidades especiais:\n\n", "funcionalidades especiais:\n\n" + dline + "\n").replace("special features:\n\n", "special features:\n\n" + dline + "\n")
+    return t
+WELCOME_BR = _build(WELCOME_BR_FULL, _DBR)
+WELCOME_EN_DRAFT = _build(WELCOME_EN_FULL, _DEN)
+
 # ---- /onsaronrona (exact texts, 47737101/47738685; delivered by the bot in the person's DM, 47739008) ----
 ONSARONRONA_OPTIONS_BR = '<b>/single</b> vc recebe uma <b>notificação por dia</b>\n<b>/regular</b> vc recebe <b>3~5 notificações por dia</b>\n<b>/all</b> vc recebe <b>todas as notificações</b>, inclusive as de posts silenciados nos grupos\n<b>/recap</b> vc recebe nossos <b>resumos semanais</b>\n<b>/custom</b> vc escolhe um <b>produto</b> e recebe notificação quando ele aparecer'
 ONSARONRONA_REPLY_BR = {"single": "pronto, tuas notificações tão ativas: <b>uma por dia</b> ✨", "all": "pronto, tuas notificações tão ativas: <b>todas</b>, inclusive as de posts silenciados nos grupos ✨", "regular": "pronto, tuas notificações tão ativas: <b>3~5 por dia</b> ✨", "recap": "pronto, tuas notificações tão ativas: só nossos <b>resumos semanais</b> ✨"}
