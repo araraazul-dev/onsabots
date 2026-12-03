@@ -191,7 +191,11 @@ class Bot:
         elif cmd == "/ratazano":
             self.reply_content(chat, "ratazano_text")
         elif cmd == "/tarot":
-            self.call("sendMessage", chat_id=chat, text=txt("TAROT_MENU"), parse_mode="HTML")
+            menu = txt("TAROT_MENU")
+            if getattr(self, "group_mode", False):
+                # em grupo o comando precisa do @bot (varios bots no grupo): /1carta -> /1carta@onsinhabot
+                menu = "\n".join(l + "@" + self.handle if l.startswith("/") else l for l in menu.split("\n"))
+            self.call("sendMessage", chat_id=chat, text=menu, parse_mode="HTML")
         elif cmd in ("/1carta", "/3cartas", "/7cartas", "/simounao"):
             from .tarot import draw, image_path
             n = {"/1carta": 1, "/3cartas": 3, "/7cartas": 7, "/simounao": 1}[cmd]

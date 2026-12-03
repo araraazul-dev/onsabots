@@ -68,9 +68,12 @@ def run_bot(handle, token):
                 if msg and msg.get("chat", {}).get("type") in ("supergroup", "group") and _group_command(b, msg):
                     # comando explicito "/cmd@bot" em grupo: so comandos de conteudo (sem inscricao/notificacao)
                     try:
+                        b.group_mode = True
                         b.dispatch(msg)
                     except Exception as e:
                         print("group handler error:", e, flush=True)
+                    finally:
+                        b.group_mode = False
                 elif msg and msg.get("chat", {}).get("type") in ("supergroup", "group"):
                     try:
                         from promo_agg import notify_engine
