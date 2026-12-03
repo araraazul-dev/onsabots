@@ -14,7 +14,6 @@ WELCOME_BR = """｡°✩˖ bem vindo ao bot da onsa ˖✩°｡
 
 esse bot também tem funcionalidades especiais:
 
-/descontos eu transformo links de marketplace (aliexpress, shopee, mercado livre, amazon, shein) em links com <b>desconto</b>, quando aplicável.
 /onsaronrona você ativa <b>notificações</b> personalizadas, caso deixe canais e grupos silenciados
 /onsinhaonline eu te mando uma lista das minhas <b>redes sociais</b> e sites
 /tarot eu sorteio <b>cartas de tarot</b>
@@ -34,7 +33,6 @@ WELCOME_EN_DRAFT = """｡°✩˖ welcome to the onsa bot ˖✩°｡
 
 this bot also has special features:
 
-/discounts i turn marketplace links (aliexpress, amazon, shein, etsy) into <b>discount</b> links, when applicable.
 /onsapurr you activate personalized <b>notifications</b>, in case you keep the channels and groups silenced
 /socials i send you a list of my <b>social media</b> and websites
 /tarot i draw <b>tarot cards</b> for you

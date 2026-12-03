@@ -8,11 +8,11 @@ Run: python3 -m promo_agg.bot_hub onsinhabot /path/to/tokenfile
 import json, os, sys, time, urllib.parse, urllib.request
 
 HANDLES = {"onsinhabot": "br", "onsinhasbot": "en"}
-COMMANDS_BR = [("start","começar"),("descontos","links de marketplace com desconto"),("onsaronrona","notificações personalizadas"),
+COMMANDS_BR = [("start","começar"),("onsaronrona","notificações personalizadas"),
     ("onsinhaonline","minhas redes sociais e sites"),("tarot","tiragem de tarot"),("ururu","foto do ururu + meditação"),
     ("temis","foto da temis + vídeo"),("malu","foto da malu + tópico do reddit"),
     ("ratazano","limpeza espiritual de 21 dias")]
-COMMANDS_EN = [("start","start"),("discounts","marketplace links with discounts"),("onsapurr","personalized notifications"),
+COMMANDS_EN = [("start","start"),("onsapurr","personalized notifications"),
     ("socials","my social networks and sites"),("tarot","tarot reading"),("ururu","ururu photo + guided meditation"),
     ("temis","temis photo + youtube video"),("malu","malu photo + reddit topic"),
     ("ratazano","21-day spiritual cleanse")]
@@ -166,16 +166,7 @@ class Bot:
             else:
                 self.call("sendMessage", chat_id=chat, text=welcome, parse_mode="HTML")
         elif cmd == "/descontos":
-            if not os.environ.get("AFF_ENABLED", "").strip():
-                # sem API/afiliado habilitado: so "em breve" (pedido dela 49490704/49491100)
-                self.call("sendMessage", chat_id=chat, text=txt("DESCONTOS_UNAVAILABLE"))
-            elif arg:
-                self.reply_desconto(chat, arg)
-            else:
-                pending = self._load(self.pending_file, {})
-                pending[str(chat)] = True
-                self._save(self.pending_file, pending)
-                self.call("sendMessage", chat_id=chat, text=txt("DESCONTOS_PROMPT"))
+            pass  # comando removido (pedido dela 51985417); codigo do fluxo mantido abaixo (reply_desconto) p/ reativar
         elif cmd == "/onsinhaonline":
             self.reply_content(chat, "onsinhaonline_list")
         elif cmd == "/ururu":
