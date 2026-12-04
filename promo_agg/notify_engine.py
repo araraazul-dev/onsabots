@@ -24,6 +24,8 @@ CONFIG_FILE = os.path.join(os.path.dirname(__file__), "data", "notify_config.jso
 DEFAULT_CONFIG = {"peak_windows": [["12:00", "14:00"], ["18:00", "21:00"]],
                   "reaction_emoji": "🔥",          # reacao dela = post "nao silenciado" (48934402). So conta em post dos grupos vigiados
                   "authorized_reactors": [HER_ID], # ids que podem marcar (ela e quem ela definir)
+                  "deal_emojis": ["\u2764\u200d\U0001F525", "\u2764\ufe0f\u200d\U0001F525"],  # reacao dela nas principais promocoes (58268475/58269125); com e sem FE0F
+                  "deal_min_price": 10,            # so produto com PRECO acima de 10 (58280567, leitura literal; sem moeda: R$/$/£ pelo numero)
                   "regular_daily_safety_cap": 8,
                   "test_recipients": [HER_ID, 7880647130]}  # em dry-run so estes recebem DM de verdade   # trava de seguranca por pessoa/dia (ela mira 3-5)
 
@@ -204,6 +206,33 @@ def _notify_post(bot, info):
     print("notify_post error:", e, flush=True)
 
 
+
+_PRICE_RE = re.compile(r"(?:r\$|\$|£|us\$)\s*(\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)", re.I)
+
+def _to_float(raw):
+    raw = raw.strip()
+    m = re.search(r"[.,](\d{1,2})$", raw)
+    if m:
+        whole = re.sub(r"[.,]", "", raw[:m.start()])
+        return float(f"{whole or 0}.{m.group(1)}")
+    return float(re.sub(r"[.,]", "", raw))
+
+def extract_price(text):
+    """Preco do produto = menor valor monetario do post (de R$X por R$Y -> Y). None se nao achar nenhum."""
+    vals = []
+    for raw in _PRICE_RE.findall(text or ""):
+        try:
+            vals.append(_to_float(raw))
+        except ValueError:
+            pass
+    vals = [v for v in vals if v > 0]
+    return min(vals) if vals else None
+
+def is_deal_reaction(cfg, rx):
+    emojis = lambda lst: {r.get("emoji") for r in lst or [] if r.get("type") == "emoji"}
+    deal = set(cfg["deal_emojis"])
+    return bool(emojis(rx.get("new_reaction")) & deal) and not (emojis(rx.get("old_reaction")) & deal)
+
 def handle_reaction(bot, rx):
     """update message_reaction: reacao autorizada com o emoji marcador num post vigiado -> DM aos assinantes 'regular'.
     Fonte: user = quem reagiu (ausente se anonimo, entao actor_chat); doc oficial MessageReactionUpdated."""
@@ -215,10 +244,49 @@ def handle_reaction(bot, rx):
     if uid not in cfg["authorized_reactors"]:   # anonimo (actor_chat) ou outra pessoa: ignora
         return
     emojis = lambda lst: {r.get("emoji") for r in lst or [] if r.get("type") == "emoji"}
+    if is_deal_reaction(cfg, rx):
+        with _LOCK:
+            _handle_deal_locked(bot, rx, cfg, chat_id)
     if cfg["reaction_emoji"] not in emojis(rx.get("new_reaction")) or cfg["reaction_emoji"] in emojis(rx.get("old_reaction")):
         return
     with _LOCK:
         _handle_reaction_locked(bot, rx, cfg, chat_id)
+
+def _handle_deal_locked(bot, rx, cfg, chat_id):
+    """Reacao dela (deal_emojis) numa promocao principal -> DM a quem ativou /ofertas (melhores ofertas do dia, SEM limite diario).
+    So se o PRECO do produto (texto do post) for > deal_min_price. Nao interfere na regra 3-5 do 🔥 (outro caminho, outro contador)."""
+    state = _load(STATE_FILE, {"counts": {}, "albums": {}})
+    key = f"{chat_id}:{rx['message_id']}"
+    log = _load(LOG_FILE, [])
+    stamp = lambda: datetime.utcnow().isoformat(timespec="seconds")
+    post = state.get("posts", {}).get(key)
+    if not post:
+        log.append({"t": stamp(), "bot": bot.handle, "motivo": "oferta: post nao visto pelo bot (sem texto/preco), ignorado", "post": key})
+        _save(LOG_FILE, log[-500:]); return
+    price = extract_price(post.get("text"))
+    if price is None or price <= cfg["deal_min_price"]:
+        log.append({"t": stamp(), "bot": bot.handle, "motivo": f"oferta ignorada: preco {price} nao passa de {cfg['deal_min_price']}", "post": post["link"]})
+        _save(LOG_FILE, log[-500:]); return
+    dealt = state.setdefault("deal_marked", {})
+    if key in dealt:
+        return
+    dealt[key] = time.time()
+    state["deal_marked"] = {k: v for k, v in dealt.items() if time.time() - v < 7 * 86400}
+    post = dict(post, mids=_album_mids(state, chat_id, post.get("media_group"), rx["message_id"]))
+    live = os.environ.get("NOTIFY_LIVE") == "1"
+    for u, entry in _load(bot.subs_file, {}).items():
+        if not isinstance(entry, dict) or not entry.get("ofertas"):
+            continue
+        user_region = "BR" if bot.handle == "onsinhabot" else (entry.get("region") or "").upper()
+        if user_region != post["region"]:
+            continue
+        delivered, extra = False, ""
+        if live or int(u) in cfg.get("test_recipients", [HER_ID, 7880647130]):
+            delivered, extra = deliver(bot, u, post)
+        log.append({"t": stamp(), "bot": bot.handle, "user": u, "motivo": f"oferta do dia (preco {price})" + extra,
+                    "entregue": delivered, "live": live, "post": post["link"]})
+    _save(STATE_FILE, state)
+    _save(LOG_FILE, log[-500:])
 
 def _handle_reaction_locked(bot, rx, cfg, chat_id):
     state = _load(STATE_FILE, {"counts": {}, "albums": {}})
