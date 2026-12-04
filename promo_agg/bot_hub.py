@@ -19,7 +19,7 @@ COMMANDS_BR = [("start","começar")] + _DB + [("onsaronrona","notificações per
 COMMANDS_EN = [("start","start")] + _DE + [("onsapurr","personalized notifications"),
     ("socials","my social networks and sites"),("tarot","tarot reading"),("ururu","ururu photo + guided meditation"),
     ("temis","temis photo + youtube video"),("malu","malu photo + reddit topic"),
-    ("ratazano","21-day spiritual cleanse")]
+    ("ratazano","21-day spiritual cleanse"),("report","report a bug or send a suggestion")]
 WELCOME_PHOTO = os.path.join(os.path.dirname(__file__), "media", "onsa_pantera.jpg")  # /start photo (her 47714948)
 
 # CONTENT SLOTS - pending her (47808538). Fill file paths / text here when she sends them.
