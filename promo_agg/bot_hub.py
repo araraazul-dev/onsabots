@@ -11,10 +11,11 @@ HANDLES = {"onsinhabot": "br", "onsinhasbot": "en"}
 DESCONTOS_ON = os.environ.get("DESCONTOS_ON") == "1"
 _DB = [("descontos","links de marketplace com desconto")] if DESCONTOS_ON else []
 _DE = [("discounts","marketplace links with discounts")] if DESCONTOS_ON else []
+OWNER_CHAT_ID = 7880647130  # chat da dona (recebe os /report)
 COMMANDS_BR = [("start","começar")] + _DB + [("onsaronrona","notificações personalizadas"),
     ("onsinhaonline","minhas redes sociais e sites"),("tarot","tiragem de tarot"),("ururu","foto do ururu + meditação"),
     ("temis","foto da temis + vídeo"),("malu","foto da malu + tópico do reddit"),
-    ("ratazano","limpeza espiritual de 21 dias")]
+    ("ratazano","limpeza espiritual de 21 dias"),("report","reportar bug ou enviar sugestão")]
 COMMANDS_EN = [("start","start")] + _DE + [("onsapurr","personalized notifications"),
     ("socials","my social networks and sites"),("tarot","tarot reading"),("ururu","ururu photo + guided meditation"),
     ("temis","temis photo + youtube video"),("malu","malu photo + reddit topic"),
@@ -128,6 +129,9 @@ class Bot:
                 self.call("sendMessage", chat_id=chat, text=conf)
             return
         cmd = text.split()[0].split("@")[0].lower()
+        if cmd == "/report" and not getattr(self, "group_mode", False):
+            self.handle_report(msg, text)
+            return
         # EN command names (PT aliases still accepted): /discounts /onsapurr /socials /custom /remove
         cmd = {"/discounts": "/descontos", "/onsapurr": "/onsaronrona", "/socials": "/onsinhaonline",
                "/custom": "/customizado", "/remove": "/tirar", "/1card": "/1carta", "/3cards": "/3cartas", "/7cards": "/7cartas", "/yesorno": "/simounao"}.get(cmd, cmd)
@@ -339,6 +343,29 @@ class Bot:
             self.call("sendMessage", chat_id=chat, text=link + "\n\n" + getattr(t, f"DESCONTOS_LINK_SEM_DESCONTO_{L}"), disable_web_page_preview="true")
         else:
             self.call("sendMessage", chat_id=chat, text=getattr(t, f"DESCONTOS_UNAVAILABLE_{L}"))
+
+    def handle_report(self, msg, text):
+        """/report <bug>: guarda em data/reports.json (espelhado na branch state, sem identidade) e avisa a dona no privado."""
+        import hashlib
+        chat = msg["chat"]["id"]
+        body = text.split(None, 1)[1].strip() if len(text.split(None, 1)) > 1 else ""
+        br = self.lang == "br"
+        if not body:
+            self.call("sendMessage", chat_id=chat, text=("escreve o bug ou a sugestão junto do comando, tipo: /report o /tarot não respondeu" if br else "write your bug or suggestion after the command, like: /report /tarot did not answer"))
+            return
+        body = body[:1500]
+        rid = int(time.time())
+        who = hashlib.sha256(f"{self.handle}:{chat}".encode()).hexdigest()[:8]
+        reports = self._load(os.path.join(DATA_DIR, "reports.json"), [])
+        reports.append({"id": rid, "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "bot": self.handle, "user": who, "text": body})
+        self._save(os.path.join(DATA_DIR, "reports.json"), reports)
+        frm = msg.get("from", {})
+        uname = ("@" + frm["username"]) if frm.get("username") else (frm.get("first_name") or "?")
+        try:
+            self.call("sendMessage", chat_id=OWNER_CHAT_ID, text=f"report (bug/sugestão) {self.handle} #{rid} de {uname} (user {who}):\n{body}")
+        except Exception as e:
+            print("report notify error:", e, flush=True)
+        self.call("sendMessage", chat_id=chat, text=("recebi, obrigada! 🐆" if br else "got your report, thanks! 🐆"))
 
     def run(self):
         try:
