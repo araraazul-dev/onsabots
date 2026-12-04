@@ -20,6 +20,8 @@ from promo_agg.bot_hub import Bot
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 
+BOTS = {}   # handle -> Bot (para o hook /post-hook)
+
 def make_bot(handle, token):
     b = Bot.__new__(Bot)
     from promo_agg.bot_hub import HANDLES
@@ -34,6 +36,7 @@ def make_bot(handle, token):
 
 def run_bot(handle, token):
     b = make_bot(handle, token)
+    BOTS[handle] = b
     try:
         b.offset = int(open(b.offset_file).read().strip())
     except Exception:
@@ -118,6 +121,34 @@ def _group_command(b, msg):
 class Health(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200); self.end_headers(); self.wfile.write(b"ok")
+
+    def do_POST(self):
+        """Hook de publicacao: o Telegram nao entrega ao bot as mensagens que ELE MESMO ou outros bots postam, entao quem posta
+        (agente de posts, via @onsinhabot/@onsinhasbot) avisa aqui logo depois de enviar. POST /post-hook, header
+        'Authorization: Bearer <token do proprio bot>' (sem segredo novo; so quem posta tem o token), JSON:
+        {"bot":"onsinhabot","chat_id":-100..,"message_id":N,"text":"...","entities":[{type,offset,length}],"message_thread_id":T,"media_group_id":"..."}
+        (foto com legenda: mande a legenda em "text"/"entities"). Roda o mesmo caminho de um post dela: notificacoes por modo + /hot."""
+        import hmac
+        ok, code = False, 400
+        try:
+            if self.path.split("?")[0] != "/post-hook":
+                code = 404; raise ValueError
+            n = int(self.headers.get("Content-Length", "0"))
+            d = json.loads(self.rfile.read(min(n, 65536)) or b"{}")
+            b = BOTS.get(d.get("bot"))
+            auth = self.headers.get("Authorization", "")
+            if not b or not hmac.compare_digest(auth, "Bearer " + b.token):
+                code = 403; raise ValueError
+            from promo_agg import notify_engine
+            msg = notify_engine.synthetic_post(d)
+            if msg is None:
+                raise ValueError
+            notify_engine.handle_hook_post(b, msg)
+            ok, code = True, 200
+        except Exception as e:
+            if code == 400:
+                print("post-hook error:", type(e).__name__, flush=True)
+        self.send_response(code); self.end_headers(); self.wfile.write(b"ok" if ok else b"no")
     def log_message(self, *a): pass
 
 def keep_alive(url):

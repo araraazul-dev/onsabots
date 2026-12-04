@@ -91,6 +91,38 @@ def post_info(handle, msg):
     return {"region": region, "tz": tz, "text": text, "topic": topic_key(region, tid) if tid else None,
             "link": link, "media_group": msg.get("media_group_id"), "chat": chat["id"], "mid": msg["message_id"], "bold": bold, "strike": strike}
 
+def synthetic_post(d):
+    """Payload do /post-hook -> msg no formato do Telegram, como se fosse post dela (so entra no motor se o chat e vigiado)."""
+    try:
+        chat_id, mid = int(d["chat_id"]), int(d["message_id"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    msg = {"message_id": mid, "chat": {"id": chat_id, "type": "supergroup"}, "from": {"id": HER_ID}}
+    key = "text" if d.get("text") else "caption"
+    msg[key] = d.get("text") or d.get("caption") or ""
+    if not msg[key]:
+        msg["photo"] = [{}]
+    msg["entities" if key == "text" else "caption_entities"] = d.get("entities") or []
+    if d.get("message_thread_id"):
+        msg["message_thread_id"], msg["is_topic_message"] = int(d["message_thread_id"]), True
+    if d.get("media_group_id"):
+        msg["media_group_id"] = str(d["media_group_id"])
+    return msg
+
+def handle_hook_post(bot, msg):
+    """Hook de publicacao: igual a um post dela, mas ignora repeticao do mesmo (chat, message_id) para nao reenviar."""
+    key = f"{msg['chat']['id']}:{msg['message_id']}"
+    with _LOCK:
+        state = _load(STATE_FILE, {"counts": {}, "albums": {}})
+        seen = state.setdefault("hook_seen", {})
+        if key in seen:
+            return False
+        seen[key] = time.time()
+        state["hook_seen"] = {k: v for k, v in seen.items() if time.time() - v < 7 * 86400}
+        _save(STATE_FILE, state)
+    handle_group_post(bot, msg)
+    return True
+
 def decide(entry, post, day_count):
     """-> (notificar?, motivo)."""
     low = _norm(post["text"])
