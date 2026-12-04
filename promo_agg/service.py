@@ -125,7 +125,7 @@ class Health(BaseHTTPRequestHandler):
     def do_POST(self):
         """Hook de publicacao: o Telegram nao entrega ao bot as mensagens que ELE MESMO ou outros bots postam, entao quem posta
         (agente de posts, via @onsinhabot/@onsinhasbot) avisa aqui logo depois de enviar. POST /post-hook, header
-        'Authorization: Bearer <token do proprio bot>' (sem segredo novo; so quem posta tem o token), JSON:
+        'Authorization: Bearer <HOOK_SECRET>' (variavel de ambiente no Render; segredo proprio do hook, nao o token do Telegram), JSON:
         {"bot":"onsinhabot","chat_id":-100..,"message_id":N,"text":"...","entities":[{type,offset,length}],"message_thread_id":T,"media_group_id":"..."}
         (foto com legenda: mande a legenda em "text"/"entities"). Roda o mesmo caminho de um post dela: notificacoes por modo + /hot."""
         import hmac
@@ -136,9 +136,10 @@ class Health(BaseHTTPRequestHandler):
             n = int(self.headers.get("Content-Length", "0"))
             d = json.loads(self.rfile.read(min(n, 65536)) or b"{}")
             b = BOTS.get(d.get("bot"))
+            secret = os.environ.get("HOOK_SECRET", "")
             auth = self.headers.get("Authorization", "")
-            if not b or not hmac.compare_digest(auth, "Bearer " + b.token):
-                code = 403; raise ValueError
+            if not secret or not b or not hmac.compare_digest(auth, "Bearer " + secret):
+                code = 403; raise ValueError   # sem HOOK_SECRET configurado = hook desligado; o token do Telegram NAO vale
             from promo_agg import notify_engine
             msg = notify_engine.synthetic_post(d)
             if msg is None:
