@@ -338,6 +338,7 @@ def _send_deal(bot, cfg, state, post, key, log, why):
 
 def _auto_deal(bot, info, state, log):
     cfg = config()
+    cfg.update((cfg.get("deal_by_bot") or {}).get(bot.handle, {}))   # override por bot em data/notify_config.json: {"deal_by_bot": {"onsinhasbot": {"deal_min_price": 10, "deal_min_discount_pct": 30}}}
     ok, why = is_top_deal(cfg, info)
     stamp = datetime.utcnow().isoformat(timespec="seconds")
     if not ok:
@@ -361,6 +362,7 @@ def handle_reaction(bot, rx):
     """update message_reaction: reacao autorizada com o emoji marcador num post vigiado -> DM aos assinantes 'regular'.
     Fonte: user = quem reagiu (ausente se anonimo, entao actor_chat); doc oficial MessageReactionUpdated."""
     cfg = config()
+    cfg.update((cfg.get("deal_by_bot") or {}).get(bot.handle, {}))
     chat_id = (rx.get("chat") or {}).get("id")
     if chat_id not in WATCH.get(bot.handle, {}):
         return
