@@ -15,11 +15,11 @@ OWNER_CHAT_ID = 7880647130  # chat da dona (recebe os /report)
 COMMANDS_BR = [("start","começar")] + _DB + [("onsaronrona","notificações personalizadas"),
     ("onsinhaonline","minhas redes sociais e sites"),("tarot","tiragem de tarot"),("ururu","foto do ururu + meditação"),
     ("temis","foto da temis + vídeo"),("malu","foto da malu + tópico do reddit"),
-    ("ratazano","limpeza espiritual de 21 dias"),("ofertas","melhores ofertas do dia"),("report","reportar bug ou enviar sugestão")]
+    ("ratazano","limpeza espiritual de 21 dias"),("report","reportar bug ou enviar sugestão")]
 COMMANDS_EN = [("start","start")] + _DE + [("onsapurr","personalized notifications"),
     ("socials","my social networks and sites"),("tarot","tarot reading"),("ururu","ururu photo + guided meditation"),
     ("temis","temis photo + youtube video"),("malu","malu photo + reddit topic"),
-    ("ratazano","21-day spiritual cleanse"),("deals","best deals of the day"),("report","report a bug or send a suggestion")]
+    ("ratazano","21-day spiritual cleanse"),("report","report a bug or send a suggestion")]
 WELCOME_PHOTO = os.path.join(os.path.dirname(__file__), "media", "onsa_pantera.jpg")  # /start photo (her 47714948)
 
 # CONTENT SLOTS - pending her (47808538). Fill file paths / text here when she sends them.
@@ -268,19 +268,6 @@ class Bot:
                 self.call("sendMessage", chat_id=chat, text=txt("CUSTOMIZADO_REMOVED").format(kw=kw), parse_mode="HTML")
             else:
                 self.call("sendMessage", chat_id=chat, text=txt("CUSTOMIZADO_NONE"))
-        elif cmd in ("/ofertas", "/deals"):
-            subs = self._load(self.subs_file, {})
-            e = self.entry(subs, chat)
-            e["ofertas"] = not e.get("ofertas")
-            self._save(self.subs_file, subs)
-            on = e["ofertas"]
-            if self.lang == "br":
-                m = "pronto, vc vai receber as <b>melhores ofertas do dia</b>, sem limite 🐆\n(manda /ofertas de novo pra desligar)" if on else "ok, desliguei as <b>melhores ofertas do dia</b>"
-            else:
-                m = "done, you'll get the <b>best deals of the day</b>, no limit 🐆\n(send /deals again to turn it off)" if on else "ok, <b>best deals of the day</b> are off"
-            self.call("sendMessage", chat_id=chat, text=m, parse_mode="HTML")
-            if on:
-                self.ask_region_if_needed(chat)
         elif cmd == "/onsaronrona" or cmd in ("/single", "/regular", "/all", "/recap"):
             sub = cmd[1:] if cmd != "/onsaronrona" else arg.lower()
             replies = txt("ONSARONRONA_REPLY")
