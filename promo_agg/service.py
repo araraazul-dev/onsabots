@@ -65,6 +65,14 @@ def run_bot(handle, token):
                     except Exception as e:
                         print("notify_engine reaction error:", e, flush=True)
                 msg = upd.get("message")
+                if msg and msg.get("chat", {}).get("type") in ("supergroup", "group") and _is_join_leave(msg):
+                    # clean service: apaga "fulano entrou/saiu do grupo" (precisa ser admin com permissao de apagar)
+                    try:
+                        r = b.call("deleteMessage", chat_id=msg["chat"]["id"], message_id=msg["message_id"])
+                        print(f"clean service {msg['chat']['id']}/{msg['message_id']}: {r.get('ok')} {r.get('description','')}", flush=True)
+                    except Exception as e:
+                        print("clean service error:", e, flush=True)
+                    continue
                 if msg and msg.get("chat", {}).get("type") in ("supergroup", "group") and _group_command(b, msg):
                     # comando explicito "/cmd@bot" em grupo: so comandos de conteudo (sem inscricao/notificacao)
                     try:
@@ -91,6 +99,10 @@ def run_bot(handle, token):
 
 GROUP_CMDS = {"/start", "/tarot", "/1carta", "/3cartas", "/7cartas", "/simounao", "/1card", "/3cards", "/7cards", "/yesorno",
               "/ururu", "/temis", "/malu", "/ratazano", "/onsinhaonline", "/socials"}
+
+def _is_join_leave(msg):
+    return bool(msg.get("new_chat_members") or msg.get("left_chat_member"))
+
 
 def _group_command(b, msg):
     """Em grupo so responde a comando de conteudo enderecado a ESTE bot (/cmd@handle); nada de inscricao/notificacao."""
