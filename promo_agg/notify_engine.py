@@ -275,7 +275,7 @@ def _handle_deal_locked(bot, rx, cfg, chat_id):
     post = dict(post, mids=_album_mids(state, chat_id, post.get("media_group"), rx["message_id"]))
     live = os.environ.get("NOTIFY_LIVE") == "1"
     for u, entry in _load(bot.subs_file, {}).items():
-        if not isinstance(entry, dict) or not (entry.get("ofertas") or entry.get("mode") == "ofertas"):
+        if not isinstance(entry, dict) or not (entry.get("mode") == "hot"):
             continue
         user_region = "BR" if bot.handle == "onsinhabot" else (entry.get("region") or "").upper()
         if user_region != post["region"]:
