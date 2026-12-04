@@ -25,6 +25,8 @@ DEFAULT_CONFIG = {"peak_windows": [["12:00", "14:00"], ["18:00", "21:00"]],
                   "reaction_emoji": "🔥",          # reacao dela = post "nao silenciado" (48934402). So conta em post dos grupos vigiados
                   "authorized_reactors": [HER_ID], # ids que podem marcar (ela e quem ela definir)
                   "deal_emojis": ["\u2764\u200d\U0001F525", "\u2764\ufe0f\u200d\U0001F525"],  # reacao dela nas principais promocoes (58268475/58269125); com e sem FE0F
+                  "deal_min_discount_pct": 30,     # automatico: diferenca > 30% (de X por Y) OU valor em negrito no post (57790010, 58422095)
+                  "deal_bot_react": True,          # bot marca o post com o emoji de oferta (58421: "as melhores ofertas marcadas")
                   "deal_min_price": 10,            # so produto com PRECO acima de 10 (58280567, leitura literal; sem moeda: R$/$/£ pelo numero)
                   "regular_daily_safety_cap": 8,
                   "test_recipients": [HER_ID, 7880647130]}  # em dry-run so estes recebem DM de verdade   # trava de seguranca por pessoa/dia (ela mira 3-5)
@@ -80,11 +82,13 @@ def post_info(handle, msg):
     if not text and not (msg.get("photo") or msg.get("video") or msg.get("document")):
         return None
     region, tz = w
+    ents = msg.get("entities") if msg.get("text") else msg.get("caption_entities")
+    bold = [text[e["offset"]:e["offset"] + e["length"]] for e in (ents or []) if e.get("type") == "bold"]
     tid = msg.get("message_thread_id") if msg.get("is_topic_message") else None
     cid = str(chat["id"])[4:]  # -100xxxx -> xxxx
     link = f"https://t.me/c/{cid}/{tid}/{msg['message_id']}" if tid else f"https://t.me/c/{cid}/{msg['message_id']}"
     return {"region": region, "tz": tz, "text": text, "topic": topic_key(region, tid) if tid else None,
-            "link": link, "media_group": msg.get("media_group_id"), "chat": chat["id"], "mid": msg["message_id"]}
+            "link": link, "media_group": msg.get("media_group_id"), "chat": chat["id"], "mid": msg["message_id"], "bold": bold}
 
 def decide(entry, post, day_count):
     """-> (notificar?, motivo)."""
@@ -149,7 +153,7 @@ def handle_group_post(bot, msg):
             if info["mid"] not in ag:
                 ag.append(info["mid"])
         posts = state.setdefault("posts", {})  # cache pra reacao (o update de reacao nao traz o texto)
-        posts[f"{info['chat']}:{info['mid']}"] = {k: info[k] for k in ("region", "tz", "text", "topic", "link", "chat", "mid")}
+        posts[f"{info['chat']}:{info['mid']}"] = {k: info[k] for k in ("region", "tz", "text", "topic", "link", "chat", "mid", "bold")}
         if info["media_group"]:
             posts[f"{info['chat']}:{info['mid']}"]["media_group"] = info["media_group"]
         for k in sorted(posts, key=lambda x: int(x.split(":")[1]))[:-300]:
@@ -200,6 +204,10 @@ def _notify_post(bot, info):
             why += extra
         log.append({"t": datetime.utcnow().isoformat(timespec="seconds"), "bot": bot.handle, "user": uid,
                     "motivo": why, "entregue": delivered, "live": live, "post": info["link"]})
+    try:
+        _auto_deal(bot, info, state, log)
+    except Exception as e:
+        print("auto_deal error:", e, flush=True)
     _save(STATE_FILE, state)
     _save(LOG_FILE, log[-500:])
   except Exception as e:
@@ -228,6 +236,69 @@ def extract_price(text):
     vals = [v for v in vals if v > 0]
     return min(vals) if vals else None
 
+def discount_pct(text):
+    """% de desconto = (maior - menor) / maior entre os valores do post ('de X por Y'); None se so houver 1 valor."""
+    vals = []
+    for raw in _PRICE_RE.findall(text or ""):
+        try:
+            vals.append(_to_float(raw))
+        except ValueError:
+            pass
+    vals = [v for v in vals if v > 0]
+    if len(vals) < 2 or max(vals) == min(vals):
+        return None
+    return (max(vals) - min(vals)) / max(vals) * 100
+
+def is_top_deal(cfg, post):
+    """Post certo p/ /hot, automatico: preco > deal_min_price E (valor em negrito OU desconto > deal_min_discount_pct)."""
+    price = extract_price(post.get("text"))
+    if price is None or price <= cfg["deal_min_price"]:
+        return False, f"preco {price} nao passa de {cfg['deal_min_price']}"
+    if any(_PRICE_RE.search(b) for b in post.get("bold") or []):
+        return True, f"negrito no valor, preco {price}"
+    pct = discount_pct(post.get("text"))
+    if pct is not None and pct > cfg["deal_min_discount_pct"]:
+        return True, f"desconto {pct:.0f}%, preco {price}"
+    return False, f"sem negrito no valor e desconto {None if pct is None else round(pct)}% nao passa de {cfg['deal_min_discount_pct']}%"
+
+def _send_deal(bot, cfg, state, post, key, log, why):
+    """Entrega aos assinantes /hot (mode 'hot'), sem limite diario. Dedup por post (deal_marked), compartilhado entre
+    reacao dela e disparo automatico: nunca envia 2x o mesmo post."""
+    dealt = state.setdefault("deal_marked", {})
+    if key in dealt:
+        return False
+    dealt[key] = time.time()
+    state["deal_marked"] = {k: v for k, v in dealt.items() if time.time() - v < 7 * 86400}
+    live = os.environ.get("NOTIFY_LIVE") == "1"
+    for u, entry in _load(bot.subs_file, {}).items():
+        if not isinstance(entry, dict) or entry.get("mode") != "hot":
+            continue
+        user_region = "BR" if bot.handle == "onsinhabot" else (entry.get("region") or "").upper()
+        if user_region != post["region"]:
+            continue
+        delivered, extra = False, ""
+        if live or int(u) in cfg.get("test_recipients", [HER_ID, 7880647130]):
+            delivered, extra = deliver(bot, u, post)
+        log.append({"t": datetime.utcnow().isoformat(timespec="seconds"), "bot": bot.handle, "user": u,
+                    "motivo": f"oferta do dia ({why})" + extra, "entregue": delivered, "live": live, "post": post["link"]})
+    return True
+
+def _auto_deal(bot, info, state, log):
+    cfg = config()
+    ok, why = is_top_deal(cfg, info)
+    stamp = datetime.utcnow().isoformat(timespec="seconds")
+    if not ok:
+        log.append({"t": stamp, "bot": bot.handle, "motivo": "oferta automatica ignorada: " + why, "post": info["link"]})
+        return
+    key = f"{info['chat']}:{info['mid']}"
+    if _send_deal(bot, cfg, state, info, key, log, "auto: " + why) and cfg.get("deal_bot_react"):
+        try:
+            bot.call("setMessageReaction", chat_id=info["chat"], message_id=info["mid"],
+                     reaction=json.dumps([{"type": "emoji", "emoji": cfg["deal_emojis"][0]}]))
+        except Exception as e:
+            log.append({"t": stamp, "bot": bot.handle, "motivo": f"bot nao conseguiu reagir: {e}", "post": info["link"]})
+
+
 def is_deal_reaction(cfg, rx):
     emojis = lambda lst: {r.get("emoji") for r in lst or [] if r.get("type") == "emoji"}
     deal = set(cfg["deal_emojis"])
@@ -253,8 +324,7 @@ def handle_reaction(bot, rx):
         _handle_reaction_locked(bot, rx, cfg, chat_id)
 
 def _handle_deal_locked(bot, rx, cfg, chat_id):
-    """Reacao dela (deal_emojis) numa promocao principal -> DM a quem ativou /ofertas (melhores ofertas do dia, SEM limite diario).
-    So se o PRECO do produto (texto do post) for > deal_min_price. Nao interfere na regra 3-5 do 🔥 (outro caminho, outro contador)."""
+    """Reacao DELA (deal_emojis) numa promocao -> mesma entrega do /hot, so se preco > deal_min_price. Nao mexe na regra 3-5 do 🔥."""
     state = _load(STATE_FILE, {"counts": {}, "albums": {}})
     key = f"{chat_id}:{rx['message_id']}"
     log = _load(LOG_FILE, [])
@@ -267,24 +337,8 @@ def _handle_deal_locked(bot, rx, cfg, chat_id):
     if price is None or price <= cfg["deal_min_price"]:
         log.append({"t": stamp(), "bot": bot.handle, "motivo": f"oferta ignorada: preco {price} nao passa de {cfg['deal_min_price']}", "post": post["link"]})
         _save(LOG_FILE, log[-500:]); return
-    dealt = state.setdefault("deal_marked", {})
-    if key in dealt:
-        return
-    dealt[key] = time.time()
-    state["deal_marked"] = {k: v for k, v in dealt.items() if time.time() - v < 7 * 86400}
     post = dict(post, mids=_album_mids(state, chat_id, post.get("media_group"), rx["message_id"]))
-    live = os.environ.get("NOTIFY_LIVE") == "1"
-    for u, entry in _load(bot.subs_file, {}).items():
-        if not isinstance(entry, dict) or not (entry.get("mode") == "hot"):
-            continue
-        user_region = "BR" if bot.handle == "onsinhabot" else (entry.get("region") or "").upper()
-        if user_region != post["region"]:
-            continue
-        delivered, extra = False, ""
-        if live or int(u) in cfg.get("test_recipients", [HER_ID, 7880647130]):
-            delivered, extra = deliver(bot, u, post)
-        log.append({"t": stamp(), "bot": bot.handle, "user": u, "motivo": f"oferta do dia (preco {price})" + extra,
-                    "entregue": delivered, "live": live, "post": post["link"]})
+    _send_deal(bot, cfg, state, post, key, log, f"reacao dela, preco {price}")
     _save(STATE_FILE, state)
     _save(LOG_FILE, log[-500:])
 
