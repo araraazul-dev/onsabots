@@ -25,7 +25,7 @@ DEFAULT_CONFIG = {"peak_windows": [["12:00", "14:00"], ["18:00", "21:00"]],
                   "reaction_emoji": "🔥",          # reacao dela = post "nao silenciado" (48934402). So conta em post dos grupos vigiados
                   "authorized_reactors": [HER_ID], # ids que podem marcar (ela e quem ela definir)
                   "deal_emojis": ["\u2764\u200d\U0001F525", "\u2764\ufe0f\u200d\U0001F525"],  # reacao dela nas principais promocoes (58268475/58269125); com e sem FE0F
-                  "deal_min_discount_pct": 30,     # automatico: diferenca > 30% (de X por Y) OU valor em negrito no post (57790010, 58422095)
+                  "deal_min_discount_pct": 30,     # desconto > 30% sobre o valor do comercio local (58432306)
                   "deal_bot_react": True,          # bot marca o post com o emoji de oferta (58421: "as melhores ofertas marcadas")
                   "deal_min_price": 10,            # so produto com PRECO acima de 10 (58280567, leitura literal; sem moeda: R$/$/£ pelo numero)
                   "regular_daily_safety_cap": 8,
@@ -84,11 +84,12 @@ def post_info(handle, msg):
     region, tz = w
     ents = msg.get("entities") if msg.get("text") else msg.get("caption_entities")
     bold = [text[e["offset"]:e["offset"] + e["length"]] for e in (ents or []) if e.get("type") == "bold"]
+    strike = [text[e["offset"]:e["offset"] + e["length"]] for e in (ents or []) if e.get("type") == "strikethrough"]
     tid = msg.get("message_thread_id") if msg.get("is_topic_message") else None
     cid = str(chat["id"])[4:]  # -100xxxx -> xxxx
     link = f"https://t.me/c/{cid}/{tid}/{msg['message_id']}" if tid else f"https://t.me/c/{cid}/{msg['message_id']}"
     return {"region": region, "tz": tz, "text": text, "topic": topic_key(region, tid) if tid else None,
-            "link": link, "media_group": msg.get("media_group_id"), "chat": chat["id"], "mid": msg["message_id"], "bold": bold}
+            "link": link, "media_group": msg.get("media_group_id"), "chat": chat["id"], "mid": msg["message_id"], "bold": bold, "strike": strike}
 
 def decide(entry, post, day_count):
     """-> (notificar?, motivo)."""
@@ -153,7 +154,7 @@ def handle_group_post(bot, msg):
             if info["mid"] not in ag:
                 ag.append(info["mid"])
         posts = state.setdefault("posts", {})  # cache pra reacao (o update de reacao nao traz o texto)
-        posts[f"{info['chat']}:{info['mid']}"] = {k: info[k] for k in ("region", "tz", "text", "topic", "link", "chat", "mid", "bold")}
+        posts[f"{info['chat']}:{info['mid']}"] = {k: info[k] for k in ("region", "tz", "text", "topic", "link", "chat", "mid", "bold", "strike")}
         if info["media_group"]:
             posts[f"{info['chat']}:{info['mid']}"]["media_group"] = info["media_group"]
         for k in sorted(posts, key=lambda x: int(x.split(":")[1]))[:-300]:
@@ -249,17 +250,37 @@ def discount_pct(text):
         return None
     return (max(vals) - min(vals)) / max(vals) * 100
 
+def _vals(text):
+    out = []
+    for raw in _PRICE_RE.findall(text or ""):
+        try:
+            out.append(_to_float(raw))
+        except ValueError:
+            pass
+    return [v for v in out if v > 0]
+
 def is_top_deal(cfg, post):
-    """Post certo p/ /hot, automatico: preco > deal_min_price E (valor em negrito OU desconto > deal_min_discount_pct)."""
-    price = extract_price(post.get("text"))
+    """Post certo p/ /hot (58432306): preco do produto > deal_min_price E desconto > deal_min_discount_pct sobre o valor de
+    comparacao do comercio local. Valor de comparacao = o que esta TACHADO no post (strikethrough); sem tachado, o maior valor do texto.
+    Preco do produto = menor valor nao tachado (sem tachado: o menor do texto)."""
+    allv = _vals(post.get("text"))
+    struck = [v for t in post.get("strike") or [] for v in _vals(t)]
+    if not allv:
+        return False, "sem preco no texto"
+    ref = max(struck) if struck else max(allv)
+    rest = list(allv)
+    for v in struck:
+        if v in rest:
+            rest.remove(v)
+    price = min(rest) if rest else None
     if price is None or price <= cfg["deal_min_price"]:
         return False, f"preco {price} nao passa de {cfg['deal_min_price']}"
-    if any(_PRICE_RE.search(b) for b in post.get("bold") or []):
-        return True, f"negrito no valor, preco {price}"
-    pct = discount_pct(post.get("text"))
-    if pct is not None and pct > cfg["deal_min_discount_pct"]:
-        return True, f"desconto {pct:.0f}%, preco {price}"
-    return False, f"sem negrito no valor e desconto {None if pct is None else round(pct)}% nao passa de {cfg['deal_min_discount_pct']}%"
+    if ref <= price:
+        return False, "sem valor de comparacao maior que o preco"
+    pct = (ref - price) / ref * 100
+    if pct > cfg["deal_min_discount_pct"]:
+        return True, f"desconto {pct:.0f}% sobre {ref}, preco {price}"
+    return False, f"desconto {pct:.0f}% nao passa de {cfg['deal_min_discount_pct']}%"
 
 def _send_deal(bot, cfg, state, post, key, log, why):
     """Entrega aos assinantes /hot (mode 'hot'), sem limite diario. Dedup por post (deal_marked), compartilhado entre
