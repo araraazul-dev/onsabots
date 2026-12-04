@@ -61,10 +61,10 @@ WELCOME_BR = _build(WELCOME_BR_FULL, _DBR)
 WELCOME_EN_DRAFT = _build(WELCOME_EN_FULL, _DEN)
 
 # ---- /onsaronrona (exact texts, 47737101/47738685; delivered by the bot in the person's DM, 47739008) ----
-ONSARONRONA_OPTIONS_BR = '<b>/single</b> vc recebe uma <b>notificação por dia</b>\n<b>/regular</b> vc recebe <b>3~5 notificações por dia</b>\n<b>/hot</b> vc recebe as <b>melhores ofertas do dia</b>, <b>sem limite</b>\n<b>/all</b> vc recebe <b>todas as notificações</b>, inclusive as de posts silenciados nos grupos\n<b>/recap</b> vc recebe nossos <b>resumos semanais</b>\n<b>/custom</b> vc escolhe um <b>produto</b> e recebe notificação quando ele aparecer'
+ONSARONRONA_OPTIONS_BR = '<b>/single</b> vc recebe uma <b>notificação por dia</b>\n<b>/regular</b> vc recebe <b>3~5 notificações por dia</b>\n<b>/hot</b> vc recebe as <b>melhores ofertas do dia</b>, sem limite\n<b>/all</b> vc recebe <b>todas as notificações</b>, inclusive as de posts silenciados nos grupos\n<b>/recap</b> vc recebe nossos <b>resumos semanais</b>\n<b>/custom</b> vc escolhe um <b>produto</b> e recebe notificação quando ele aparecer'
 ONSARONRONA_REPLY_BR = {"single": "pronto, tuas notificações tão ativas: <b>uma por dia</b> ✨", "all": "pronto, tuas notificações tão ativas: <b>todas</b>, inclusive as de posts silenciados nos grupos ✨", "regular": "pronto, tuas notificações tão ativas: <b>3~5 por dia</b> ✨", "recap": "pronto, tuas notificações tão ativas: só nossos <b>resumos semanais</b> ✨"}
 # EN DRAFTS pending her review
-ONSARONRONA_OPTIONS_EN_DRAFT = '<b>/single</b> you get one <b>notification per day</b>\n<b>/regular</b> you get <b>3~5 notifications per day</b>\n<b>/hot</b> you get the <b>best deals of the day</b>, <b>no limit</b>\n<b>/all</b> you get <b>all notifications</b>, including posts silenced in the groups\n<b>/recap</b> you get our <b>weekly recaps</b>\n<b>/custom</b> you pick a <b>product</b> and get a notification when it shows up'
+ONSARONRONA_OPTIONS_EN_DRAFT = '<b>/single</b> you get one <b>notification per day</b>\n<b>/regular</b> you get <b>3~5 notifications per day</b>\n<b>/hot</b> you get the <b>best deals of the day</b>, no limit\n<b>/all</b> you get <b>all notifications</b>, including posts silenced in the groups\n<b>/recap</b> you get our <b>weekly recaps</b>\n<b>/custom</b> you pick a <b>product</b> and get a notification when it shows up'
 ONSARONRONA_REPLY_EN_DRAFT = {"single": "done, your notifications are on: <b>one per day</b> ✨", "all": "done, your notifications are on: <b>all of them</b>, including posts silenced in the groups ✨", "regular": "done, your notifications are on: <b>3~5 per day</b> ✨", "recap": "done, your notifications are on: only our <b>weekly recaps</b> ✨"}
 
 # ---- placeholders (content pending her, 47808538: photos/links of ururu, temis, malu owed "por hora") ----
@@ -114,11 +114,11 @@ _BODY_EN = "\n\n".join(["to receive them, telegram needs to be allowed to notify
     "🐆 thank you for trusting us"])
 ONSARONRONA_REPLY_BR = {k: f"pronto, tuas notificações estão ativas: {v} ✨\n\n" + _BODY_BR for k, v in
     {"single": "<b>uma por dia</b>", "regular": "<b>3~5 por dia</b>",
-     "hot": "<b>as melhores ofertas do dia, sem limite</b>",
+     "hot": "<b>as melhores ofertas do dia</b>, sem limite",
      "all": "<b>todas</b>, inclusive as de posts silenciados", "recap": "só nossos <b>resumos semanais</b>"}.items()}
 ONSARONRONA_REPLY_EN_DRAFT = {k: f"done, your notifications are on: {v} ✨\n\n" + _BODY_EN for k, v in
     {"single": "<b>one per day</b>", "regular": "<b>3~5 per day</b>",
-     "hot": "<b>the best deals of the day, no limit</b>",
+     "hot": "<b>the best deals of the day</b>, no limit",
      "all": "<b>all of them</b>, including silenced posts", "recap": "only our <b>weekly recaps</b>"}.items()}
 
 
