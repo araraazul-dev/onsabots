@@ -29,3 +29,6 @@ Atualizado: 2026-12-03 ~02:00 GMT. Commit de referência: 0f7798a. Sem segredos 
 - Credenciais de afiliado: Amazon US/UK, Shopee, AliExpress. Shein: Awin (US/UK), BR sem API conferida.
 - Weekly /recap, lembrete automático nos grupos, ícone dos tópicos grow/jardinagem, anti-spam além do limite de 8/dia, medição do horário de pico (provisório 12-14h e 18-21h), engajamento.
 - Dúvidas abertas: tópico "bazar" no BR; grupos privados; qual perfil trocar para @onsinhasbot.
+
+## Textos em ingles
+- Aprovados pela Maitê em 2026-12-04 (58774701, 58802674). As variaveis *_EN_DRAFT seguem com esse nome so por compatibilidade; texto inalterado.

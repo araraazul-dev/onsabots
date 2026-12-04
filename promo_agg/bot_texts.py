@@ -2,6 +2,9 @@
 Uses HTML parse_mode tags: <s>quase</s> (47876260) requires parse_mode=HTML on send.
 Message ids in comments. Living text: she keeps editing; update BOTH languages when she changes the BR final.
 """
+# APROVADO pela Maitê em 2026-12-04 (58774701 "1. aprovei sim", confirmado em 58802674): todos os textos *_EN_DRAFT abaixo
+# estao aprovados como estao. O sufixo _DRAFT e so o nome da variavel (mantido para nao quebrar imports); texto inalterado.
+
 
 # ---- /start welcome (photo caption; photo = onsa+pantera, media/onsa_pantera.jpg) ----
 # FINAL version 47912725 (her exact text, @ lines together, no duplicate plain welcome line per 47880322,
