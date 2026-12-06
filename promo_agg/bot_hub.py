@@ -204,9 +204,13 @@ class Bot:
             from .tarot import draw, image_path
             n = {"/1carta": 1, "/3cartas": 3, "/7cartas": 7, "/simounao": 1}[cmd]
             for cid, dados in draw(n):
-                # textos curtos originais por ora (48527983); legendas v5 ficam guardadas em tarot_resumos_v5_aguardando.json
-                if self.lang == "br":
+                # BR: legenda completa do Tarô Solar (File tax23pja5bv6, aprovada por ela); EN: legenda_en do mesmo File
+                if self.lang == "br" and dados.get("legenda"):
+                    caption = dados["legenda"]
+                elif self.lang == "br":
                     caption = f"{dados['nome_pt']}\n\n{dados['resumo_pt']}"
+                elif dados.get("legenda_en"):
+                    caption = dados["legenda_en"]
                 else:
                     caption = f"{dados['nome_en']}\n\n{dados['resumo_en']}"
                 extra = None
@@ -223,7 +227,12 @@ class Bot:
                     else:
                         extra = linha
                 path = image_path(dados)
-                if path:
+                if path and len(caption) > 1024:
+                    # legenda do Telegram aceita 1024: foto com titulo+astro, texto inteiro em seguida
+                    head, _, rest = caption.partition("\n\n")
+                    self.send_photo(chat, path, head)
+                    self.call("sendMessage", chat_id=chat, text=rest)
+                elif path:
                     self.send_photo(chat, path, caption)
                 else:
                     self.call("sendMessage", chat_id=chat, text=caption)
